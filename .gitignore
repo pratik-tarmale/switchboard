@@ -1,0 +1,52 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python & tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Temporary, log, and OS files
+*.log
+*.tmp
+*.temp
+*.bak
+tmp/
+scratch/
+.DS_Store
+Thumbs.db
+
+# Local model weights, embeddings, vector DBs, and runtime SQLite state
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+models/
+.ollama/
+chroma_db/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
