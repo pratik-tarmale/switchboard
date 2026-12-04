@@ -1,0 +1,61 @@
+{
+  "config": {
+    "small_model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "large_model": "qwen2.5:7b-instruct-q4_K_M",
+    "num_ctx": 2048,
+    "num_predict": 48,
+    "temperature": 0.0,
+    "seed": 42,
+    "keep_alive": "5m",
+    "timeout_s": 120.0,
+    "max_total_s": 900.0
+  },
+  "total_records": 2,
+  "failure_count": 0,
+  "models": {
+    "qwen2.5:1.5b-instruct-q4_K_M": {
+      "r1_cold_n": 0,
+      "r1_median_wall_ms": null,
+      "r1_median_load_ms": null,
+      "r1_median_decode_tok_per_s": null,
+      "r2_warm_n": 0,
+      "r2_representative_n": 0,
+      "r2_median_wall_ms": null,
+      "r2_median_load_ms": null,
+      "r2_median_prefill_tok_per_s": null,
+      "r2_median_decode_tok_per_s": null,
+      "r2_by_prompt_length": {},
+      "ps_size_vram_bytes": null,
+      "sampled_peak_vram_used_mib": null,
+      "sampled_min_avail_ram_gib": null
+    },
+    "qwen2.5:7b-instruct-q4_K_M": {
+      "r1_cold_n": 0,
+      "r1_median_wall_ms": null,
+      "r1_median_load_ms": null,
+      "r1_median_decode_tok_per_s": null,
+      "r2_warm_n": 0,
+      "r2_representative_n": 0,
+      "r2_median_wall_ms": null,
+      "r2_median_load_ms": null,
+      "r2_median_prefill_tok_per_s": null,
+      "r2_median_decode_tok_per_s": null,
+      "r2_by_prompt_length": {},
+      "ps_size_vram_bytes": null,
+      "sampled_peak_vram_used_mib": null,
+      "sampled_min_avail_ram_gib": null
+    }
+  },
+  "r3_switching": {
+    "small_to_large_n": 0,
+    "small_to_large_median_wall_ms": null,
+    "small_to_large_median_load_ms": null,
+    "small_to_large_median_unload_prev_ms": null,
+    "large_to_small_n": 0,
+    "large_to_small_median_wall_ms": null,
+    "large_to_small_median_load_ms": null,
+    "large_to_small_median_unload_prev_ms": null
+  },
+  "r4_coexistence": [],
+  "elapsed_total_s": 11.17
+}

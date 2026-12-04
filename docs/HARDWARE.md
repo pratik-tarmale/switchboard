@@ -1,11 +1,11 @@
 # Switchboard v3 — Hardware & Environment Audit (`HARDWARE.md`)
 
-**Stage:** 0 (Hardware and Environment Feasibility Audit)  
+**Stages:** 0 (Initial Audit) & 0.1 (Controlled GPU Profiling)  
 **Audit Date:** 2026-12-04 (local time, IST `+05:30`)  
-**Authoritative Spec:** `specs/Switchboard_v3_Build_Spec.pdf`  
+**Authoritative Spec:** [Switchboard_v3_Build_Spec.pdf](file:///C:/switchboard/specs/Switchboard_v3_Build_Spec.pdf)  
 **Spec SHA-256:** `17720CC2E2F094F0CA7DB9CF22646ADA66E4472B319C862040412751274EE777`
 
-> **Evidence Rule:** Every value below is tagged as **[MEASURED]** (directly observed in tool output during Stage 0), **[ESTIMATED]** (engineering projection with caveats), or **`TBD`** (not yet measured). Do not treat estimates as runtime measurements.
+> **Evidence Rule:** Every value below is tagged as **[MEASURED]** (directly observed in tool/script output), **[ESTIMATED]** (engineering projection with explicit formula/caveats), or **`TBD`** (not yet measured). Snapshot memory (`ram_before`/`ram_after`, `gpu_before`/`gpu_after`) is explicitly distinguished from 200 ms sampled peaks (`sampled_peak_during_call`).
 
 ---
 
@@ -13,22 +13,14 @@
 
 | Component | Measured Value | Source / Command |
 |---|---|---|
-| **OS (Platform)** | `Windows-11-10.0.26200-SP0 AMD64` (`64bit WindowsPE`) **[MEASURED]** | Python `platform.platform()`, `platform.machine()`, `platform.architecture()` |
-| **OS Registry Metadata** | ProductName: `Windows 10 Home Single Language`, DisplayVersion: `25H2`, Build: `26200` **[MEASURED]** *(Note: Windows 11 builds report `Windows 10` in the legacy `ProductName` registry key)* | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion` |
-| **CPU Model** | `Intel(R) Core(TM) i7-14650HX` **[MEASURED]** | `HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0` (`ProcessorNameString`) |
-| **Physical Cores** | `16` **[MEASURED]** | Win32 `GetLogicalProcessorInformationEx` (`RelationProcessorCore`) |
-| **Logical Processors** | `24` **[MEASURED]** | Python `os.cpu_count()` |
-| **Installed Physical RAM** | `16,890,322,944` bytes (`15.73 GiB`, ~16 GB nominal) **[MEASURED]** | Win32 `GlobalMemoryStatusEx` (`ullTotalPhys`) |
-| **Available Physical RAM (pre-test)** | `3,670,331,392` bytes (`3.42 GiB`, `MemoryLoad: 78%`) at initial check; `3,639,971,840` bytes (`3.39 GiB`, `MemoryLoad: 78%`) immediately before smoke test **[MEASURED]** | Win32 `GlobalMemoryStatusEx` (`ullAvailPhys`) |
-| **GPU Model** | `NVIDIA GeForce RTX 4060 Laptop GPU` **[MEASURED]** | `nvidia-smi --query-gpu=...` |
-| **GPU Dedicated VRAM** | `8188 MiB` (`~8.00 GiB`) total **[MEASURED]** | `nvidia-smi` |
-| **GPU VRAM (Idle Baseline)** | `506 MiB` used / `7452 MiB` free (`0%` util, `47°C`) at first check; `383 MiB` used / `7575 MiB` free (`0%` util) before smoke test **[MEASURED]** | `nvidia-smi` |
-| **GPU Power Cap / Temp** | `50W` cap (`P8` idle `3W`), `47°C` idle **[MEASURED]** | `nvidia-smi` |
-| **NVIDIA Driver / CUDA** | Driver `560.94`, CUDA `12.6` (`WDDM` mode) **[MEASURED]** | `nvidia-smi` |
-| **Project Drive (`C:\`)** | Total: `1,021,821,579,264` B (`951.65 GiB`), Used: `623,335,911,424` B (`580.53 GiB`), Free: `398,485,667,840` B (`371.12 GiB`) **[MEASURED]** | Python `shutil.disk_usage('C:\\')` |
-
-### Command Caveats Observed
-- `Get-CimInstance Win32_OperatingSystem / Win32_Processor / Win32_VideoController` failed inside the restricted agent sandbox with `Access to a CIM resource was not available to the client`, and `Get-PSDrive C` returned blank `Used`/`Free` fields. Hardware metrics were instead read via Win32 APIs (`ctypes.windll.kernel32`), Windows Registry (`winreg`), `shutil.disk_usage`, and `nvidia-smi`.
+| **OS (Platform)** | `Windows-11-10.0.26200-SP0 AMD64` (`64bit WindowsPE`), DisplayVersion `25H2`, Build `26200` **[MEASURED]** | Python `platform`, `winreg` |
+| **CPU Model** | `Intel(R) Core(TM) i7-14650HX` (`16` physical cores / `24` logical processors) **[MEASURED]** | `winreg`, `GetLogicalProcessorInformationEx`, `os.cpu_count()` |
+| **Installed Physical RAM** | `16,890,322,944` bytes (`15.73 GiB`, ~16 GB nominal) **[MEASURED]** | Win32 `GlobalMemoryStatusEx` |
+| **Available RAM (Idle Baseline)** | `3.42 GiB` (Stage 0 initial); `3.40 GiB` (Stage 0.1 start); `3.76–3.89 GiB` before smoke/R4 **[MEASURED]** | Win32 `GlobalMemoryStatusEx` |
+| **GPU Model** | `NVIDIA GeForce RTX 4060 Laptop GPU` (`WDDM`, `50W` cap) **[MEASURED]** | `nvidia-smi` |
+| **GPU Dedicated VRAM** | `8188 MiB` (`~8.00 GiB`) total; `376–506 MiB` used / `7452–7582 MiB` free at idle **[MEASURED]** | `nvidia-smi` |
+| **NVIDIA Driver / CUDA** | Driver `560.94`, CUDA `12.6` **[MEASURED]** | `nvidia-smi` |
+| **Project Drive (`C:\`)** | Total `951.65 GiB`, Free `371.12 GiB` (`398,490,488,832` B at Stage 0.1 start) **[MEASURED]** | `shutil.disk_usage('C:\\')` |
 
 ---
 
@@ -36,74 +28,88 @@
 
 | Tool | Status / Version | Path / Notes |
 |---|---|---|
-| **Python** | `Python 3.13.3` **[MEASURED]** | `C:\Users\tarma\AppData\Local\Programs\Python\Python313\python.exe` (also WindowsApps shim). `py -0p` reported `No installed Pythons found!`. |
-| **Git** | `git version 2.53.0.windows.1` **[MEASURED]** | No `.git` repository exists in `C:\switchboard` or `C:\switchboard\specs`. |
-| **uv** | **Not installed** (`CommandNotFoundException`, not in pip or `~/.local/bin` / `~/.cargo/bin`) **[MEASURED]** | Required by Section 9 of spec; install requires user approval. |
-| **Ollama CLI & Service** | `0.40.19`, service reachable at `http://127.0.0.1:11434` (`{"version":"0.40.19"}`) **[MEASURED]** | `C:\Users\tarma\AppData\Local\Programs\Ollama\ollama.exe`. Note: sandbox blocks localhost sockets, so Ollama API calls ran outside sandbox with user approval. |
+| **System Python** | `Python 3.13.3` **[MEASURED]** *(preserved untouched)* | `%USERPROFILE%\AppData\Local\Programs\Python\Python313\python.exe` |
+| **Project Python (`.venv`)** | `Python 3.12.16` via `uv` **[MEASURED]** | `C:\switchboard\.venv\Scripts\python.exe` (`cpython-3.12.16-windows-x86_64-none`) |
+| **uv** | `uv 0.13.12 (093e301bd 2026-12-01)` **[MEASURED]** | `%USERPROFILE%\.local\bin\uv.exe` |
+| **Git** | `git version 2.53.0.windows.1` **[MEASURED]** | Local repo initialized in `C:\switchboard` (no remote) |
+| **Ollama** | `0.40.19` (`http://127.0.0.1:11434`) **[MEASURED]** | `%USERPROFILE%\AppData\Local\Programs\Ollama\ollama.exe` |
 
 ---
 
-## 3. Installed Local Models (Measured)
+## 3. Installed Local Models (Measured via `/api/tags`)
 
-Only one model is currently installed in Ollama (`ollama list` / `GET /api/tags`):
-
-| Field | Value |
-|---|---|
-| **Name / Tag** | `qwen3:4b-instruct-2507-q4_K_M` **[MEASURED]** |
-| **Short ID** | `0edcdef34593` **[MEASURED]** |
-| **Full Digest** | `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` **[MEASURED]** |
-| **On-Disk Size** | `2,497,293,803` bytes (`2.5 GB` decimal / `2.33 GiB` binary) **[MEASURED]** |
-| **Format / Runner** | `gguf` / `ggml` (`llamacpp` reported in `/api/ps`) **[MEASURED]** |
-| **Family / Params / Quant** | `qwen3` / `4.0B` / `Q4_K_M` **[MEASURED]** |
-| **Max Context / Embedding** | `262144` / `2560` **[MEASURED]** |
-| **Capabilities** | `["tools", "thinking", "completion"]` **[MEASURED]** |
-| **Currently Resident (`/api/ps`)** | None (`[]`) before and after Stage 0 smoke test **[MEASURED]** |
+| Role | Tag | Short ID | Full SHA-256 Digest | Size on Disk | Params / Quant | Context / Runner |
+|---|---|---|---|---|---|---|
+| **Small Tier (Approved D3)** | `qwen2.5:1.5b-instruct-q4_K_M` | `65ec06548149` | `65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b` | `986,061,892` B (`986 MB`) **[MEASURED]** | `1.5B` / `Q4_K_M` | `32768` / `ggml` |
+| **Large Tier (Approved D3)** | `qwen2.5:7b-instruct-q4_K_M` | `845dbda0ea48` | `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` | `4,683,087,332` B (`4.7 GB`) **[MEASURED]** | `7.6B` / `Q4_K_M` | `32768` / `ggml` |
+| **Preserved External (BAFFLE)** | `qwen3:4b-instruct-2507-q4_K_M` | `0edcdef34593` | `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` | `2,497,293,803` B (`2.5 GB`) **[MEASURED]** | `4.0B` / `Q4_K_M` | `262144` / `ggml` |
 
 ---
 
-## 4. Stage 0 Minimal Smoke Test (Measured)
+## 4. Stage 0.1 GPU Smoke Gate (`bench/results/stage0_smoke.jsonl`, Measured)
 
-**Target:** `qwen3:4b-instruct-2507-q4_K_M` (`0edcdef34593...`)  
-**Payload:** `prompt="Reply with exactly the single word READY."`, `stream=false`, `keep_alive="2m"`, `options={"num_ctx": 2048, "num_predict": 32, "temperature": 0.0, "seed": 42}`
+Configuration: `num_ctx=2048`, `num_predict=48`, `temperature=0.0`, `seed=42`, `keep_alive="5m"`, unloaded between and after runs (`0` failures).
 
-| Metric | Pre-Test | Cold Request | Warm Request | After Unload (`keep_alive=0`) |
-|---|---|---|---|---|
-| **Response (`done_reason`)** | — | `"READY"` (`stop`) | `"READY"` (`stop`) | `done: true` |
-| **Client Wall Time (s)** | — | `6.3289` | `0.0589` | `0.0168` |
-| **`total_duration` (ms)** | — | `6292.48` | `53.36` | — |
-| **`load_duration` (ms)** | — | `6202.78` | `16.81` | — |
-| **`prompt_eval_count` (tok)** | — | `16` | `16` | — |
-| **`prompt_eval_duration` (ms)** | — | `45.69` (`~350.2 tok/s`) | `15.76` (`~1015.4 tok/s`) | — |
-| **`eval_count` (tok)** | — | `2` | `2` | — |
-| **`eval_duration` (ms)** | — | `20.76` (`~96.4 tok/s`*) | `12.74` (`~157.0 tok/s`*) | — |
-| **`/api/ps` Resident Size** | `[]` | `2,876,160,081` B (`2.68 GiB`) | `2,876,160,081` B (`2.68 GiB`) | `[]` |
-| **`/api/ps` VRAM (`size_vram`)** | `0` | `2,876,160,081` B (`100%` GPU) | `2,876,160,081` B (`100%` GPU) | `0` |
-| **GPU VRAM Used / Free (MiB)** | `383 / 7575` | `3237 / 4721` (`+2854 MiB`) | `3237 / 4721` | `383 / 7575` |
-| **Avail. Host RAM (GiB)** | `3.390` (`78%` load) | `2.626` (`83%` load) | `2.697` (`82%` load) | `3.211` (`79%` load) |
+| Model | Cold Wall (s) | `load_duration` (ms) | Prompt / Eval Tok | Prefill (`tok/s`) | Decode (`tok/s`) | `/api/ps` VRAM (`ratio`) | Snapshot VRAM (`MiB`) | Sampled Min RAM (`GiB`) |
+|---|---|---|---|---|---|---|---|---|
+| `qwen2.5:1.5b-instruct-q4_K_M` | `3.4247` | `3015.60` | `125` / `47` | `1639.26` | `157.42` | `1,108,565,032` B (`1.0`) | `388 -> 1558` | `3.0962` |
+| `qwen2.5:7b-instruct-q4_K_M` | `5.4962` | `4632.91` | `123` / `36` | `851.74` | `51.34` | `4,635,859,352` B (`1.0`) | `388 -> 4924` | `2.9210` |
 
-\* *Caveat:* `eval_count = 2` tokens is too short for steady-state decode throughput (`tok/s`); full decode/prefill rates for all candidate models remain **`TBD`** until the full Stage 0 profiling protocol runs on approved models.
+Both models passed with `100%` GPU offload (`gpu_offload_ratio = 1.0`) and safe VRAM/RAM margins.
 
 ---
 
-## 5. Hardware Feasibility Summary
+## 5. Stage 0.1 Controlled GPU Matrix (`bench/results/stage0_profile.jsonl`, Measured)
 
-1. **Quantized small model (`1.5B–4B` Q4_K_M):**
-   - **GPU-offloaded:** **FEASIBLE.** Measured `4B Q4_K_M` uses `2.68 GiB` in `/api/ps` (`+2.79 GiB` VRAM via `nvidia-smi`) at `num_ctx=2048`, leaving `4.61 GiB` VRAM free.
-   - **CPU-only:** **TIGHT** under current `3.39 GiB` free host RAM (`4B` needs ~3.0–3.5 GiB RAM including runtime/KV overhead; `1.5B–3B` estimated ~1.5–2.9 GiB **[ESTIMATED]**).
-2. **Larger quantized model (`7B–8B` Q4_K_M):**
-   - **GPU-offloaded:** **FEASIBLE WITH BOUNDED CONTEXT.** Estimated `~5.3–6.2 GiB` VRAM at `num_ctx=2048–4096` **[ESTIMATED]** fits inside `7.28–7.40 GiB` free VRAM. `14B Q4_K_M` (~9 GB) will spill to system RAM and is NOT feasible.
-   - **CPU-only:** **CURRENTLY BLOCKED BY IDLE RAM (`3.39–3.42 GiB` free).** Requires freeing host RAM to `>=7–8 GiB` free (closing background apps) before running Profile P2, otherwise Windows pagefile thrashing will invalidate timings.
-3. **Sequential switching (Small ↔ Large):**
-   - **FEASIBLE (GPU).** Expected primary switching behavior on 8 GiB VRAM. Observe host RAM closely (`qwen3:4b` load temporarily reduced free host RAM by `~0.76 GiB`).
-4. **Simultaneous model residency:**
-   - **NOT FEASIBLE IN VRAM** for `1.5B–4B + 7B–8B` (`~6.8–8.7 GiB` > `7.40 GiB` free VRAM **[ESTIMATED]**). Setting `OLLAMA_MAX_LOADED_MODELS=1` is recommended to guarantee deterministic eviction rather than unpredictable partial CPU spill.
-5. **GPU-offloaded profile (P1):** **FEASIBLE** (confirmed `100%` VRAM offload in smoke test).
-6. **CPU-only profile (P2):** **CONDITIONALLY FEASIBLE** (via `num_gpu=0`), contingent on freeing host RAM (`>=7–8 GiB` free) and scoping P2 run count to fit within schedule.
+Configuration: `num_ctx=2048`, `num_predict=160`, `temperature=0.0`, `seed=42`, `keep_alive="5m"`, `timeout=120s`, unique per-run nonce prefix (`[BENCH_NONCE=...]`) to avoid KV prefix caching. Total records: `37` (`0` failures, `0` short-generation warnings; all generated responses `96–160` tokens). Elapsed wall time: `152.51 s`.
+
+### 5.1 R1 (Cold Load, `n=3` per model) & R2 (Warm, `1` warmup + `n=3` per prompt length)
+
+| Metric | `qwen2.5:1.5b-instruct-q4_K_M` | `qwen2.5:7b-instruct-q4_K_M` |
+|---|---|---|
+| **R1 Cold Wall Median** | `2926.13 ms` (`2.93 s`) | `6666.30 ms` (`6.67 s`) |
+| **R1 Cold `load_duration` Median** | `1956.02 ms` (`[2382.95, 1956.02, 1919.14]`) | `4498.45 ms` (`[4477.65, 4498.45, 4508.53]`) |
+| **R1 Cold Decode Rate Median** | `176.37 tok/s` (`160` tok) | `53.30 tok/s` (`104` tok) |
+| **R2 Warm `load_duration` Median** | `17.13 ms` *(warm handle overhead)* | `19.56 ms` *(warm handle overhead)* |
+| **R2 Warm Overall Median (`n=9`)** | Prefill `10767.00 tok/s` · Decode `186.65 tok/s` | Prefill `2708.29 tok/s` · Decode `52.94 tok/s` |
+| **R2 Warm @ `~128` target (`171`/`169` actual)** | Wall `920.94 ms` · Prefill `9455.87` · Decode `191.54 tok/s` (`160` tok) | Wall `2133.83 ms` · Prefill `3183.27` · Decode `53.67 tok/s` (`104–109` tok) |
+| **R2 Warm @ `~512` target (`631`/`629` actual)** | Wall `973.83 ms` · Prefill `10767.00` · Decode `186.65 tok/s` (`160` tok) | Wall `3042.75 ms` · Prefill `2785.74` · Decode `52.94 tok/s` (`110–146` tok) |
+| **R2 Warm @ `~1536` target (`1760`/`1758` actual)** | Wall `1127.29 ms` · Prefill `11198.28` · Decode `181.03 tok/s` (`160` tok) | Wall `3403.56 ms` · Prefill `2602.62` · Decode `51.85 tok/s` (`118–139` tok) |
+| **`/api/ps` Resident Size (`gpu_offload_ratio`)** | `1,108,565,032` B (`1.032 GiB`, `1.0`) | `4,635,859,352` B (`4.317 GiB`, `1.0`) |
+| **Snapshot Max VRAM / Sampled Peak VRAM** | `1554 MiB` / `1554 MiB` | `4924 MiB` / `4924 MiB` |
+| **Snapshot Min RAM / Sampled Min RAM** | `2.9790 GiB` / `2.9682 GiB` | `2.7405 GiB` / `2.7083 GiB` |
+
+### 5.2 R3 (Sequential Switching Under Controlled Single-Model Residency, `n=3` cycles)
+
+Explicit request-scoped unload (`POST /api/generate {"model": prev, "keep_alive": 0}` + `/api/ps` verification) before each switch:
+- **HTTP Unload Call (`keep_alive=0`) Latency:** `0.0135–0.0429 s` (`13.5–42.9 ms`) **[MEASURED]** *(note: harness also waited `750 ms` settle time, reported as `explicit_unload_prev_ms` medians `828.96 ms` `S→L` and `789.61 ms` `L→S`)*.
+- **Small → Large (`1.5B → 7B`) Switch (`n=3`):**
+  - `load_duration` median: **`4707.97 ms`** (`[4850.50, 4658.53, 4707.97]`, `+209.52 ms` vs R1 cold)
+  - Total request wall median: **`6823.31 ms`** (`[7421.31, 6630.49, 6823.31]`, `96–126` tok generated)
+- **Large → Small (`7B → 1.5B`) Switch (`n=3`):**
+  - `load_duration` median: **`2719.88 ms`** (`[2813.41, 2719.88, 2638.59]`, `+763.86 ms` vs R1 cold)
+  - Total request wall median: **`3648.42 ms`** (`[3784.96, 3648.42, 3602.82]`, `160` tok generated)
+
+### 5.3 R4 (Coexistence Behavior Without Unloading, `num_ctx=2048`)
+
+- **Step 1 (`1.5B` loaded):** `/api/ps` `1.032 GiB` (`100%` GPU), `nvidia-smi` `376 -> 1544 MiB` (sampled peak `1544 MiB`), RAM `3.887 -> 3.367 GiB` (sampled min `3.343 GiB`).
+- **Step 2 (`7B` requested without unloading `1.5B`):**
+  - **Result:** **Both models coexisted `100%` in GPU VRAM simultaneously** (`gpu_offload_ratio = 1.0` for both!).
+  - `/api/ps` showed `qwen2.5:7b-instruct-q4_K_M` (`4.317 GiB`) AND `qwen2.5:1.5b-instruct-q4_K_M` (`1.032 GiB`) both resident (`5.350 GiB` combined model+KV allocation).
+  - `nvidia-smi` VRAM: `1544 -> 6079 MiB` used (sampled peak `6079 MiB` / `8188 MiB` total, leaving `~2109 MiB` total headroom); RAM `3.365 -> 2.777 GiB` (sampled min `2.708 GiB`).
+  - **Experimental implication:** Under default Ollama concurrency at `num_ctx=2048`, `1.5B` and `7B` do **not** auto-evict each other. Therefore, Switchboard's swap/residency experiments must explicitly control single-slot residency (e.g., request-scoped `keep_alive=0` / explicit eviction, larger `num_ctx`, or documented `OLLAMA_MAX_LOADED_MODELS=1` profile) and compare against multi-model `keep_alive` retention.
 
 ---
 
-## 6. Stage 0 Unmeasured Quantities (`TBD`)
+## 6. Initial Benchmark Runtime Estimate (Projected from Measured P1 Rates)
 
-- Load time, prefill rate (`tok/s`), decode rate (`tok/s`), peak VRAM, and peak RAM for the selected small + large model pair across prompt lengths (`128`, `512`, `1536` tokens) and `num_ctx=2048/4096`: **`TBD`**
-- Sequential `S → L` and `L → S` swap latency (both GPU Profile P1 and CPU-only Profile P2): **`TBD`**
-- Embedding model (`sentence-transformers`) RAM footprint alongside resident LLM: **`TBD`**
+- **Compute speedups (warm, `1.5B` vs `7B`):** `3.53x` faster decode (`186.65` vs `52.94 tok/s`), `3.98x` faster prefill (`10767.0` vs `2708.3 tok/s`).
+- **Per-step cost example (`500` input tok, `140` output tok) **[ESTIMATED from measured rates]**:**
+  - Warm `1.5B`: `500/10767 + 140/186.65 + 0.03s ≈ 0.83 s`
+  - Warm `7B`: `500/2708.3 + 140/52.94 + 0.03s ≈ 2.86 s` (delta `~2.03 s/step` saved by `1.5B`)
+  - Single-slot swap round-trip (`S → L` `4.71 s` + `L → S` `2.72 s` = `7.43 s`) exceeds ~3.6 steps of compute savings — confirming the break-even trade-off is measurable on this GPU.
+- **Full held-out benchmark estimate (`72` tasks × `6` strategies × `3` repeats = `1,296` runs, assuming avg `~3` LLM steps/run + `0.3 s` retrieval/SQLite overhead) **[ESTIMATED]**:**
+  - At blended `~7–10 s/run` (mixing warm and swap-incurring strategies): **`~2.5 to 3.6 hours`** (`150–216 min`).
+  - Plus `3`–`4` ablations (`648–864` runs): **`+1.3 to 2.4 hours`**.
+  - **Total P1 held-out + ablations:** **`~3.8 to 6.0 hours`**.
+- **CPU-only Profile (`P2`):** **`TBD`** (deferred; `P2` runtime cannot be estimated until host RAM `>=8 GiB` is freed and CPU-only profiling runs).

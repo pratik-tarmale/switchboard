@@ -1,0 +1,227 @@
+{
+  "config": {
+    "small_model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "large_model": "qwen2.5:7b-instruct-q4_K_M",
+    "num_ctx": 2048,
+    "num_predict": 160,
+    "temperature": 0.0,
+    "seed": 42,
+    "keep_alive": "5m",
+    "timeout_s": 120.0,
+    "max_total_s": 900.0
+  },
+  "total_records": 37,
+  "failure_count": 0,
+  "models": {
+    "qwen2.5:1.5b-instruct-q4_K_M": {
+      "r1_cold_n": 3,
+      "r1_median_wall_ms": 2926.13,
+      "r1_median_load_ms": 1956.02,
+      "r1_median_decode_tok_per_s": 176.37,
+      "r2_warm_n": 9,
+      "r2_representative_n": 9,
+      "r2_median_wall_ms": 973.83,
+      "r2_median_load_ms": 17.13,
+      "r2_median_prefill_tok_per_s": 10767.0,
+      "r2_median_decode_tok_per_s": 186.65,
+      "r2_by_prompt_length": {
+        "128": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            171,
+            171,
+            171
+          ],
+          "actual_eval_tokens": [
+            160,
+            160,
+            160
+          ],
+          "median_wall_ms": 920.94,
+          "median_prefill_tok_per_s": 9455.87,
+          "median_decode_tok_per_s": 191.54
+        },
+        "512": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            631,
+            631,
+            631
+          ],
+          "actual_eval_tokens": [
+            160,
+            160,
+            160
+          ],
+          "median_wall_ms": 973.83,
+          "median_prefill_tok_per_s": 10767.0,
+          "median_decode_tok_per_s": 186.65
+        },
+        "1536": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            1760,
+            1760,
+            1760
+          ],
+          "actual_eval_tokens": [
+            160,
+            160,
+            160
+          ],
+          "median_wall_ms": 1127.29,
+          "median_prefill_tok_per_s": 11198.28,
+          "median_decode_tok_per_s": 181.03
+        }
+      },
+      "ps_size_vram_bytes": 1108565032,
+      "sampled_peak_vram_used_mib": 1554,
+      "sampled_min_avail_ram_gib": 2.9682
+    },
+    "qwen2.5:7b-instruct-q4_K_M": {
+      "r1_cold_n": 3,
+      "r1_median_wall_ms": 6666.3,
+      "r1_median_load_ms": 4498.45,
+      "r1_median_decode_tok_per_s": 53.3,
+      "r2_warm_n": 9,
+      "r2_representative_n": 9,
+      "r2_median_wall_ms": 3042.75,
+      "r2_median_load_ms": 19.56,
+      "r2_median_prefill_tok_per_s": 2708.29,
+      "r2_median_decode_tok_per_s": 52.94,
+      "r2_by_prompt_length": {
+        "128": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            169,
+            169,
+            169
+          ],
+          "actual_eval_tokens": [
+            109,
+            104,
+            109
+          ],
+          "median_wall_ms": 2133.83,
+          "median_prefill_tok_per_s": 3183.27,
+          "median_decode_tok_per_s": 53.67
+        },
+        "512": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            629,
+            629,
+            629
+          ],
+          "actual_eval_tokens": [
+            145,
+            110,
+            146
+          ],
+          "median_wall_ms": 3042.75,
+          "median_prefill_tok_per_s": 2785.74,
+          "median_decode_tok_per_s": 52.94
+        },
+        "1536": {
+          "n": 3,
+          "actual_prompt_tokens": [
+            1758,
+            1758,
+            1758
+          ],
+          "actual_eval_tokens": [
+            138,
+            139,
+            118
+          ],
+          "median_wall_ms": 3403.56,
+          "median_prefill_tok_per_s": 2602.62,
+          "median_decode_tok_per_s": 51.85
+        }
+      },
+      "ps_size_vram_bytes": 4635859352,
+      "sampled_peak_vram_used_mib": 4924,
+      "sampled_min_avail_ram_gib": 2.7188
+    }
+  },
+  "r3_switching": {
+    "small_to_large_n": 3,
+    "small_to_large_median_wall_ms": 6823.31,
+    "small_to_large_median_load_ms": 4707.97,
+    "small_to_large_median_unload_prev_ms": 828.96,
+    "large_to_small_n": 3,
+    "large_to_small_median_wall_ms": 3648.42,
+    "large_to_small_median_load_ms": 2719.88,
+    "large_to_small_median_unload_prev_ms": 789.61
+  },
+  "r4_coexistence": [
+    {
+      "phase": "R4_coexist_step1_small",
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "ok": true,
+      "wall_time_ms": 3273.02,
+      "load_duration_ms": 2334.69,
+      "resident_before": [],
+      "resident_after": [
+        {
+          "name": "qwen2.5:1.5b-instruct-q4_K_M",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "size_bytes": 1108565032,
+          "size_vram_bytes": 1108565032,
+          "gpu_offload_ratio": 1.0,
+          "context_length": 2048,
+          "expires_at": "2026-12-04T21:14:31.7662711+05:30",
+          "runner": "llamacpp"
+        }
+      ],
+      "ram_after_gib": 3.367,
+      "vram_after_mib": 1544,
+      "error": null
+    },
+    {
+      "phase": "R4_coexist_step2_large_without_unload",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "ok": true,
+      "wall_time_ms": 5901.31,
+      "load_duration_ms": 3713.02,
+      "resident_before": [
+        {
+          "name": "qwen2.5:1.5b-instruct-q4_K_M",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "size_bytes": 1108565032,
+          "size_vram_bytes": 1108565032,
+          "gpu_offload_ratio": 1.0,
+          "context_length": 2048,
+          "expires_at": "2026-12-04T21:14:31.7662711+05:30",
+          "runner": "llamacpp"
+        }
+      ],
+      "resident_after": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "size_bytes": 4635859352,
+          "size_vram_bytes": 4635859352,
+          "gpu_offload_ratio": 1.0,
+          "context_length": 2048,
+          "expires_at": "2026-12-04T21:14:37.8192542+05:30",
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b-instruct-q4_K_M",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "size_bytes": 1108565032,
+          "size_vram_bytes": 1108565032,
+          "gpu_offload_ratio": 1.0,
+          "context_length": 2048,
+          "expires_at": "2026-12-04T21:14:31.7662711+05:30",
+          "runner": "llamacpp"
+        }
+      ],
+      "ram_after_gib": 2.7772,
+      "vram_after_mib": 6079,
+      "error": null
+    }
+  ],
+  "elapsed_total_s": 152.51
+}
