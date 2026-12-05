@@ -43,6 +43,8 @@ class OllamaExecutor:
         config: SwitchboardConfig | None = None,
         *,
         transport: OllamaHttpTransport | None = None,
+        eviction_verify_timeout_s: float = 2.0,
+        eviction_poll_interval_s: float = 0.05,
     ) -> None:
         self.config = config or build_p1a_single_residency_config()
         self._transport = (
@@ -50,6 +52,8 @@ class OllamaExecutor:
             if transport is not None
             else OllamaHttpTransport(OllamaTransportConfig(base_url=self.config.ollama_base_url))
         )
+        self.eviction_verify_timeout_s = max(0.0, eviction_verify_timeout_s)
+        self.eviction_poll_interval_s = max(0.0, eviction_poll_interval_s)
 
     @property
     def is_simulated(self) -> bool:
@@ -78,6 +82,8 @@ class OllamaExecutor:
     def execute(self, request: InferenceRequest) -> InferenceResult:
         """Validate, verify digest & residency, execute non-streaming inference, and observe."""
         exec_t0_ns = time.perf_counter_ns()
+        exec_budget_s = min(self._transport.config.total_deadline_s, request.config.timeout_s)
+        exec_deadline_ns = exec_t0_ns + int(exec_budget_s * 1_000_000_000)
         tags_check_ns: int | None = None
         residency_before_ns: int | None = None
         eviction_ns: int | None = None
@@ -85,6 +91,10 @@ class OllamaExecutor:
         inference_http_ns: int | None = None
         residency_after_ns: int | None = None
         evicted_tags: tuple[str, ...] = ()
+
+        def remaining_budget_s() -> float:
+            rem_ns = exec_deadline_ns - time.perf_counter_ns()
+            return rem_ns / 1_000_000_000
 
         unknown_residency = ResidencyObservation(
             target_model_tag=request.model.tag,
@@ -141,7 +151,18 @@ class OllamaExecutor:
             )
 
         # 2. Verify approved model tag is installed with the expected pinned digest via /api/tags.
-        tags_res = self._transport.get_tags()
+        rem_s = remaining_budget_s()
+        if rem_s <= 0:
+            return fail_result(
+                error=ExecutionError(
+                    kind=ExecutionErrorKind.TIMEOUT,
+                    message=(
+                        f"Cumulative executor budget ({exec_budget_s}s) exhausted before /api/tags"
+                    ),
+                    retryable=True,
+                )
+            )
+        tags_res = self._transport.get_tags(deadline_s=rem_s)
         tags_check_ns = tags_res.client_wall_ns
         if not tags_res.ok or tags_res.data is None:
             return fail_result(
@@ -180,7 +201,19 @@ class OllamaExecutor:
             )
 
         # 3. Observe pre-inference residency; abort safely if residency cannot be verified.
-        ps_before_res = self._transport.get_ps()
+        rem_s = remaining_budget_s()
+        if rem_s <= 0:
+            return fail_result(
+                observed_digest=installed_model.digest,
+                error=ExecutionError(
+                    kind=ExecutionErrorKind.TIMEOUT,
+                    message=(
+                        f"Cumulative executor budget ({exec_budget_s}s) exhausted before /api/ps"
+                    ),
+                    retryable=True,
+                ),
+            )
+        ps_before_res = self._transport.get_ps(deadline_s=rem_s)
         residency_before_ns = ps_before_res.client_wall_ns
         residency_before = ps_result_to_residency_observation(
             request.model.tag,
@@ -212,7 +245,22 @@ class OllamaExecutor:
                 m.name == other_approved_tag for m in residency_before.resident_models
             )
             if other_is_resident:
-                unload_res = self._transport.post_unload(other_approved_tag)
+                rem_s = remaining_budget_s()
+                if rem_s <= 0:
+                    return fail_result(
+                        observed_digest=installed_model.digest,
+                        residency_before=residency_before,
+                        residency_after=residency_before,
+                        error=ExecutionError(
+                            kind=ExecutionErrorKind.TIMEOUT,
+                            message=(
+                                f"Cumulative executor budget ({exec_budget_s}s) exhausted "
+                                "before eviction"
+                            ),
+                            retryable=True,
+                        ),
+                    )
+                unload_res = self._transport.post_unload(other_approved_tag, deadline_s=rem_s)
                 eviction_ns = unload_res.client_wall_ns
                 if not unload_res.ok:
                     return fail_result(
@@ -227,51 +275,101 @@ class OllamaExecutor:
                         ),
                     )
 
-                ps_verify_res = self._transport.get_ps()
-                eviction_verify_ns = ps_verify_res.client_wall_ns
-                verified_obs = ps_result_to_residency_observation(
-                    request.model.tag,
-                    ps_verify_res,
-                    observed_at_utc=datetime.now(UTC),
+                verify_start_ns = time.perf_counter_ns()
+                verify_deadline_ns = verify_start_ns + int(
+                    min(self.eviction_verify_timeout_s, max(0.0, remaining_budget_s()))
+                    * 1_000_000_000
                 )
-                if verified_obs.status == ResidencyStatus.UNKNOWN:
-                    return fail_result(
-                        observed_digest=installed_model.digest,
-                        residency_before=residency_before,
-                        residency_after=unknown_residency,
-                        error=ps_verify_res.error
-                        or ExecutionError(
-                            kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
-                            message=(
-                                f"Unable to verify eviction of '{other_approved_tag}' "
-                                "(/api/ps unavailable)"
+                verified_obs = unknown_residency
+                while True:
+                    rem_s = remaining_budget_s()
+                    if rem_s <= 0:
+                        eviction_verify_ns = max(0, time.perf_counter_ns() - verify_start_ns)
+                        return fail_result(
+                            observed_digest=installed_model.digest,
+                            residency_before=residency_before,
+                            residency_after=unknown_residency,
+                            error=ExecutionError(
+                                kind=ExecutionErrorKind.TIMEOUT,
+                                message=(
+                                    f"Cumulative executor budget ({exec_budget_s}s) exhausted "
+                                    "during eviction verification"
+                                ),
+                                retryable=True,
                             ),
-                            retryable=True,
-                        ),
+                        )
+                    ps_verify_res = self._transport.get_ps(deadline_s=rem_s)
+                    verified_obs = ps_result_to_residency_observation(
+                        request.model.tag,
+                        ps_verify_res,
+                        observed_at_utc=datetime.now(UTC),
                     )
-                if any(m.name == other_approved_tag for m in verified_obs.resident_models):
-                    return fail_result(
-                        observed_digest=installed_model.digest,
-                        residency_before=residency_before,
-                        residency_after=verified_obs,
-                        error=ExecutionError(
-                            kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
-                            message=(
-                                f"Eviction failed: approved model '{other_approved_tag}' "
-                                "remained resident after keep_alive=0"
+                    if verified_obs.status == ResidencyStatus.UNKNOWN:
+                        eviction_verify_ns = max(0, time.perf_counter_ns() - verify_start_ns)
+                        return fail_result(
+                            observed_digest=installed_model.digest,
+                            residency_before=residency_before,
+                            residency_after=unknown_residency,
+                            error=ps_verify_res.error
+                            or ExecutionError(
+                                kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
+                                message=(
+                                    f"Unable to verify eviction of '{other_approved_tag}' "
+                                    "(/api/ps unavailable)"
+                                ),
+                                retryable=True,
                             ),
-                            retryable=True,
-                        ),
+                        )
+                    still_resident = any(
+                        m.name == other_approved_tag for m in verified_obs.resident_models
                     )
+                    if not still_resident:
+                        break
+                    if time.perf_counter_ns() >= verify_deadline_ns:
+                        eviction_verify_ns = max(0, time.perf_counter_ns() - verify_start_ns)
+                        return fail_result(
+                            observed_digest=installed_model.digest,
+                            residency_before=residency_before,
+                            residency_after=verified_obs,
+                            error=ExecutionError(
+                                kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
+                                message=(
+                                    f"Eviction failed: approved model '{other_approved_tag}' "
+                                    "remained resident after keep_alive=0"
+                                ),
+                                retryable=True,
+                            ),
+                        )
+                    if self.eviction_poll_interval_s > 0:
+                        time.sleep(self.eviction_poll_interval_s)
+
+                eviction_verify_ns = max(0, time.perf_counter_ns() - verify_start_ns)
                 residency_before = verified_obs
                 evicted_tags = (other_approved_tag,)
 
         # 5. Execute bounded non-streaming inference (no hidden retries or escalation).
-        gen_res = self._transport.post_generate(request)
+        rem_s = remaining_budget_s()
+        if rem_s <= 0:
+            return fail_result(
+                observed_digest=installed_model.digest,
+                residency_before=residency_before,
+                residency_after=residency_before,
+                error=ExecutionError(
+                    kind=ExecutionErrorKind.TIMEOUT,
+                    message=(
+                        f"Cumulative executor budget ({exec_budget_s}s) exhausted before "
+                        "POST /api/generate"
+                    ),
+                    retryable=True,
+                ),
+            )
+        gen_res = self._transport.post_generate(request, deadline_s=rem_s)
         inference_http_ns = gen_res.client_wall_ns
 
         # 6. Observe post-inference residency (non-raising; UNKNOWN if /api/ps fails post-call).
-        ps_after_res = self._transport.get_ps()
+        ps_after_res = self._transport.get_ps(
+            deadline_s=min(5.0, self._transport.config.total_deadline_s)
+        )
         residency_after_ns = ps_after_res.client_wall_ns
         residency_after = ps_result_to_residency_observation(
             request.model.tag,

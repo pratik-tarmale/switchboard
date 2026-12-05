@@ -447,48 +447,61 @@ class OllamaHttpTransport:
         """Close underlying HTTP connection pool."""
         self._client.close()
 
-    def get_version(self) -> TransportResult[OllamaVersionResponse]:
+    def get_version(
+        self, *, deadline_s: float | None = None
+    ) -> TransportResult[OllamaVersionResponse]:
         """Fetch and validate ``GET /api/version``."""
         return self._request_json(
             "GET",
             "/api/version",
+            deadline_s=deadline_s,
             parser=parse_version_payload,
         )
 
-    def get_tags(self) -> TransportResult[OllamaTagsResponse]:
+    def get_tags(self, *, deadline_s: float | None = None) -> TransportResult[OllamaTagsResponse]:
         """Fetch and validate ``GET /api/tags``."""
         return self._request_json(
             "GET",
             "/api/tags",
+            deadline_s=deadline_s,
             parser=parse_tags_payload,
         )
 
-    def get_ps(self) -> TransportResult[OllamaPsResponse]:
+    def get_ps(self, *, deadline_s: float | None = None) -> TransportResult[OllamaPsResponse]:
         """Fetch and validate ``GET /api/ps``."""
         return self._request_json(
             "GET",
             "/api/ps",
+            deadline_s=deadline_s,
             parser=parse_ps_payload,
         )
 
     def post_generate(
         self,
         request: InferenceRequest,
+        *,
+        deadline_s: float | None = None,
     ) -> TransportResult[OllamaGenerateResponse]:
         """Send non-streaming ``POST /api/generate`` and parse response."""
         payload = build_generate_payload(request)
-        deadline_s = min(self.config.total_deadline_s, request.config.timeout_s)
+        effective_deadline = (
+            min(self.config.total_deadline_s, request.config.timeout_s)
+            if deadline_s is None
+            else min(self.config.total_deadline_s, request.config.timeout_s, deadline_s)
+        )
         return self._request_json(
             "POST",
             "/api/generate",
             json_payload=payload,
-            deadline_s=deadline_s,
+            deadline_s=effective_deadline,
             parser=lambda raw: parse_generate_payload(raw, expected_model=request.model.tag),
         )
 
     def post_unload(
         self,
         model_tag: str,
+        *,
+        deadline_s: float | None = None,
     ) -> TransportResult[OllamaGenerateResponse]:
         """Explicitly request Ollama to unload ``model_tag`` via ``keep_alive=0``."""
         payload: dict[str, object] = {
@@ -500,6 +513,7 @@ class OllamaHttpTransport:
             "POST",
             "/api/generate",
             json_payload=payload,
+            deadline_s=deadline_s,
             parser=lambda raw: parse_generate_payload(raw, expected_model=model_tag),
         )
 

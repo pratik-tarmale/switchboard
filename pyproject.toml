@@ -39,3 +39,6 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = [
+    "live: opt-in tests requiring a live local Ollama server (skipped by default)",
+]

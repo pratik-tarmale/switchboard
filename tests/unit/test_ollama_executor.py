@@ -6,6 +6,7 @@ import json
 from dataclasses import dataclass, field
 
 import httpx
+import pytest
 
 from switchboard.config import (
     VERIFIED_LARGE_MODEL,
@@ -152,14 +153,24 @@ def _req(
     )
 
 
-def _make_executor(server: FakeOllamaServer, *, p1b: bool = False) -> OllamaExecutor:
+def _make_executor(
+    server: FakeOllamaServer,
+    *,
+    p1b: bool = False,
+    eviction_verify_timeout_s: float = 0.0,
+) -> OllamaExecutor:
     cfg = build_p1b_simultaneous_residency_config() if p1b else build_p1a_single_residency_config()
     transport = OllamaHttpTransport(
         OllamaTransportConfig(base_url=cfg.ollama_base_url),
         transport=httpx.MockTransport(server.handler),
         telemetry_source=TelemetrySource.SIMULATED,
     )
-    return OllamaExecutor(cfg, transport=transport)
+    return OllamaExecutor(
+        cfg,
+        transport=transport,
+        eviction_verify_timeout_s=eviction_verify_timeout_s,
+        eviction_poll_interval_s=0.0,
+    )
 
 
 def test_executor_protocol_cleanup_success_and_simulated_provenance() -> None:
@@ -396,3 +407,151 @@ def test_executor_timeouts_malformed_responses_and_missing_telemetry() -> None:
         assert r_no_tel.telemetry.source == TelemetrySource.UNAVAILABLE
         assert r_no_tel.telemetry.total_duration_ns is None
         assert r_no_tel.telemetry.eval_count is None
+
+
+def test_executor_cumulative_timeout_accounting(monkeypatch: pytest.MonkeyPatch) -> None:
+    server = FakeOllamaServer()
+    server.resident[VERIFIED_SMALL_MODEL.tag] = {
+        "name": VERIFIED_SMALL_MODEL.tag,
+        "model": VERIFIED_SMALL_MODEL.tag,
+        "size": 1_000_000_000,
+        "size_vram": 1_000_000_000,
+        "digest": VERIFIED_SMALL_MODEL.digest,
+    }
+
+    # Test 1: Cumulative wall time >= sum of recorded HTTP stage durations on success
+    with _make_executor(server) as ex_ok:
+        r_ok = ex_ok.execute(_req(model=VERIFIED_SMALL_MODEL))
+        assert r_ok.status == ExecutionStatus.SUCCEEDED
+        assert r_ok.overhead is not None
+        http_parts = [
+            r_ok.overhead.tags_check_ns,
+            r_ok.overhead.residency_before_ns,
+            r_ok.overhead.eviction_ns,
+            r_ok.overhead.eviction_verify_ns,
+            r_ok.overhead.inference_http_ns,
+            r_ok.overhead.residency_after_ns,
+        ]
+        http_sum = sum(v for v in http_parts if v is not None)
+        assert r_ok.overhead.executor_total_wall_ns >= http_sum
+
+    # Test 2: Budget consumed during tags/ps/eviction clamps POST /api/generate to remaining (0.75s)
+    now_ns = 1_000_000_000
+
+    def advancing_clock() -> int:
+        nonlocal now_ns
+        now_ns += 250_000_000
+        return now_ns
+
+    monkeypatch.setattr("switchboard.executors.ollama.time.perf_counter_ns", advancing_clock)
+    req_short = InferenceRequest(
+        request_id="req-cum",
+        step_id="step-cum",
+        model=VERIFIED_LARGE_MODEL,
+        prompt="Test cumulative timeout.",
+        config=InferenceConfig(num_ctx=2048, num_predict=64, keep_alive="5m", timeout_s=5.0),
+    )
+    with _make_executor(server, p1b=False) as ex_cum:
+        r_cum = ex_cum.execute(req_short)
+        assert r_cum.status == ExecutionStatus.FAILED
+        assert r_cum.error is not None
+        assert r_cum.error.kind == ExecutionErrorKind.TIMEOUT
+        assert "(0.75s)" in r_cum.error.message
+
+    # Test 3: Budget fully exhausted before POST /api/generate prevents inference call entirely
+    server.generate_calls.clear()
+    now_ns_2 = 1_000_000_000
+
+    def faster_clock() -> int:
+        nonlocal now_ns_2
+        now_ns_2 += 300_000_000
+        return now_ns_2
+
+    monkeypatch.setattr("switchboard.executors.ollama.time.perf_counter_ns", faster_clock)
+    with _make_executor(server, p1b=False) as ex_exhaust:
+        r_exh = ex_exhaust.execute(req_short)
+        assert r_exh.status == ExecutionStatus.FAILED
+        assert r_exh.error is not None
+        assert r_exh.error.kind == ExecutionErrorKind.TIMEOUT
+        assert "Cumulative executor budget" in r_exh.error.message
+        assert server.generate_calls == []
+
+
+def test_executor_async_eviction_verification_polls_until_absent() -> None:
+    small_entry: dict[str, object] = {
+        "name": VERIFIED_SMALL_MODEL.tag,
+        "model": VERIFIED_SMALL_MODEL.tag,
+        "size": 1_000_000_000,
+        "size_vram": 1_000_000_000,
+        "digest": VERIFIED_SMALL_MODEL.digest,
+    }
+    server = FakeOllamaServer(
+        ps_override_queue=[
+            httpx.Response(200, json={"models": [small_entry]}),  # pre-inference: small resident
+            httpx.Response(200, json={"models": [small_entry]}),  # poll 1: still tearing down
+            httpx.Response(200, json={"models": []}),  # poll 2: teardown complete
+        ]
+    )
+    with _make_executor(server, p1b=False, eviction_verify_timeout_s=1.0) as ex:
+        res = ex.execute(_req(model=VERIFIED_LARGE_MODEL))
+        assert res.status == ExecutionStatus.SUCCEEDED
+        assert res.overhead is not None
+        assert res.overhead.evicted_model_tags == (VERIFIED_SMALL_MODEL.tag,)
+
+
+def test_executor_propagates_shrinking_cumulative_deadline_across_calls(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen_timeouts: list[tuple[str, float]] = []
+    server = FakeOllamaServer()
+    server.resident[VERIFIED_SMALL_MODEL.tag] = {
+        "name": VERIFIED_SMALL_MODEL.tag,
+        "model": VERIFIED_SMALL_MODEL.tag,
+        "size": 1_000_000_000,
+        "size_vram": 1_000_000_000,
+        "digest": VERIFIED_SMALL_MODEL.digest,
+    }
+
+    def tracking_handler(request: httpx.Request) -> httpx.Response:
+        seen_timeouts.append((request.url.path, float(request.extensions["timeout"]["read"])))
+        return server.handler(request)
+
+    now_ns = 1_000_000_000
+
+    def step_clock() -> int:
+        nonlocal now_ns
+        now_ns += 100_000_000  # +0.1s per perf_counter_ns() call
+        return now_ns
+
+    monkeypatch.setattr("switchboard.executors.ollama.time.perf_counter_ns", step_clock)
+    cfg = build_p1a_single_residency_config()
+    transport = OllamaHttpTransport(
+        OllamaTransportConfig(base_url=cfg.ollama_base_url, total_deadline_s=20.0),
+        transport=httpx.MockTransport(tracking_handler),
+        telemetry_source=TelemetrySource.SIMULATED,
+    )
+    req = InferenceRequest(
+        request_id="req-prop",
+        step_id="step-prop",
+        model=VERIFIED_LARGE_MODEL,
+        prompt="Verify shrinking cumulative deadline propagation.",
+        config=InferenceConfig(num_ctx=2048, num_predict=64, keep_alive="5m", timeout_s=10.0),
+    )
+    with OllamaExecutor(
+        cfg,
+        transport=transport,
+        eviction_verify_timeout_s=0.0,
+        eviction_poll_interval_s=0.0,
+    ) as ex:
+        res = ex.execute(req)
+        assert res.status == ExecutionStatus.SUCCEEDED
+
+    # First 5 calls share the cumulative 10.0s budget: tags -> ps -> unload -> verify -> gen
+    budgeted_calls = [t for _, t in seen_timeouts[:5]]
+    assert len(budgeted_calls) == 5
+    assert all(
+        earlier > later for earlier, later in zip(budgeted_calls, budgeted_calls[1:], strict=False)
+    )
+    # Final post-inference /api/ps check uses bounded 5.0s check
+    assert seen_timeouts[5][0] == "/api/ps"
+    assert seen_timeouts[5][1] <= 5.0

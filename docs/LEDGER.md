@@ -219,6 +219,39 @@
   - Implemented `OllamaExecutor` in `src/switchboard/executors/ollama.py` enforcing `approved_keep_alives`, `hardware_validated_max_ctx=2048`, `/api/tags` installed digest verification, pre/post `/api/ps` residency checks, `P1-A` single-slot eviction & verification (protecting unrelated models such as `qwen3:4b-instruct-2507-q4_K_M`), `P1-B` coexistence, and separated `ExecutionOverheadNs` accounting.
   - Added `ADR-0006`; left implementation uncommitted for review without running live inference.
 
+### Entry S1B-03 — Task 1B.3 Bounded Live Validation (`OllamaExecutor`) & Opt-In Live Suite
+- **Date:** `2026-12-06 01:01:33–01:02:38 +05:30`
+- **Commit:** Uncommitted working tree atop `abeedfe` (Task 1B.2 committed at `abeedfe`)
+- **Commands:**
+  ```powershell
+  uv run python scripts\validate_live_1b3.py
+  uv run pytest -q --run-live tests/integration/test_ollama_executor_live.py
+  uv sync --locked; uv run ruff check .; uv run ruff format --check .; uv run mypy src; uv run pytest -q -rs
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, Ollama `0.40.19` (`127.0.0.1:11434`), `RTX 4060 Laptop GPU` (`7794 MiB` free VRAM preflight, `3.5109 GiB` free host RAM preflight), `num_ctx=2048`, `num_predict=64`, `temperature=0.0`, `seed=42`, `keep_alive="5m"`.
+- **Live Validation Results (`bench/results/stage1b3_live.jsonl`, `stage1b3_summary.json`):**
+  - `11` observations recorded (`all_experimental_valid: true`, `all_cumulative_accounting_ok: true`, `invalid_observations: []`).
+  - `P1-A` reuse: `p1a-reuse-1` cold `load_duration=2547.283 ms` (`executor=2890.055 ms`) -> `p1a-reuse-2` warm `load_duration=10.593 ms` (`executor=298.277 ms`, zero eviction).
+  - `P1-A` switch (`S->L->S`): `S->L` evicted `1.5B` (`eviction_ms=8.336 ms`, `eviction_verify_ms=105.767 ms`, `load=4720.206 ms`, `executor=5695.23 ms`); `L->S` evicted `7B` (`eviction_ms=10.278 ms`, `eviction_verify_ms=89.915 ms`, `load=2625.378 ms`, `executor=3081.805 ms`).
+  - `P1-B` coexistence (`S->L->S->L`): both approved models retained simultaneously with zero evictions (`VRAM=5865 MiB`, `avail_ram=2.4531–3.0075 GiB`); warm `1.5B` `315.705 ms`, warm `7B` `934.842 ms`.
+  - Negative rejections (`0` `/api/generate` calls): `neg-req-digest` -> `resource_guard_abort`, `neg-installed-digest` -> `model_unavailable`, `neg-ctx-4096` -> `resource_guard_abort`.
+  - Opt-in live pytest (`--run-live`): `1 passed in 28.03s`; `final_cleanup` verified empty `/api/ps` (`[]`) and restored VRAM (`164 MiB` used / `7794 MiB` free) while preserving BAFFLE `qwen3:4b-instruct-2507-q4_K_M`.
+- **Discoveries & Limitations Recorded:**
+  - First live run revealed Ollama `POST /api/generate {"keep_alive": 0}` returns `200 OK` asynchronously before `/api/ps` finishes tearing down a model (`1.5B` remained briefly in `/api/ps` after `125 ms` unload). Added bounded `/api/ps` eviction verification polling (`eviction_verify_timeout_s=2.0`, `eviction_poll_interval_s=0.05`) in `OllamaExecutor` and bounded cleanup verification polling in the live runner/tests.
+  - Stage 0.1 raw files (`bench/results/stage0_*`) remain untouched.
+
+### Entry S1C-00 — Task 1C.0 Live Evidence Verification, Overwrite Record & Stage 1B.3 Commit
+- **Date:** `2026-12-06 01:10:00 +05:30`
+- **Commit:** Prepared atop `abeedfe` for separate Stage 1B.3 commit
+- **Verification Results:**
+  - Spec SHA-256 unchanged (`17720CC2E2F094F0CA7DB9CF22646ADA66E4472B319C862040412751274EE777`); `git diff c94868a -- specs/ bench/results/stage0_*` empty.
+  - Independently recomputed all metrics from `bench/results/stage1b3_live.jsonl` against `bench/results/stage1b3_summary.json` (`0` discrepancies): `11` total observations = **`8` successful live inferences** (`2` `P1-A` reuse + `2` `P1-A` switching + `4` `P1-B` coexistence) + **`3` expected negative rejections** (`neg-req-digest`, `neg-installed-digest`, `neg-ctx-4096`).
+- **Overwritten Artifact Disclosure & Preserved Async Teardown Evidence:**
+  - Initial `scripts/validate_live_1b3.py` run at `2026-12-05T19:28:02Z` (`task-406`) produced initial `bench/results/stage1b3_live.jsonl` and `bench/results/stage1b3_summary.json`, which were **overwritten** by the `2026-12-05T19:31:33Z` re-run (`task-431`) after adding bounded `/api/ps` verification polling.
+  - Preserved exact evidence from the overwritten initial `19:28:02Z` (`task-406`) run: `11/11` observations passed (`all_experimental_valid: true`, `all_cumulative_accounting_ok: true`); `final_cleanup` sent `keep_alive=0` to `qwen2.5:7b-instruct-q4_K_M` (`9.527 ms`, `ok: true`) and `qwen2.5:1.5b-instruct-q4_K_M` (`124.998 ms`, `ok: true`), yet immediate `/api/ps` reported `resident_after_final_cleanup: ["qwen2.5:1.5b-instruct-q4_K_M"]` with `final_gpu.vram_used_mib: 1367` (`383` baseline + `~984` MiB) before dropping to `ollama ps` empty (`[]`) and `285 MiB` seconds later — confirming asynchronous Ollama `keep_alive=0` teardown.
+
+
+
 
 
 

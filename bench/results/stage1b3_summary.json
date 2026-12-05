@@ -1,0 +1,183 @@
+{
+  "preflight": {
+    "timestamp_utc": "2026-12-05T19:31:33.699369+00:00",
+    "ram": {
+      "ok": true,
+      "memory_load_pct": 77,
+      "total_phys_bytes": 16890322944,
+      "avail_phys_bytes": 3769802752,
+      "avail_phys_gib": 3.5109
+    },
+    "gpu": {
+      "ok": true,
+      "vram_total_mib": 8188,
+      "vram_used_mib": 164,
+      "vram_free_mib": 7794,
+      "gpu_util_pct": 0,
+      "gpu_temp_c": 44
+    },
+    "ollama_version": "0.40.19",
+    "ps_ok": true,
+    "tags_ok": true,
+    "installed_digests": {
+      "qwen2.5:1.5b-instruct-q4_K_M": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    },
+    "baffle_preserved": true,
+    "passed": true
+  },
+  "initial_cleanup": [],
+  "between_cleanup": [
+    {
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 9.366
+    }
+  ],
+  "final_cleanup": [
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 8.676
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 135.778
+    }
+  ],
+  "resident_after_final_cleanup": [],
+  "total_observations": 11,
+  "all_experimental_valid": true,
+  "all_cumulative_accounting_ok": true,
+  "invalid_observations": [],
+  "suite_summary": {
+    "p1a_reuse": [
+      {
+        "step_id": "p1a-reuse-1",
+        "residency_before": "not_resident",
+        "residency_after": "resident",
+        "load_duration_ms": 2547.283,
+        "executor_total_wall_ms": 2890.055,
+        "inference_http_ms": 2842.799,
+        "experimental_valid": true
+      },
+      {
+        "step_id": "p1a-reuse-2",
+        "residency_before": "resident",
+        "residency_after": "resident",
+        "load_duration_ms": 10.593,
+        "executor_total_wall_ms": 298.277,
+        "inference_http_ms": 248.028,
+        "experimental_valid": true
+      }
+    ],
+    "p1a_switch": [
+      {
+        "step_id": "p1a-switch-s2l",
+        "evicted_tags": [
+          "qwen2.5:1.5b-instruct-q4_K_M"
+        ],
+        "eviction_ms": 8.336,
+        "eviction_verify_ms": 105.767,
+        "load_duration_ms": 4720.206,
+        "inference_http_ms": 5531.788,
+        "executor_total_wall_ms": 5695.23,
+        "experimental_valid": true
+      },
+      {
+        "step_id": "p1a-switch-l2s",
+        "evicted_tags": [
+          "qwen2.5:7b-instruct-q4_K_M"
+        ],
+        "eviction_ms": 10.278,
+        "eviction_verify_ms": 89.915,
+        "load_duration_ms": 2625.378,
+        "inference_http_ms": 2929.377,
+        "executor_total_wall_ms": 3081.805,
+        "experimental_valid": true
+      }
+    ],
+    "p1b_coexistence": [
+      {
+        "step_id": "p1b-coexist-1",
+        "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+        "residency_before": "not_resident",
+        "resident_after_tags": [
+          "qwen2.5:1.5b-instruct-q4_K_M"
+        ],
+        "eviction_ns": null,
+        "inference_http_ms": 2533.847,
+        "executor_total_wall_ms": 2584.769,
+        "vram_used_mib_after": 1333,
+        "avail_ram_gib_after": 3.0075,
+        "experimental_valid": true
+      },
+      {
+        "step_id": "p1b-coexist-2",
+        "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+        "residency_before": "not_resident",
+        "resident_after_tags": [
+          "qwen2.5:7b-instruct-q4_K_M",
+          "qwen2.5:1.5b-instruct-q4_K_M"
+        ],
+        "eviction_ns": null,
+        "inference_http_ms": 4828.661,
+        "executor_total_wall_ms": 4955.599,
+        "vram_used_mib_after": 5865,
+        "avail_ram_gib_after": 2.4702,
+        "experimental_valid": true
+      },
+      {
+        "step_id": "p1b-coexist-3",
+        "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+        "residency_before": "resident",
+        "resident_after_tags": [
+          "qwen2.5:1.5b-instruct-q4_K_M",
+          "qwen2.5:7b-instruct-q4_K_M"
+        ],
+        "eviction_ns": null,
+        "inference_http_ms": 257.881,
+        "executor_total_wall_ms": 315.705,
+        "vram_used_mib_after": 5865,
+        "avail_ram_gib_after": 2.4599,
+        "experimental_valid": true
+      },
+      {
+        "step_id": "p1b-coexist-4",
+        "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+        "residency_before": "resident",
+        "resident_after_tags": [
+          "qwen2.5:7b-instruct-q4_K_M",
+          "qwen2.5:1.5b-instruct-q4_K_M"
+        ],
+        "eviction_ns": null,
+        "inference_http_ms": 887.434,
+        "executor_total_wall_ms": 934.842,
+        "vram_used_mib_after": 5865,
+        "avail_ram_gib_after": 2.4531,
+        "experimental_valid": true
+      }
+    ],
+    "negative_rejections": {
+      "neg-req-digest": "resource_guard_abort",
+      "neg-installed-digest": "model_unavailable",
+      "neg-ctx-4096": "resource_guard_abort"
+    }
+  },
+  "final_ram": {
+    "ok": true,
+    "memory_load_pct": 76,
+    "total_phys_bytes": 16890322944,
+    "avail_phys_bytes": 4020633600,
+    "avail_phys_gib": 3.7445
+  },
+  "final_gpu": {
+    "ok": true,
+    "vram_total_mib": 8188,
+    "vram_used_mib": 164,
+    "vram_free_mib": 7794,
+    "gpu_util_pct": 0,
+    "gpu_temp_c": 48
+  }
+}
