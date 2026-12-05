@@ -301,6 +301,7 @@ class ExecutionOverheadNs(StrictContractModel):
     executor_total_wall_ns: StrictInt = Field(ge=0)
     tags_check_ns: StrictInt | None = Field(default=None, ge=0)
     residency_before_ns: StrictInt | None = Field(default=None, ge=0)
+    resource_guard_ns: StrictInt | None = Field(default=None, ge=0)
     eviction_ns: StrictInt | None = Field(default=None, ge=0)
     eviction_verify_ns: StrictInt | None = Field(default=None, ge=0)
     inference_http_ns: StrictInt | None = Field(default=None, ge=0)

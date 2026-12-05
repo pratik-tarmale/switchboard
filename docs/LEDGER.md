@@ -272,6 +272,29 @@
   - Implemented `DeterministicCalculator` and `safe_calculate()` in `src/switchboard/executors/calculator.py` with allowlisted operations (`add`, `subtract`, `multiply`, `divide`, `percentage_of`, `ratio_percent`, `min`, `max`), fresh `localcontext(Context(prec=28))` immune to caller decimal traps, fold-level overflow checks, pre-conversion integer/string size caps, `ROUND_HALF_UP`/`ROUND_HALF_EVEN`, `MAX_OPERATIONS=16`, `MAX_OPERANDS_PER_STEP=8`, `MAX_DECIMAL_PLACES=6`, `MAX_MAGNITUDE=1e9`, and strict rejection of `float`, `bool`, `NaN`, `Inf`, and expression strings.
   - Added `ADR-0007`; verified spec hash and Stage 0.1 evidence before committing Task 1C.1 separately.
 
+### Entry S1C-02 — Task 1C.2 Injectable `ResourceGuard` & `OllamaExecutor` Integration
+- **Date:** `2026-12-06 01:27:40–01:27:46 +05:30`
+- **Commit:** Uncommitted working tree atop `69b54da` (awaiting Task 1C.2 review)
+- **Commands:**
+  ```powershell
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q -rs
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, `uv 0.13.12`, `pydantic 2.14.4` (100% offline via injectable `HostRamProvider`/`GpuVramProvider` + `httpx.MockTransport`; zero live inference).
+- **Result:**
+  - `uv sync --locked`: `Resolved 24 packages in 1ms`, `Checked 24 packages in 2ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `33 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 10 source files`, exit `0`.
+  - `uv run pytest -q -rs`: `68 passed, 1 skipped in 0.34s` (`63` prior + `5` ResourceGuard unit/integration test suites), exit `0`.
+- **Thresholds & Design Recorded:**
+  - Calibrated `ResourcePolicy` from Stage 0.1/1B.3 measurements (`small`: `1450 MiB` free VRAM / `1280 MiB` avail RAM; `large`: `4850 MiB` free VRAM / `1536 MiB` avail RAM; warm/pre-eviction floor: `256 MiB` free VRAM / `1024 MiB` avail RAM after Stage 1D audit tightened the initial `128 MiB`/`512 MiB` draft floors to align with the `1.0 GiB` safety floor).
+  - Separated `WARM_REUSE`, `COLD_LOAD`, `PRE_EVICTION_CHECK`, `POST_EVICTION_LOAD`, and `COEXISTENCE_LOAD` without double-counting resident models; added per-probe `probe_wall_ns` timing on `HostRamSnapshot` and `GpuVramSnapshot`; integrated `check_before_inference` and `check_post_eviction` into `OllamaExecutor` (`resource_guard_ns` tracked in `ExecutionOverheadNs`); added `ADR-0008`.
+
+
 
 
 

@@ -26,6 +26,7 @@ from switchboard.executors.ollama_transport import (
     extract_generate_telemetry,
     ps_result_to_residency_observation,
 )
+from switchboard.resource_guard import ResourceGuard
 
 
 class OllamaExecutor:
@@ -43,6 +44,7 @@ class OllamaExecutor:
         config: SwitchboardConfig | None = None,
         *,
         transport: OllamaHttpTransport | None = None,
+        resource_guard: ResourceGuard | None = None,
         eviction_verify_timeout_s: float = 2.0,
         eviction_poll_interval_s: float = 0.05,
     ) -> None:
@@ -51,6 +53,11 @@ class OllamaExecutor:
             transport
             if transport is not None
             else OllamaHttpTransport(OllamaTransportConfig(base_url=self.config.ollama_base_url))
+        )
+        self._resource_guard = (
+            resource_guard
+            if resource_guard is not None
+            else (None if self.is_simulated else ResourceGuard.create_default())
         )
         self.eviction_verify_timeout_s = max(0.0, eviction_verify_timeout_s)
         self.eviction_poll_interval_s = max(0.0, eviction_poll_interval_s)
@@ -86,6 +93,7 @@ class OllamaExecutor:
         exec_deadline_ns = exec_t0_ns + int(exec_budget_s * 1_000_000_000)
         tags_check_ns: int | None = None
         residency_before_ns: int | None = None
+        resource_guard_ns: int | None = None
         eviction_ns: int | None = None
         eviction_verify_ns: int | None = None
         inference_http_ns: int | None = None
@@ -129,6 +137,7 @@ class OllamaExecutor:
                     executor_total_wall_ns=total_ns,
                     tags_check_ns=tags_check_ns,
                     residency_before_ns=residency_before_ns,
+                    resource_guard_ns=resource_guard_ns,
                     eviction_ns=eviction_ns,
                     eviction_verify_ns=eviction_verify_ns,
                     inference_http_ns=inference_http_ns,
@@ -233,14 +242,37 @@ class OllamaExecutor:
                 ),
             )
 
+        other_approved_tag = (
+            self.config.large_model.tag
+            if request.model.tier == ModelTier.SMALL
+            else self.config.small_model.tag
+        )
+
+        # 3b. ResourceGuard pre-inference check (before eviction or direct load/reuse).
+        if self._resource_guard is not None:
+            rg_t0 = time.perf_counter_ns()
+            rg_pre = self._resource_guard.check_before_inference(
+                request,
+                residency_before,
+                regime=self.config.residency_regime,
+                other_approved_tag=other_approved_tag,
+            )
+            resource_guard_ns = (resource_guard_ns or 0) + max(0, time.perf_counter_ns() - rg_t0)
+            if not rg_pre.allowed:
+                return fail_result(
+                    observed_digest=installed_model.digest,
+                    residency_before=residency_before,
+                    residency_after=residency_before,
+                    error=ExecutionError(
+                        kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
+                        message=f"[{rg_pre.reason.value}] {rg_pre.message}",
+                        retryable=False,
+                    ),
+                )
+
         # 4. P1-A single-slot residency: evict ONLY the other approved Switchboard model if loaded,
         #    and verify its absence before loading target. Never unload unrelated models.
         if self.config.evict_other_models_before_load:
-            other_approved_tag = (
-                self.config.large_model.tag
-                if request.model.tier == ModelTier.SMALL
-                else self.config.small_model.tag
-            )
             other_is_resident = any(
                 m.name == other_approved_tag for m in residency_before.resident_models
             )
@@ -347,6 +379,29 @@ class OllamaExecutor:
                 residency_before = verified_obs
                 evicted_tags = (other_approved_tag,)
 
+                # 4b. ResourceGuard post-eviction check after prior model VRAM has been freed.
+                if self._resource_guard is not None:
+                    rg_t1 = time.perf_counter_ns()
+                    rg_post = self._resource_guard.check_post_eviction(
+                        request,
+                        residency_before,
+                        evicted_model_tag=other_approved_tag,
+                    )
+                    resource_guard_ns = (resource_guard_ns or 0) + max(
+                        0, time.perf_counter_ns() - rg_t1
+                    )
+                    if not rg_post.allowed:
+                        return fail_result(
+                            observed_digest=installed_model.digest,
+                            residency_before=residency_before,
+                            residency_after=residency_before,
+                            error=ExecutionError(
+                                kind=ExecutionErrorKind.RESOURCE_GUARD_ABORT,
+                                message=f"[{rg_post.reason.value}] {rg_post.message}",
+                                retryable=False,
+                            ),
+                        )
+
         # 5. Execute bounded non-streaming inference (no hidden retries or escalation).
         rem_s = remaining_budget_s()
         if rem_s <= 0:
@@ -433,6 +488,7 @@ class OllamaExecutor:
                 executor_total_wall_ns=total_ns,
                 tags_check_ns=tags_check_ns,
                 residency_before_ns=residency_before_ns,
+                resource_guard_ns=resource_guard_ns,
                 eviction_ns=eviction_ns,
                 eviction_verify_ns=eviction_verify_ns,
                 inference_http_ns=inference_http_ns,
