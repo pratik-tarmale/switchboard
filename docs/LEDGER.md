@@ -150,5 +150,54 @@
   - Updated `MockExecutor` to verify model digests against `catalog_digests` / `MockResponseSpec.observed_digest` instead of echoing `request.model.digest`, and checked `residency_after` resident model digests in `InferenceResult`.
   - Original `specs/Switchboard_v3_Build_Spec.pdf` hash (`17720CC2...`) and Stage 0.1 `bench/results/*` verified unchanged against `c94868a`.
 
+### Entry S1B-01 — Task 1B.1 Ollama HTTP Transport, Strict Parsers & Offline MockTransport Tests
+- **Date:** `2026-12-05 20:34:27–20:34:29 +05:30`
+- **Commit:** Uncommitted working tree atop `a9da7db` (awaiting Task 1B.1 review)
+- **Commands:**
+  ```powershell
+  uv add "httpx>=0.28,<1.0"
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16` (`.venv`), `uv 0.13.12`, `httpx 0.29.0`, `pydantic 2.14.4`, `pytest 9.2.0`, `ruff 0.17.6`, `mypy 2.4.1` (100% offline via `httpx.MockTransport`; zero live Ollama calls).
+- **Result:**
+  - `uv sync --locked`: `Resolved 24 packages in 0.80ms`, `Checked 24 packages in 1ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `21 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 7 source files`, exit `0`.
+  - `uv run pytest -q`: `40 passed in 0.24s` (`24` Stage 1A + `16` Task 1B.1 transport/parser tests), exit `0`.
+- **Implementation & Limitations Recorded:**
+  - Restricted transport URL to local HTTP `127.0.0.1:11434` / `localhost:11434` with `trust_env=False`, `follow_redirects=False`, `HTTPTransport(retries=0)`, `max_request_bytes` / `max_response_bytes`, socket timeouts, and wall-clock `total_deadline_s`.
+  - Enforced `httpx.MockTransport` cannot emit `TelemetrySource.MEASURED`; distinguished valid empty `/api/ps` (`NOT_RESIDENT`) from failed `/api/ps` (`UNKNOWN`).
+  - Live `OllamaExecutor` and live residency controller remain unimplemented pending Task 1B.1 review.
+
+### Entry S1B-01R — Task 1B.1R Transport Timeout Audit, Regression Tests & Commit
+- **Date:** `2026-12-06 00:44:57–00:45:03 +05:30`
+- **Commit:** Prepared atop `a9da7db` for Task 1B.1 commit
+- **Commands:**
+  ```powershell
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, `uv 0.13.12`, `httpx 0.29.0`, `pydantic 2.14.4` (100% offline via `httpx.MockTransport`; zero live inference).
+- **Result:**
+  - `uv sync --locked`: `Resolved 24 packages in 0.82ms`, `Checked 24 packages in 1ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `21 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 7 source files`, exit `0`.
+  - `uv run pytest -q`: `40 passed in 0.21s`, exit `0`.
+- **Fixes & Limitations Recorded:**
+  - Clamped per-request HTTPX socket timeouts (`connect`, `read`, `write`, `pool`) to remaining wall-clock budget `remaining_s` via `_clamped_timeout`.
+  - Added wall-clock deadline checkpoints before opening the stream, after headers arrive, during `iter_bytes()`, after body completion (0-chunk/EOF guard), and after JSON/schema parsing so an expired request can never return `ok=True`.
+  - Documented in `ollama_transport.py` and `ADR-0005` that synchronous HTTP operations enforce a best-effort deadline rather than guaranteed mid-syscall cancellation.
+
+
+
 
 

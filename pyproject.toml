@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Residency-aware, step-level model routing for local agentic workflows"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.28,<1.0",
     "pydantic>=2.10,<3.0",
 ]
 
