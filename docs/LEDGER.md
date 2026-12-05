@@ -250,6 +250,29 @@
   - Initial `scripts/validate_live_1b3.py` run at `2026-12-05T19:28:02Z` (`task-406`) produced initial `bench/results/stage1b3_live.jsonl` and `bench/results/stage1b3_summary.json`, which were **overwritten** by the `2026-12-05T19:31:33Z` re-run (`task-431`) after adding bounded `/api/ps` verification polling.
   - Preserved exact evidence from the overwritten initial `19:28:02Z` (`task-406`) run: `11/11` observations passed (`all_experimental_valid: true`, `all_cumulative_accounting_ok: true`); `final_cleanup` sent `keep_alive=0` to `qwen2.5:7b-instruct-q4_K_M` (`9.527 ms`, `ok: true`) and `qwen2.5:1.5b-instruct-q4_K_M` (`124.998 ms`, `ok: true`), yet immediate `/api/ps` reported `resident_after_final_cleanup: ["qwen2.5:1.5b-instruct-q4_K_M"]` with `final_gpu.vram_used_mib: 1367` (`383` baseline + `~984` MiB) before dropping to `ollama ps` empty (`[]`) and `285 MiB` seconds later — confirming asynchronous Ollama `keep_alive=0` teardown.
 
+### Entry S1C-01 — Task 1C.1 Typed Deterministic `Decimal` Calculator & Adversarial Tests
+- **Date:** `2026-12-06 01:15:33–01:22:02 +05:30`
+- **Commit:** Uncommitted working tree atop `be4a679` (awaiting Task 1C.1 review)
+- **Commands:**
+  ```powershell
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q -rs
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, `uv 0.13.12`, `pydantic 2.14.4` (100% offline; zero Ollama/GPU/network calls).
+- **Result:**
+  - `uv sync --locked`: `Resolved 24 packages in 1ms`, `Checked 24 packages in 2ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `30 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 9 source files`, exit `0`.
+  - `uv run pytest -q -rs`: `63 passed, 1 skipped in 0.32s` (`49` prior + `14` calculator unit/adversarial/audit tests; live suite skipped by default), exit `0`.
+- **Design & Limitations Recorded:**
+  - Implemented `DeterministicCalculator` and `safe_calculate()` in `src/switchboard/executors/calculator.py` with allowlisted operations (`add`, `subtract`, `multiply`, `divide`, `percentage_of`, `ratio_percent`, `min`, `max`), fresh `localcontext(Context(prec=28))` immune to caller decimal traps, fold-level overflow checks, pre-conversion integer/string size caps, `ROUND_HALF_UP`/`ROUND_HALF_EVEN`, `MAX_OPERATIONS=16`, `MAX_OPERANDS_PER_STEP=8`, `MAX_DECIMAL_PLACES=6`, `MAX_MAGNITUDE=1e9`, and strict rejection of `float`, `bool`, `NaN`, `Inf`, and expression strings.
+  - Added `ADR-0007`; verified spec hash and Stage 0.1 evidence before committing Task 1C.1 separately.
+
+
 
 
 
