@@ -117,3 +117,38 @@
   - `explicit_unload_prev_ms` (`~790–829 ms`) includes a fixed `750 ms` harness settle sleep; pure HTTP `keep_alive=0` unload latency (`unload_wall_s`) was `13.5–42.9 ms`.
   - Git commit metadata (`e832c92`) retains local `git config` author name/email.
 
+### Entry S1A-01 — Stage 1A Foundation, Typed Contracts, MockExecutor & Quality Gates
+- **Date:** `2026-12-04 21:24:17–21:24:31 +05:30`
+- **Commit:** Uncommitted working tree atop `c94868a` (awaiting Stage 1A approval)
+- **Commands:**
+  ```powershell
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16` (`.venv`), `uv 0.13.12`, `pydantic 2.14.4`, `pytest 9.2.0`, `ruff 0.17.6`, `mypy 2.4.1` (zero Ollama/GPU/network calls during tests).
+- **Result:**
+  - `uv sync --locked`: `Resolved 18 packages in 0.77ms`, `Checked 18 packages in 0.95ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `18 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 6 source files`, exit `0`.
+  - `uv run pytest -q`: `22 passed in 0.16s`, exit `0` (`tests/unit/test_contracts.py`, `tests/unit/test_mock_executor.py`, `tests/unit/test_profiling_harness.py`).
+- **Profiling Harness Corrections & Caveats Recorded:**
+  - Initial `test_inference_config_bounds_and_keep_alive` caught Pydantic coercing `True` -> `1` for `str | int`; fixed `_validate_keep_alive` to `mode="before"`.
+  - Extracted pure helpers (`parse_optional_nonneg_int`, `ns_to_ms`, `compute_tok_per_s`, `classify_residency`, `extract_ollama_telemetry`, `safe_get_ps`) in `scripts/profile_hardware.py` so missing/malformed telemetry remains `None` (not `0`), `/api/ps` failures do not crash exception handlers, and `unload_http_ms` is recorded separately from `settle_delay_ms`.
+  - Stage 0.1 raw evidence files (`bench/results/stage0_*.jsonl`, `stage0_*_summary.json`) remain untouched.
+
+### Entry S1B-00 — Task 1B.0 Pre-Commit Audit & Experimental Design Corrections
+- **Date:** `2026-12-05 20:27:58 +05:30`
+- **Commit:** Audit fixes prepared atop `c94868a` before committing Stage 1A
+- **Changes Verified:**
+  - Enforced `allow_inf_nan=False`, `StrictInt`, `StrictFloat`, and `StrictBool` across `src/switchboard/contracts.py` and `src/switchboard/config.py` to reject silent coercion of booleans, numeric strings, `NaN`, and `Inf`.
+  - Tightened `keep_alive` regex validation and added `hardware_validated_max_ctx = 2048` enforcement in `SwitchboardConfig.validate_request_for_profile`.
+  - Fixed `P1-A` (`build_p1a_single_residency_config`) from `keep_alive=0` to single-slot residency (`max_resident_models=1`, `evict_other_models_before_load=True`, `keep_alive="5m"`) so same-model consecutive requests reuse residency while cross-model switches explicitly evict and verify absence; updated `MockExecutor` and `docs/DECISIONS.md` accordingly (live enforcement deferred to later residency controller).
+  - Updated `MockExecutor` to verify model digests against `catalog_digests` / `MockResponseSpec.observed_digest` instead of echoing `request.model.digest`, and checked `residency_after` resident model digests in `InferenceResult`.
+  - Original `specs/Switchboard_v3_Build_Spec.pdf` hash (`17720CC2...`) and Stage 0.1 `bench/results/*` verified unchanged against `c94868a`.
+
+
+

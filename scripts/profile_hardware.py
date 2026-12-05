@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -98,7 +98,7 @@ class ResourceSampler:
             )
             self._stop.wait(self.interval_s)
 
-    def __enter__(self) -> "ResourceSampler":
+    def __enter__(self) -> ResourceSampler:
         self._thread = threading.Thread(target=self._run, daemon=True)
         self._thread.start()
         return self
@@ -111,7 +111,9 @@ class ResourceSampler:
     def summary(self) -> dict[str, Any]:
         if not self.samples:
             return {"sample_count": 0}
-        rams = [s["avail_phys_bytes"] for s in self.samples if s.get("avail_phys_bytes") is not None]
+        rams = [
+            s["avail_phys_bytes"] for s in self.samples if s.get("avail_phys_bytes") is not None
+        ]
         vrams = [s["vram_used_mib"] for s in self.samples if s.get("vram_used_mib") is not None]
         utils = [s["gpu_util_pct"] for s in self.samples if s.get("gpu_util_pct") is not None]
         return {
@@ -128,7 +130,9 @@ def api_get(path: str, timeout_s: float = 10.0) -> dict[str, Any]:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def api_post(path: str, payload: dict[str, Any], timeout_s: float = 120.0) -> tuple[dict[str, Any], float]:
+def api_post(
+    path: str, payload: dict[str, Any], timeout_s: float = 120.0
+) -> tuple[dict[str, Any], float]:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         f"{OLLAMA_URL}{path}",
@@ -143,12 +147,93 @@ def api_post(path: str, payload: dict[str, Any], timeout_s: float = 120.0) -> tu
     return parsed, wall_s
 
 
+def parse_optional_nonneg_int(value: Any) -> int | None:
+    """Parse an integer telemetry value >= 0, preserving missing/malformed values as None."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value >= 0 else None
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped:
+            return None
+        try:
+            parsed = int(stripped)
+        except ValueError:
+            return None
+        return parsed if parsed >= 0 else None
+    return None
+
+
+def ns_to_ms(duration_ns: int | None) -> float | None:
+    """Convert non-negative nanoseconds to milliseconds without coercing None to zero."""
+    if duration_ns is None or duration_ns < 0:
+        return None
+    return round(duration_ns / 1_000_000.0, 2)
+
+
+def compute_tok_per_s(tokens: int | None, duration_ns: int | None) -> float | None:
+    """Compute token throughput (tok/s) from token count and nanosecond duration."""
+    if tokens is None or duration_ns is None or tokens < 0 or duration_ns <= 0:
+        return None
+    return round(tokens / (duration_ns / 1_000_000_000.0), 2)
+
+
+def classify_residency(
+    model: str, resident_before: list[dict[str, Any]] | None
+) -> tuple[bool | None, str]:
+    """Classify cold/warm/unknown residency strictly from pre-request /api/ps state."""
+    if resident_before is None:
+        return None, "unknown"
+    was_resident = any(m.get("name") == model for m in resident_before)
+    return was_resident, ("warm" if was_resident else "cold")
+
+
+def extract_ollama_telemetry(res: dict[str, Any]) -> dict[str, Any]:
+    """Extract Ollama nanosecond timings and token counts while keeping missing fields None."""
+    total_ns = parse_optional_nonneg_int(res.get("total_duration"))
+    load_ns = parse_optional_nonneg_int(res.get("load_duration"))
+    prompt_ns = parse_optional_nonneg_int(res.get("prompt_eval_duration"))
+    eval_ns = parse_optional_nonneg_int(res.get("eval_duration"))
+    prompt_tok = parse_optional_nonneg_int(res.get("prompt_eval_count"))
+    eval_tok = parse_optional_nonneg_int(res.get("eval_count"))
+
+    core_fields = (total_ns, load_ns, prompt_ns, eval_ns, prompt_tok, eval_tok)
+    return {
+        "total_duration_ns": total_ns,
+        "total_duration_ms": ns_to_ms(total_ns),
+        "load_duration_ns": load_ns,
+        "load_duration_ms": ns_to_ms(load_ns),
+        "prompt_eval_count": prompt_tok,
+        "prompt_eval_duration_ns": prompt_ns,
+        "prompt_eval_duration_ms": ns_to_ms(prompt_ns),
+        "prefill_tok_per_s": compute_tok_per_s(prompt_tok, prompt_ns),
+        "eval_count": eval_tok,
+        "eval_duration_ns": eval_ns,
+        "eval_duration_ms": ns_to_ms(eval_ns),
+        "decode_tok_per_s": compute_tok_per_s(eval_tok, eval_ns),
+        "telemetry_incomplete": any(v is None for v in core_fields),
+        "short_generation_warning": (
+            eval_tok < MIN_REPRESENTATIVE_EVAL_TOKENS if eval_tok is not None else None
+        ),
+    }
+
+
 def parse_ps(ps_payload: dict[str, Any]) -> list[dict[str, Any]]:
     models = []
-    for item in ps_payload.get("models", []):
-        size = int(item.get("size", 0) or 0)
-        size_vram = int(item.get("size_vram", 0) or 0)
-        ratio = round(size_vram / size, 4) if size > 0 else None
+    raw_models = ps_payload.get("models")
+    if not isinstance(raw_models, list):
+        return models
+    for item in raw_models:
+        if not isinstance(item, dict):
+            continue
+        size = parse_optional_nonneg_int(item.get("size"))
+        size_vram = parse_optional_nonneg_int(item.get("size_vram"))
+        ratio = (
+            round(size_vram / size, 4)
+            if size is not None and size_vram is not None and size > 0
+            else None
+        )
         models.append(
             {
                 "name": item.get("name"),
@@ -156,7 +241,7 @@ def parse_ps(ps_payload: dict[str, Any]) -> list[dict[str, Any]]:
                 "size_bytes": size,
                 "size_vram_bytes": size_vram,
                 "gpu_offload_ratio": ratio,
-                "context_length": item.get("context_length"),
+                "context_length": parse_optional_nonneg_int(item.get("context_length")),
                 "expires_at": item.get("expires_at"),
                 "runner": item.get("runner"),
             }
@@ -164,21 +249,34 @@ def parse_ps(ps_payload: dict[str, Any]) -> list[dict[str, Any]]:
     return models
 
 
+def safe_get_ps(timeout_s: float = 10.0) -> list[dict[str, Any]] | None:
+    """Query /api/ps safely, returning None when residency state is unavailable."""
+    try:
+        return parse_ps(api_get("/api/ps", timeout_s=timeout_s))
+    except Exception:
+        return None
+
+
 def get_installed_tags() -> dict[str, dict[str, Any]]:
     tags = api_get("/api/tags", timeout_s=10.0)
     return {m["name"]: m for m in tags.get("models", [])}
 
 
-def unload_model(model: str, timeout_s: float = 30.0) -> dict[str, Any]:
-    ps_before = parse_ps(api_get("/api/ps"))
-    was_resident = any(m["name"] == model for m in ps_before)
+def unload_model(
+    model: str, timeout_s: float = 30.0, settle_delay_s: float = 0.75
+) -> dict[str, Any]:
+    ps_before = safe_get_ps()
+    was_resident, _ = classify_residency(model, ps_before)
     res, wall_s = api_post("/api/generate", {"model": model, "keep_alive": 0}, timeout_s=timeout_s)
-    time.sleep(0.75)
-    ps_after = parse_ps(api_get("/api/ps"))
+    if settle_delay_s > 0:
+        time.sleep(settle_delay_s)
+    ps_after = safe_get_ps()
     return {
         "model": model,
         "was_resident": was_resident,
         "unload_wall_s": round(wall_s, 4),
+        "unload_http_ms": round(wall_s * 1000.0, 2),
+        "settle_delay_ms": round(settle_delay_s * 1000.0, 2),
         "done": res.get("done"),
         "resident_after": ps_after,
     }
@@ -212,7 +310,8 @@ def build_prompt(target_tokens: int, nonce: str, min_output_words: int = 90) -> 
         fee = 250 + (idx * 35) % 900
         clause = (
             f"Clause {idx:03d}: Students in cohort {idx % 7 + 1} require {pct}% attendance, "
-            f"submit medical proof within {days} working days, and incur a late administrative fee of INR {fee}."
+            f"submit medical proof within {days} working days, "
+            f"and incur a late administrative fee of INR {fee}."
         )
         clauses.append(clause)
         word_count += len(clause.split())
@@ -247,15 +346,14 @@ def run_single_inference(
     extra_fields: dict[str, Any] | None = None,
     jsonl_fh: Any = None,
 ) -> dict[str, Any]:
-    ps_before = parse_ps(api_get("/api/ps"))
+    ps_before = safe_get_ps()
     ram_before = get_ram_snapshot()
     gpu_before = get_gpu_snapshot()
-    was_resident = any(m["name"] == model for m in ps_before)
+    was_resident, residency_cls = classify_residency(model, ps_before)
 
     if ram_before["avail_phys_bytes"] < MIN_SAFE_AVAIL_RAM_BYTES:
-        raise RuntimeError(
-            f"Safety abort before {phase}: available RAM {ram_before['avail_phys_gib']} GiB < 1.0 GiB"
-        )
+        avail_gib = ram_before["avail_phys_gib"]
+        raise RuntimeError(f"Safety abort before {phase}: available RAM {avail_gib} GiB < 1.0 GiB")
 
     payload = {
         "model": model,
@@ -271,7 +369,7 @@ def run_single_inference(
     }
 
     record: dict[str, Any] = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "phase": phase,
         "rep": rep,
         "is_warmup": is_warmup,
@@ -282,7 +380,7 @@ def run_single_inference(
         "keep_alive": cfg.keep_alive,
         "resident_before": ps_before,
         "model_was_resident_before": was_resident,
-        "residency_classification": "warm" if was_resident else "cold",
+        "residency_classification": residency_cls,
         "ram_before": ram_before,
         "gpu_before": gpu_before,
     }
@@ -291,21 +389,17 @@ def run_single_inference(
         with ResourceSampler(interval_s=0.2) as sampler:
             res, wall_s = api_post("/api/generate", payload, timeout_s=cfg.timeout_s)
         sampled_peak = sampler.summary()
-        ps_after = parse_ps(api_get("/api/ps"))
+        ps_after = safe_get_ps()
         ram_after = get_ram_snapshot()
         gpu_after = get_gpu_snapshot()
 
-        total_ns = int(res.get("total_duration") or 0)
-        load_ns = int(res.get("load_duration") or 0)
-        prompt_ns = int(res.get("prompt_eval_duration") or 0)
-        eval_ns = int(res.get("eval_duration") or 0)
-        prompt_tok = int(res.get("prompt_eval_count") or 0)
-        eval_tok = int(res.get("eval_count") or 0)
+        telemetry = extract_ollama_telemetry(res)
 
-        prefill_tps = round(prompt_tok / (prompt_ns / 1e9), 2) if prompt_ns > 0 else None
-        decode_tps = round(eval_tok / (eval_ns / 1e9), 2) if eval_ns > 0 else None
-
-        active_after = next((m for m in ps_after if m["name"] == model), None)
+        active_after = (
+            next((m for m in ps_after if m.get("name") == model), None)
+            if ps_after is not None
+            else None
+        )
         offload_ratio = active_after.get("gpu_offload_ratio") if active_after else None
         unexpected_cpu_spill = (
             offload_ratio is not None and offload_ratio < 0.999 and not allow_partial_offload
@@ -319,19 +413,7 @@ def run_single_inference(
                 "wall_time_s": round(wall_s, 4),
                 "wall_time_ms": round(wall_s * 1000.0, 2),
                 "done_reason": res.get("done_reason"),
-                "total_duration_ns": total_ns,
-                "total_duration_ms": round(total_ns / 1e6, 2),
-                "load_duration_ns": load_ns,
-                "load_duration_ms": round(load_ns / 1e6, 2),
-                "prompt_eval_count": prompt_tok,
-                "prompt_eval_duration_ns": prompt_ns,
-                "prompt_eval_duration_ms": round(prompt_ns / 1e6, 2),
-                "prefill_tok_per_s": prefill_tps,
-                "eval_count": eval_tok,
-                "eval_duration_ns": eval_ns,
-                "eval_duration_ms": round(eval_ns / 1e6, 2),
-                "decode_tok_per_s": decode_tps,
-                "short_generation_warning": eval_tok < MIN_REPRESENTATIVE_EVAL_TOKENS,
+                **telemetry,
                 "unexpected_cpu_spill": unexpected_cpu_spill,
                 "resident_after": ps_after,
                 "ram_after": ram_after,
@@ -345,7 +427,7 @@ def run_single_inference(
                 "ok": False,
                 "timed_out": isinstance(exc, TimeoutError) or "timed out" in str(exc).lower(),
                 "error": str(exc),
-                "resident_after": parse_ps(api_get("/api/ps")),
+                "resident_after": safe_get_ps(),
                 "ram_after": get_ram_snapshot(),
                 "gpu_after": get_gpu_snapshot(),
             }
@@ -373,24 +455,26 @@ def summarize_records(records: list[dict[str, Any]], cfg: ProfileConfig) -> dict
     def model_stats(model: str) -> dict[str, Any]:
         r1 = [r for r in ok_recs if r["model"] == model and r["phase"] == "R1_cold"]
         r2 = [r for r in ok_recs if r["model"] == model and r["phase"].startswith("R2_warm")]
-        r2_rep = [r for r in r2 if not r.get("short_generation_warning")]
+        r2_rep = [r for r in r2 if r.get("short_generation_warning") is False]
         r2_by_len: dict[str, Any] = {}
         for tlen in sorted({r["target_input_tokens"] for r in r2 if r.get("target_input_tokens")}):
             sub = [r for r in r2 if r["target_input_tokens"] == tlen]
             r2_by_len[str(tlen)] = {
                 "n": len(sub),
-                "actual_prompt_tokens": [r["prompt_eval_count"] for r in sub],
-                "actual_eval_tokens": [r["eval_count"] for r in sub],
-                "median_wall_ms": median_or_none([r["wall_time_ms"] for r in sub]),
-                "median_prefill_tok_per_s": median_or_none([r["prefill_tok_per_s"] for r in sub]),
-                "median_decode_tok_per_s": median_or_none([r["decode_tok_per_s"] for r in sub]),
+                "actual_prompt_tokens": [r.get("prompt_eval_count") for r in sub],
+                "actual_eval_tokens": [r.get("eval_count") for r in sub],
+                "median_wall_ms": median_or_none([r.get("wall_time_ms") for r in sub]),
+                "median_prefill_tok_per_s": median_or_none(
+                    [r.get("prefill_tok_per_s") for r in sub]
+                ),
+                "median_decode_tok_per_s": median_or_none([r.get("decode_tok_per_s") for r in sub]),
             }
         all_model = r1 + r2
         vram_sizes = [
             m["size_vram_bytes"]
             for r in all_model
-            for m in r.get("resident_after", [])
-            if m["name"] == model
+            for m in (r.get("resident_after") or [])
+            if m.get("name") == model and m.get("size_vram_bytes") is not None
         ]
         sampled_peaks = [
             r["sampled_peak_during_call"].get("peak_vram_used_mib")
@@ -404,15 +488,17 @@ def summarize_records(records: list[dict[str, Any]], cfg: ProfileConfig) -> dict
         ]
         return {
             "r1_cold_n": len(r1),
-            "r1_median_wall_ms": median_or_none([r["wall_time_ms"] for r in r1]),
-            "r1_median_load_ms": median_or_none([r["load_duration_ms"] for r in r1]),
-            "r1_median_decode_tok_per_s": median_or_none([r["decode_tok_per_s"] for r in r1]),
+            "r1_median_wall_ms": median_or_none([r.get("wall_time_ms") for r in r1]),
+            "r1_median_load_ms": median_or_none([r.get("load_duration_ms") for r in r1]),
+            "r1_median_decode_tok_per_s": median_or_none([r.get("decode_tok_per_s") for r in r1]),
             "r2_warm_n": len(r2),
             "r2_representative_n": len(r2_rep),
-            "r2_median_wall_ms": median_or_none([r["wall_time_ms"] for r in r2]),
-            "r2_median_load_ms": median_or_none([r["load_duration_ms"] for r in r2]),
-            "r2_median_prefill_tok_per_s": median_or_none([r["prefill_tok_per_s"] for r in r2]),
-            "r2_median_decode_tok_per_s": median_or_none([r["decode_tok_per_s"] for r in r2_rep]),
+            "r2_median_wall_ms": median_or_none([r.get("wall_time_ms") for r in r2]),
+            "r2_median_load_ms": median_or_none([r.get("load_duration_ms") for r in r2]),
+            "r2_median_prefill_tok_per_s": median_or_none([r.get("prefill_tok_per_s") for r in r2]),
+            "r2_median_decode_tok_per_s": median_or_none(
+                [r.get("decode_tok_per_s") for r in r2_rep]
+            ),
             "r2_by_prompt_length": r2_by_len,
             "ps_size_vram_bytes": max(vram_sizes) if vram_sizes else None,
             "sampled_peak_vram_used_mib": max(sampled_peaks) if sampled_peaks else None,
@@ -422,6 +508,24 @@ def summarize_records(records: list[dict[str, Any]], cfg: ProfileConfig) -> dict
     r3_s2l = [r for r in ok_recs if r["phase"] == "R3_switch_s2l"]
     r3_l2s = [r for r in ok_recs if r["phase"] == "R3_switch_l2s"]
     r4 = [r for r in records if r["phase"].startswith("R4_coexist")]
+
+    def _unload_http_ms(rec: dict[str, Any]) -> float | None:
+        if rec.get("unload_http_ms") is not None:
+            return float(rec["unload_http_ms"])
+        uc = rec.get("unload_check") or {}
+        if uc.get("unload_http_ms") is not None:
+            return float(uc["unload_http_ms"])
+        if uc.get("unload_wall_s") is not None:
+            return round(float(uc["unload_wall_s"]) * 1000.0, 2)
+        return None
+
+    def _settle_ms(rec: dict[str, Any]) -> float | None:
+        if rec.get("settle_delay_ms") is not None:
+            return float(rec["settle_delay_ms"])
+        uc = rec.get("unload_check") or {}
+        if uc.get("settle_delay_ms") is not None:
+            return float(uc["settle_delay_ms"])
+        return None
 
     return {
         "config": cfg.__dict__,
@@ -433,13 +537,31 @@ def summarize_records(records: list[dict[str, Any]], cfg: ProfileConfig) -> dict
         },
         "r3_switching": {
             "small_to_large_n": len(r3_s2l),
-            "small_to_large_median_wall_ms": median_or_none([r["wall_time_ms"] for r in r3_s2l]),
-            "small_to_large_median_load_ms": median_or_none([r["load_duration_ms"] for r in r3_s2l]),
-            "small_to_large_median_unload_prev_ms": median_or_none([r.get("explicit_unload_prev_ms") for r in r3_s2l]),
+            "small_to_large_median_wall_ms": median_or_none(
+                [r.get("wall_time_ms") for r in r3_s2l]
+            ),
+            "small_to_large_median_load_ms": median_or_none(
+                [r.get("load_duration_ms") for r in r3_s2l]
+            ),
+            "small_to_large_median_unload_http_ms": median_or_none(
+                [_unload_http_ms(r) for r in r3_s2l]
+            ),
+            "small_to_large_median_settle_delay_ms": median_or_none(
+                [_settle_ms(r) for r in r3_s2l]
+            ),
             "large_to_small_n": len(r3_l2s),
-            "large_to_small_median_wall_ms": median_or_none([r["wall_time_ms"] for r in r3_l2s]),
-            "large_to_small_median_load_ms": median_or_none([r["load_duration_ms"] for r in r3_l2s]),
-            "large_to_small_median_unload_prev_ms": median_or_none([r.get("explicit_unload_prev_ms") for r in r3_l2s]),
+            "large_to_small_median_wall_ms": median_or_none(
+                [r.get("wall_time_ms") for r in r3_l2s]
+            ),
+            "large_to_small_median_load_ms": median_or_none(
+                [r.get("load_duration_ms") for r in r3_l2s]
+            ),
+            "large_to_small_median_unload_http_ms": median_or_none(
+                [_unload_http_ms(r) for r in r3_l2s]
+            ),
+            "large_to_small_median_settle_delay_ms": median_or_none(
+                [_settle_ms(r) for r in r3_l2s]
+            ),
         },
         "r4_coexistence": [
             {
@@ -509,7 +631,8 @@ def main() -> int:
             raise RuntimeError("Stopping: 2 consecutive inference failures.")
         if rec.get("unexpected_cpu_spill"):
             raise RuntimeError(
-                f"Stopping: unexpected partial CPU offload on {rec['model']}: {rec['resident_after']}"
+                f"Stopping: unexpected partial CPU offload on {rec['model']}: "
+                f"{rec['resident_after']}"
             )
         if time.monotonic() - t_start > cfg.max_total_s:
             raise RuntimeError(f"Stopping: exceeded max_total_s={cfg.max_total_s}s.")
@@ -555,7 +678,7 @@ def main() -> int:
                         records.append(rec)
                         check_guardrails(rec)
 
-                # R2: 1 warmup + 3 measured warm requests per model at ~128, ~512, ~1536 input tokens
+                # R2: 1 warmup + 3 measured warm requests per model at ~128/512/1536 input tokens
                 for model in (cfg.small_model, cfg.large_model):
                     unload_all([cfg.small_model, cfg.large_model])
                     warm_prompt = build_prompt(128, nonce=f"r2-warmup-{model}", min_output_words=85)
@@ -591,7 +714,7 @@ def main() -> int:
                             records.append(rec)
                             check_guardrails(rec)
 
-                # R3: 3 small -> large -> small switching cycles under controlled single-model residency
+                # R3: 3 small -> large -> small cycles under controlled single-model residency
                 for cycle in range(1, 4):
                     unload_all([cfg.small_model, cfg.large_model])
                     p_seed = build_prompt(128, nonce=f"r3-seed-{cycle}", min_output_words=85)
@@ -622,7 +745,12 @@ def main() -> int:
                         prompt=p_large,
                         target_input_tokens=128,
                         cfg=cfg,
-                        extra_fields={"explicit_unload_prev_ms": evict_s2l_ms, "unload_check": u1},
+                        extra_fields={
+                            "explicit_unload_prev_ms": evict_s2l_ms,
+                            "unload_http_ms": u1["unload_http_ms"],
+                            "settle_delay_ms": u1["settle_delay_ms"],
+                            "unload_check": u1,
+                        },
                         jsonl_fh=fh,
                     )
                     records.append(r_s2l)
@@ -641,13 +769,18 @@ def main() -> int:
                         prompt=p_small,
                         target_input_tokens=128,
                         cfg=cfg,
-                        extra_fields={"explicit_unload_prev_ms": evict_l2s_ms, "unload_check": u2},
+                        extra_fields={
+                            "explicit_unload_prev_ms": evict_l2s_ms,
+                            "unload_http_ms": u2["unload_http_ms"],
+                            "settle_delay_ms": u2["settle_delay_ms"],
+                            "unload_check": u2,
+                        },
                         jsonl_fh=fh,
                     )
                     records.append(r_l2s)
                     check_guardrails(r_l2s)
 
-                # R4: Coexistence probe (do NOT unload small first; observe Ollama eviction/residency)
+                # R4: Coexistence probe (do NOT unload small first; observe eviction/residency)
                 unload_all([cfg.small_model, cfg.large_model])
                 r4_small = run_single_inference(
                     phase="R4_coexist_step1_small",
