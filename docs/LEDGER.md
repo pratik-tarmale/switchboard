@@ -197,6 +197,29 @@
   - Added wall-clock deadline checkpoints before opening the stream, after headers arrive, during `iter_bytes()`, after body completion (0-chunk/EOF guard), and after JSON/schema parsing so an expired request can never return `ok=True`.
   - Documented in `ollama_transport.py` and `ADR-0005` that synchronous HTTP operations enforce a best-effort deadline rather than guaranteed mid-syscall cancellation.
 
+### Entry S1B-02 — Task 1B.2 `OllamaExecutor`, Residency Control & Offline Tests
+- **Date:** `2026-12-06 00:49:08–00:49:16 +05:30`
+- **Commit:** Uncommitted working tree atop `36def40` (awaiting Task 1B.2 review)
+- **Commands:**
+  ```powershell
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, `uv 0.13.12`, `httpx 0.29.0`, `pydantic 2.14.4` (100% offline via `httpx.MockTransport`; zero live inference).
+- **Result:**
+  - `uv sync --locked`: `Resolved 24 packages in 1ms`, `Checked 24 packages in 1ms`, exit `0`.
+  - `uv run ruff check .`: `All checks passed!`, exit `0`.
+  - `uv run ruff format --check .`: `24 files already formatted`, exit `0`.
+  - `uv run mypy src`: `Success: no issues found in 8 source files`, exit `0`.
+  - `uv run pytest -q`: `46 passed in 0.28s` (`40` prior + `6` Task 1B.2 executor test suites), exit `0`.
+- **Implementation & Limitations Recorded:**
+  - Implemented `OllamaExecutor` in `src/switchboard/executors/ollama.py` enforcing `approved_keep_alives`, `hardware_validated_max_ctx=2048`, `/api/tags` installed digest verification, pre/post `/api/ps` residency checks, `P1-A` single-slot eviction & verification (protecting unrelated models such as `qwen3:4b-instruct-2507-q4_K_M`), `P1-B` coexistence, and separated `ExecutionOverheadNs` accounting.
+  - Added `ADR-0006`; left implementation uncommitted for review without running live inference.
+
+
 
 
 

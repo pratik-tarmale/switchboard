@@ -49,6 +49,7 @@ class SwitchboardConfig(StrictContractModel):
     hardware_validated_max_ctx: StrictInt = Field(
         default=HARDWARE_VALIDATED_MAX_CTX, ge=256, le=32768
     )
+    approved_keep_alives: tuple[str | StrictInt, ...] = Field(default=("5m",), min_length=1)
     default_inference: InferenceConfig = Field(default_factory=InferenceConfig)
     ollama_base_url: str = Field(default="http://127.0.0.1:11434", min_length=1)
 
@@ -77,6 +78,11 @@ class SwitchboardConfig(StrictContractModel):
                 f"default_inference.num_ctx ({self.default_inference.num_ctx}) exceeds "
                 f"hardware_validated_max_ctx ({self.hardware_validated_max_ctx})"
             )
+        if not self._is_approved_keep_alive(self.default_inference.keep_alive):
+            raise ValueError(
+                f"default_inference.keep_alive ({self.default_inference.keep_alive!r}) is not in "
+                f"approved_keep_alives ({self.approved_keep_alives!r})"
+            )
 
         if self.residency_regime == ResidencyRegime.SINGLE_MODEL:
             if self.max_resident_models != 1 or not self.evict_other_models_before_load:
@@ -92,11 +98,17 @@ class SwitchboardConfig(StrictContractModel):
 
         return self
 
+    def _is_approved_keep_alive(self, value: str | int) -> bool:
+        return any(
+            type(value) is type(allowed) and value == allowed
+            for allowed in self.approved_keep_alives
+        )
+
     def model_for_tier(self, tier: ModelTier) -> ModelIdentity:
         return self.small_model if tier == ModelTier.SMALL else self.large_model
 
     def validate_request_for_profile(self, request: InferenceRequest) -> None:
-        """Verify request context bounds and pinned identity match this profile."""
+        """Verify request context bounds, keep_alive, and pinned identity match this profile."""
         expected = self.model_for_tier(request.model.tier)
         if request.model.tag != expected.tag or request.model.digest != expected.digest:
             raise ValueError(
@@ -107,6 +119,11 @@ class SwitchboardConfig(StrictContractModel):
             raise ValueError(
                 f"request num_ctx ({request.config.num_ctx}) exceeds hardware-validated limit "
                 f"({self.hardware_validated_max_ctx})"
+            )
+        if not self._is_approved_keep_alive(request.config.keep_alive):
+            raise ValueError(
+                f"request keep_alive ({request.config.keep_alive!r}) is not in "
+                f"approved_keep_alives ({self.approved_keep_alives!r})"
             )
 
 

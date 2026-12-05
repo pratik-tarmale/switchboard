@@ -295,6 +295,19 @@ class ExecutionError(StrictContractModel):
     raw_detail: str | None = None
 
 
+class ExecutionOverheadNs(StrictContractModel):
+    """Nanosecond breakdown separating total executor time from individual HTTP calls."""
+
+    executor_total_wall_ns: StrictInt = Field(ge=0)
+    tags_check_ns: StrictInt | None = Field(default=None, ge=0)
+    residency_before_ns: StrictInt | None = Field(default=None, ge=0)
+    eviction_ns: StrictInt | None = Field(default=None, ge=0)
+    eviction_verify_ns: StrictInt | None = Field(default=None, ge=0)
+    inference_http_ns: StrictInt | None = Field(default=None, ge=0)
+    residency_after_ns: StrictInt | None = Field(default=None, ge=0)
+    evicted_model_tags: tuple[str, ...] = ()
+
+
 class InferenceRequest(StrictContractModel):
     """Validated input contract passed to an executor."""
 
@@ -336,6 +349,7 @@ class InferenceResult(StrictContractModel):
     residency_before: ResidencyObservation
     residency_after: ResidencyObservation
     telemetry: TimingAndTokenTelemetry
+    overhead: ExecutionOverheadNs | None = None
     error: ExecutionError | None = None
 
     @field_validator("expected_digest", "observed_digest")

@@ -486,6 +486,23 @@ class OllamaHttpTransport:
             parser=lambda raw: parse_generate_payload(raw, expected_model=request.model.tag),
         )
 
+    def post_unload(
+        self,
+        model_tag: str,
+    ) -> TransportResult[OllamaGenerateResponse]:
+        """Explicitly request Ollama to unload ``model_tag`` via ``keep_alive=0``."""
+        payload: dict[str, object] = {
+            "model": model_tag,
+            "keep_alive": 0,
+            "stream": False,
+        }
+        return self._request_json(
+            "POST",
+            "/api/generate",
+            json_payload=payload,
+            parser=lambda raw: parse_generate_payload(raw, expected_model=model_tag),
+        )
+
     def _deadline_exceeded_result[T: BaseModel](
         self,
         *,
