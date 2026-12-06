@@ -376,3 +376,21 @@
 - **Result:**
   - Audited retrieval ID uniqueness, canonical hashing, deterministic ranking, corpus bounds, and missing-evidence semantics; included `section_heading` and sorted `workflow_kinds` in canonical `doc_hash`, clamped zero-token `_avgdl` to `1.0` to prevent `ZeroDivisionError`, and verified hit `corpus_id`, `citation_id`, duplicate citation, and `passage_hash` consistency on `RetrievalResult`.
   - Added regression tests (`99 passed, 1 skipped` in `pytest -q -rs`); all five quality gates (`uv sync --locked`, `ruff check .`, `ruff format --check .`, `mypy src`, `pytest`), secret scan, and historical spec/evidence diff passed cleanly.
+
+### Entry S2C-01 — Typed W1/W2 Validators, Strict JSON Parsing, and Bounded Context Packing
+- **Date:** `2026-12-06 13:12:00 +05:30`
+- **Commit:** Uncommitted atop `db2111c` (held for review)
+- **Result:**
+  - Stage 2B committed cleanly at `db2111c` prior to Stage 2C work.
+  - Added strict bounded JSON object parser (`parse_strict_json_object` in `src/switchboard/validators/json_parser.py`) rejecting duplicate keys, `NaN`/`Infinity`, oversized inputs (`> 16,384` bytes), nesting `> 8`, and trailing/prefixed prose.
+  - Added `ContextPacker` and `build_context_packed_prompt_builder` (`src/switchboard/validators/context_packer.py`) packing untrusted evidence blocks deterministically within `num_ctx=2048` while reserving `256` generation tokens and escaping `[/_UNTRUSTED_EVIDENCE]` delimiter injections.
+  - Added `SwitchboardStepValidator` and strict W1/W2 schemas (`src/switchboard/validators/workflow_validators.py`) integrating through `StepValidator`, separating `schema_valid`, `citation_valid`, `factually_supported`, `numerical_consistent`, `EVIDENCE_MISSING` (`ABSTAIN`), and `POLICY_DENIED` (`REFUSE`), verifying `passage_hash` values, validating calculator arguments and recomputing `safe_calculate(...)`, and preventing model-generated tool/workflow overrides; documented in ADR-0011 (`docs/adr/0011-typed-validators-and-context-packing.md`).
+  - Added offline tests in `tests/unit/test_validators_and_context.py` verifying valid W1/W2 end-to-end flows, strict JSON failures, invented citations, tampered hashes, unsupported numbers, citation-only hallucinations, contradictory calculations, delimiter-escaping injections, context truncation, abstentions, and policy denials. Spec SHA-256 unchanged and historical `bench/results/` untouched (`git diff --exit-code db2111c` exit `0`).
+
+### Entry S2C-02 — Stage 2C Audit & Separate Commit
+- **Date:** `2026-12-06 13:16:30 +05:30`
+- **Commit:** Separate Stage 2C commit atop `db2111c`
+- **Result:**
+  - Audited context token accounting, chat/template overhead, packed-evidence citation scope, numerical role consistency, JSON parser bounds, and honest non-entailment semantics for lexical overlap.
+  - Applied fixes: reserved explicit `RESERVED_TEMPLATE_TOKENS = 64` alongside `RESERVED_GENERATION_TOKENS = 256` (`prompt_token_budget = 1728` at `num_ctx=2048`), added conservative symbol-dense token accounting and contiguous rank-prefix truncation in `ContextPacker`, scoped LLM step citations strictly to hits actually packed inside `ContextPacker`, added `calculator_request` vs `extracted_parameters` consistency and clause-window role grounding (`_check_parameter_role_grounding`), bounded JSON key/string/node/integer limits (`INTEGER_OUT_OF_BOUNDS`, `JSON_KEY_TOO_LONG`, `JSON_STRING_TOO_LONG`), and added explicit `entailment_proven` vs `heuristic_lexical_overlap` distinction on `DetailedValidationReport`.
+  - Added regression tests (`108 passed, 1 skipped` in `pytest -q -rs`); all five quality gates, secret scan, and historical evidence integrity check passed cleanly.
