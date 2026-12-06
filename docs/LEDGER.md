@@ -294,6 +294,45 @@
   - Calibrated `ResourcePolicy` from Stage 0.1/1B.3 measurements (`small`: `1450 MiB` free VRAM / `1280 MiB` avail RAM; `large`: `4850 MiB` free VRAM / `1536 MiB` avail RAM; warm/pre-eviction floor: `256 MiB` free VRAM / `1024 MiB` avail RAM after Stage 1D audit tightened the initial `128 MiB`/`512 MiB` draft floors to align with the `1.0 GiB` safety floor).
   - Separated `WARM_REUSE`, `COLD_LOAD`, `PRE_EVICTION_CHECK`, `POST_EVICTION_LOAD`, and `COEXISTENCE_LOAD` without double-counting resident models; added per-probe `probe_wall_ns` timing on `HostRamSnapshot` and `GpuVramSnapshot`; integrated `check_before_inference` and `check_post_eviction` into `OllamaExecutor` (`resource_guard_ns` tracked in `ExecutionOverheadNs`); added `ADR-0008`.
 
+---
+
+## Stage 1D Entries
+
+### Entry S1D-01 — Stage 1D Bounded Live `ResourceGuard` + `OllamaExecutor` Validation & CI
+- **Date:** `2026-12-06 01:42:58–01:45:53 +05:30` (`2026-12-05T20:15:26Z`)
+- **Commit:** Uncommitted working tree atop `0c961ff` (awaiting Stage 1D review)
+- **Commands:**
+  ```powershell
+  uv run python scripts\validate_live_1d.py
+  uv sync --locked; uv run ruff check .; uv run ruff format --check .; uv run mypy src; uv run pytest -q -rs
+  ```
+- **Environment:** `C:\switchboard`, `Python 3.12.16`, Ollama `0.40.19`, `RTX 4060 Laptop GPU` (`142 MiB` used / `7816 MiB` free preflight), `4,330,729,472` B (`4.03 GiB`) avail host RAM preflight, `num_ctx=2048`, `num_predict=64`, `temperature=0.0`, `seed=42`.
+- **Unique Result Files:** `bench/results/stage1d_live_20261205T201526Z.jsonl`, `bench/results/stage1d_summary_20261205T201526Z.json` (historical Stage 0.1 & 1B.3 files untouched).
+- **Live Validation Results:**
+  - `8/8` live steps (`4` `P1-A` + `4` `P1-B`) succeeded and passed `experimental_valid: true`; `resident_after_final_cleanup: []`; `final_gpu`: `142 MiB` used / `7816 MiB` free; `final_ram`: `4,459,106,304` B (`73%` load).
+  - Probe latencies (`n=10`): `Win32HostRamProvider` median `0.018 ms` (max `0.027 ms`); `NvidiaSmiVramProvider` median `50.882 ms` (max `80.595 ms`); `ResourceGuard` per-step median `60.661 ms` (`39.12–65.87 ms` single-check, `88.66–116.30 ms` dual pre/post-eviction check).
+  - `P1-A` (`S->S->L->S`): `cold_load` `2913.456 ms` (`1310 MiB`) -> `warm_reuse` `328.133 ms` (`1310 MiB`) -> `S->L` (`pre_eviction_check` + `post_eviction_load`, `6145.002 ms`, `4676 MiB`) -> `L->S` (`3469.175 ms`, `1310 MiB`).
+  - `P1-B` (`S->L->S->L`): `cold_load` `2392.991 ms` (`1310 MiB`) -> `coexistence_load` `4799.39 ms` (`5845 MiB`, `2.8746 GiB` avail RAM) -> `warm_reuse` `373.174 ms` -> `warm_reuse` `877.607 ms`.
+  - Injected offline rejection checks (`MockTransport` + static providers): `injected_insufficient_ram` (`insufficient_host_ram`) and `injected_insufficient_vram` (`insufficient_gpu_vram`) aborted cleanly (`resource_guard_abort`).
+  - Added minimal free-tier GitHub Actions CI workflow at `.github/workflows/ci.yml`.
+- **Limitations Recorded:**
+  - `NvidiaSmiVramProvider` subprocess invocation adds `~50.9 ms` median latency per resource check (`~100 ms` on `P1-A` switches that check both pre- and post-eviction).
+  - CPU-only Profile `P2` remains deferred (`TBD`).
+  - Hosted GitHub Actions CI (`.github/workflows/ci.yml`) remains unverified until a remote repository is configured and pushed with explicit approval.
+
+---
+
+## Stage 2A Entries
+
+### Entry S2A-00 — Task 2A.0 Stage 1D Verification & Separate Commit
+- **Date:** `2026-12-06 12:31:00 +05:30`
+- **Commit:** Prepared atop `0c961ff` to close Stage 1
+- **Result:**
+  - Spec SHA-256 unchanged (`17720CC2...`); historical `stage0_*` and `stage1b3_*` files unchanged.
+  - Independently recomputed all `8` live rows and `10` probe timings in `bench/results/stage1d_live_20261205T201526Z.jsonl` against `bench/results/stage1d_summary_20261205T201526Z.json` (`0` discrepancies).
+  - Secret/PII scan clean; documented explicitly that hosted CI (`.github/workflows/ci.yml`) remains unverified (no remote, no push).
+
+
 
 
 

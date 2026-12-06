@@ -1,0 +1,301 @@
+{
+  "run_id": "20261205T201526Z",
+  "jsonl_path": "bench/results/stage1d_live_20261205T201526Z.jsonl",
+  "summary_path": "bench/results/stage1d_summary_20261205T201526Z.json",
+  "preflight": {
+    "run_id": "20261205T201526Z",
+    "timestamp_utc": "2026-12-05T20:15:26.352312+00:00",
+    "ram": {
+      "avail_bytes": 4330729472,
+      "total_bytes": 16890322944,
+      "memory_load_pct": 74,
+      "probe_wall_ns": 496800,
+      "error": null
+    },
+    "gpu": {
+      "free_mib": 7816,
+      "used_mib": 142,
+      "total_mib": 8188,
+      "probe_wall_ns": 56851100,
+      "error": null
+    },
+    "ollama_version": "0.40.19",
+    "ps_ok": true,
+    "tags_ok": true,
+    "passed": true
+  },
+  "initial_cleanup": [],
+  "between_cleanup": [
+    {
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 7.962
+    }
+  ],
+  "final_cleanup": [
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 7.601
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "ok": true,
+      "client_wall_ms": 109.739
+    }
+  ],
+  "resident_after_final_cleanup": [],
+  "total_live_observations": 8,
+  "all_live_experimental_valid": true,
+  "probe_latency_ms": {
+    "ram_probe_n": 10,
+    "ram_probe_median_ms": 0.018,
+    "ram_probe_max_ms": 0.027,
+    "vram_probe_n": 10,
+    "vram_probe_median_ms": 50.882,
+    "vram_probe_max_ms": 80.595,
+    "resource_guard_step_median_ms": 60.661
+  },
+  "live_steps": [
+    {
+      "step_id": "p1-a-step-1-small",
+      "regime": "P1-A",
+      "transitions": [
+        "cold_load"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 39.119,
+      "inference_http_ms": 2825.48,
+      "executor_total_wall_ms": 2913.456,
+      "avail_ram_gib_after": 3.375,
+      "vram_used_mib_after": 1310,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-a-step-2-small",
+      "regime": "P1-A",
+      "transitions": [
+        "warm_reuse"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 55.448,
+      "inference_http_ms": 225.607,
+      "executor_total_wall_ms": 328.133,
+      "avail_ram_gib_after": 3.3979,
+      "vram_used_mib_after": 1310,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-a-step-3-large",
+      "regime": "P1-A",
+      "transitions": [
+        "pre_eviction_check",
+        "post_eviction_load"
+      ],
+      "decisions": [
+        "allowed",
+        "allowed"
+      ],
+      "evicted": [
+        "qwen2.5:1.5b-instruct-q4_K_M"
+      ],
+      "resource_guard_ms": 88.662,
+      "inference_http_ms": 5898.891,
+      "executor_total_wall_ms": 6145.002,
+      "avail_ram_gib_after": 3.3309,
+      "vram_used_mib_after": 4676,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-a-step-4-small",
+      "regime": "P1-A",
+      "transitions": [
+        "pre_eviction_check",
+        "post_eviction_load"
+      ],
+      "decisions": [
+        "allowed",
+        "allowed"
+      ],
+      "evicted": [
+        "qwen2.5:7b-instruct-q4_K_M"
+      ],
+      "resource_guard_ms": 116.301,
+      "inference_http_ms": 3166.535,
+      "executor_total_wall_ms": 3469.175,
+      "avail_ram_gib_after": 3.4726,
+      "vram_used_mib_after": 1310,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-b-step-5-small",
+      "regime": "P1-B",
+      "transitions": [
+        "cold_load"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 65.874,
+      "inference_http_ms": 2275.708,
+      "executor_total_wall_ms": 2392.991,
+      "avail_ram_gib_after": 3.4804,
+      "vram_used_mib_after": 1310,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-b-step-6-large",
+      "regime": "P1-B",
+      "transitions": [
+        "coexistence_load"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 49.758,
+      "inference_http_ms": 4702.592,
+      "executor_total_wall_ms": 4799.39,
+      "avail_ram_gib_after": 2.8746,
+      "vram_used_mib_after": 5845,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-b-step-7-small",
+      "regime": "P1-B",
+      "transitions": [
+        "warm_reuse"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 80.824,
+      "inference_http_ms": 232.161,
+      "executor_total_wall_ms": 373.174,
+      "avail_ram_gib_after": 2.8708,
+      "vram_used_mib_after": 5845,
+      "experimental_valid": true
+    },
+    {
+      "step_id": "p1-b-step-8-large",
+      "regime": "P1-B",
+      "transitions": [
+        "warm_reuse"
+      ],
+      "decisions": [
+        "allowed"
+      ],
+      "evicted": [],
+      "resource_guard_ms": 51.718,
+      "inference_http_ms": 775.318,
+      "executor_total_wall_ms": 877.607,
+      "avail_ram_gib_after": 2.8719,
+      "vram_used_mib_after": 5845,
+      "experimental_valid": true
+    }
+  ],
+  "injected_rejection_checks": [
+    {
+      "step_id": "injected_insufficient_ram",
+      "is_simulated": true,
+      "status": "failed",
+      "error_kind": "resource_guard_abort",
+      "error_message": "[insufficient_host_ram] Available host RAM (838860800 B) below required threshold (1342177280 B) for cold_load",
+      "decision": {
+        "allowed": false,
+        "transition": "cold_load",
+        "reason": "insufficient_host_ram",
+        "message": "Available host RAM (838860800 B) below required threshold (1342177280 B) for cold_load",
+        "required_ram_bytes": 1342177280,
+        "required_vram_mib": 1450,
+        "avail_ram_bytes": 838860800,
+        "free_vram_mib": 7000,
+        "snapshot": {
+          "observed_at_utc": "2026-12-05T20:15:53.689761Z",
+          "host_ram": {
+            "avail_bytes": 838860800,
+            "total_bytes": 17179869184,
+            "memory_load_pct": null,
+            "probe_wall_ns": 6300,
+            "error": null
+          },
+          "gpu_vram": {
+            "free_mib": 7000,
+            "used_mib": 1000,
+            "total_mib": 8188,
+            "probe_wall_ns": 2000,
+            "error": null
+          },
+          "residency": {
+            "target_model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+            "status": "not_resident",
+            "observed_at_utc": "2026-12-05T20:15:53.689761Z",
+            "resident_models": []
+          }
+        }
+      }
+    },
+    {
+      "step_id": "injected_insufficient_vram",
+      "is_simulated": true,
+      "status": "failed",
+      "error_kind": "resource_guard_abort",
+      "error_message": "[insufficient_gpu_vram] Free GPU VRAM (900 MiB) below required threshold (1450 MiB) for cold_load",
+      "decision": {
+        "allowed": false,
+        "transition": "cold_load",
+        "reason": "insufficient_gpu_vram",
+        "message": "Free GPU VRAM (900 MiB) below required threshold (1450 MiB) for cold_load",
+        "required_ram_bytes": 1342177280,
+        "required_vram_mib": 1450,
+        "avail_ram_bytes": 3670016000,
+        "free_vram_mib": 900,
+        "snapshot": {
+          "observed_at_utc": "2026-12-05T20:15:53.689761Z",
+          "host_ram": {
+            "avail_bytes": 3670016000,
+            "total_bytes": 17179869184,
+            "memory_load_pct": null,
+            "probe_wall_ns": 1300,
+            "error": null
+          },
+          "gpu_vram": {
+            "free_mib": 900,
+            "used_mib": 7288,
+            "total_mib": 8188,
+            "probe_wall_ns": 500,
+            "error": null
+          },
+          "residency": {
+            "target_model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+            "status": "not_resident",
+            "observed_at_utc": "2026-12-05T20:15:53.689761Z",
+            "resident_models": []
+          }
+        }
+      }
+    }
+  ],
+  "final_ram": {
+    "avail_bytes": 4459106304,
+    "total_bytes": 16890322944,
+    "memory_load_pct": 73,
+    "probe_wall_ns": 10100,
+    "error": null
+  },
+  "final_gpu": {
+    "free_mib": 7816,
+    "used_mib": 142,
+    "total_mib": 8188,
+    "probe_wall_ns": 45532900,
+    "error": null
+  }
+}
