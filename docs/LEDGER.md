@@ -418,3 +418,35 @@
     3. Added independent `safe_calculate` verification inside `W1ToolRunner` (`StepKind.VALIDATE`).
     4. Strengthened `tests/integration/test_w1_live_smoke.py` assertions (`LARGE` asserts `ANSWER` + `55.00` + `eval_tokens > 0`; `SMALL` explicitly records strict JSON failure without hidden Markdown fence stripping).
   - Re-ran `pytest tests/integration/test_w1_live_smoke.py --run-live -q -rs` (`1 passed in 12.18s`), all five offline quality gates (`118 passed, 2 skipped`), secret scan, and historical spec/evidence integrity check (`stage0_*`, `stage1*`, spec SHA-256 unchanged).
+
+### Entry S2E-01 — Complete W2 Document Q&A & Structured Summary + Live Smoke Validation
+- **Date:** `2026-12-06 14:04:00 +05:30`
+- **Commit:** Uncommitted atop `854b174` (held for review)
+- **Result:**
+  - Stage 2D committed cleanly at `854b174` prior to Stage 2E work.
+  - Added complete W2 pipeline (`W2WorkflowRunner`, `W2ToolRunner`, `build_w2_prompt_builder`, `summarize_w2_run`) in `src/switchboard/runtime/w2_workflow.py`, shared telemetry collector `collect_step_telemetry` in `src/switchboard/runtime/_telemetry.py`, and ADR-0013 (`docs/adr/0013-w2-document-qa-and-summary.md`).
+  - Added offline tests (`tests/unit/test_w2_workflow.py`), opt-in live test (`tests/integration/test_w2_live_smoke.py`), and bounded live smoke runner (`bench/runner/run_stage2e_w2_smoke.py`).
+  - Executed matched bounded live W2 smoke validation across `qwen2.5:1.5b-instruct-q4_K_M` (`SMALL`) and `qwen2.5:7b-instruct-q4_K_M` (`LARGE`), preserved in `bench/results/stage2e_w2_live_20261206T083015Z.jsonl` and `bench/results/stage2e_w2_summary_20261206T083015Z.json` (plus `pytest tests/integration/test_w2_live_smoke.py --run-live` -> `1 passed in 11.76s`):
+    - `LARGE`: `2/2` `ANSWER` (`library_loan_quota`: `7754.657 ms` cold load + `1.5B` eviction, `1002` prompt / `126` eval tokens; `compute_lab_reservation`: `3097.109 ms` warm reuse, `995` prompt / `128` eval tokens), `entailment_proven=False`.
+    - `SMALL`: `2/2` matched Q&A tasks hit `FAILED` at `answer_with_citations` (`[schema_error] MALFORMED_JSON_OBJECT`) because `1.5B` wrapped JSON in Markdown ```` ```json ```` fences (`3281.328 ms` / `88` eval tokens; `680.986 ms` / `84` eval tokens); `1/1` unindexed query returned `ABSTAIN` (`0.095 ms`, `0` LLM calls). No failures repaired or discarded.
+  - Historical evidence (`stage0_*`, `stage1*`, `stage2d_*`) and spec SHA-256 unchanged (`git diff --exit-code 854b174` exit `0`); adaptive routing, checkpointing, and the frozen benchmark dataset remain out of scope.
+
+### Entry S2E-02 — Stage 2E Audit & Pre-Commit Verification
+- **Date:** `2026-12-06 14:20:00 +05:30`
+- **Commit:** Uncommitted atop `854b174` (`git add` denied by user permission check; retained alongside Stage 2F for review)
+- **Result:**
+  - Audited W2 evidence (`stage2e_w2_live_20261206T083015Z.jsonl`, `stage2e_w2_summary_20261206T083015Z.json`), citation scope, telemetry fields, terminal outcomes, and live-test assertions.
+  - Applied confirmed audit fixes: required at least one shared verified citation between `answer_with_citations` and `structured_summary` in `W2ToolRunner`, exposed `executor_wall_ms` in `collect_step_telemetry`, added shared-citation regression test (`test_w2_validate_requires_shared_citation_between_qa_and_summary`), and tightened `tests/integration/test_w2_live_smoke.py` assertions so `LARGE` enforces `ANSWER` with verified citations, `key_points`, `entailment_proven=False`, and `eval_tokens > 0`.
+  - All five quality gates (`uv sync --locked --offline`, `ruff check`, `ruff format --check`, `mypy src`, `pytest` -> `129 passed, 3 skipped`), secret scan, and historical evidence integrity check passed cleanly.
+
+### Entry S2F-01 — Stage 2F Unified Pipeline, CLI, Structured JSON Evaluation & Stage 2 Report
+- **Date:** `2026-12-06 14:58:00 +05:30`
+- **Commit:** Uncommitted atop `854b174` (held for review alongside Stage 2E)
+- **Result:**
+  - Consolidated W1 and W2 into `SwitchboardWorkflowRunner`, `execute_workflow`, and `summarize_workflow_run` in `src/switchboard/runtime/pipeline.py` backed by `WORKFLOW_PROFILES` with zero duplicated orchestration logic, plus thin `W1WorkflowRunner`/`W2WorkflowRunner` compatibility classes.
+  - Added minimal CLI (`src/switchboard/cli.py`, `src/switchboard/__main__.py`) supporting `W1`/`W2`, `--tier`, `--regime P1-A|P1-B`, `--format json|none`, `--mock`, `--deny-policy`, `--max-steps`, `--max-attempts`, and `--output-json`.
+  - Extended `InferenceConfig` (`src/switchboard/contracts.py`) and `build_generate_payload` (`src/switchboard/executors/ollama_transport.py`) with bounded `response_format` forwarding to Ollama `/api/generate` `"format"`.
+  - Ran 12 matched live W1/W2 dev runs with `response_format="json"` across `qwen2.5:1.5b-instruct-q4_K_M` and `qwen2.5:7b-instruct-q4_K_M`, preserved in `bench/results/stage2f_structured_json_live_20261206T091713Z.jsonl` and `bench/results/stage2f_structured_json_summary_20261206T091713Z.json` (plus `pytest --run-live` passing `test_w1_live_smoke.py` + `test_w2_live_smoke.py` `2/2` in `24.21s`):
+    - Eliminated `100%` of Markdown code-fence errors while keeping strict validators unchanged: `SMALL` scored `1/5` task `ANSWER` + `1/1` `ABSTAIN` (`3/3` W1 tasks passed deterministic `calculate_amount`); `LARGE` scored `5/5` task `ANSWER` + `1/1` `ABSTAIN`.
+    - Adopted `response_format="json"` uniformly as the default (`ADR-0014`).
+  - Added unit tests (`tests/unit/test_stage2_unified_and_cli.py`), `docs/adr/0014-unified-stage2-runner-and-json-format.md`, and `docs/STAGE_2_REPORT.md` (`137 passed, 3 skipped` offline tests). Spec SHA-256 and historical Stage 0 / Stage 1 / Stage 2D evidence remain unmodified.

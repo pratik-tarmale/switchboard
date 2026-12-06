@@ -1,0 +1,441 @@
+{
+  "run_timestamp_utc": "20261206T083015Z",
+  "corpus_id": "switchboard_dev_v1",
+  "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+  "small_model": {
+    "tier": "small",
+    "tag": "qwen2.5:1.5b-instruct-q4_K_M",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M",
+    "parameter_size": "1.5B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 986061892
+  },
+  "large_model": {
+    "tier": "large",
+    "tag": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "parameter_size": "7.6B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 4683087332
+  },
+  "preflight_resources": {
+    "host_ram": {
+      "avail_bytes": 3429068800,
+      "total_bytes": 16890322944,
+      "memory_load_pct": 79,
+      "probe_wall_ns": 24800,
+      "error": null
+    },
+    "gpu_vram": {
+      "free_mib": 7805,
+      "used_mib": 152,
+      "total_mib": 8188,
+      "probe_wall_ns": 53497900,
+      "error": null
+    },
+    "tags_ok": true,
+    "residency_status": "not_resident",
+    "resident_models_before": []
+  },
+  "total_runs": 5,
+  "outcome_counts": {
+    "ANSWER": 2,
+    "ABSTAIN": 1,
+    "REFUSE": 0,
+    "FAILED": 2
+  },
+  "runs": [
+    {
+      "run_id": "stage2e-small-library-20261206T083015Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'answer_with_citations': [schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+      "total_wall_ms": 3281.328,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations"
+      ],
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "total_prompt_eval_tokens": 471,
+      "total_eval_tokens": 88,
+      "validation_failures": [
+        {
+          "step_id": "answer_with_citations",
+          "message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces."
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.432,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 3280.686,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "```json\n{\n    \"citations\": [\"w2_library_guide_v1#w2_lib_p0\", \"w2_compute_lab_faq_v1#w2_lab_p0\"],\n    \"answer\": \"Undergraduate students may borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\n    \"claimed_numbers\": [\"6\", \"14\"]\n}\n```",
+            "client_wall_ms": 3130.663,
+            "load_duration_ms": 2422.24,
+            "prompt_eval_count": 471,
+            "eval_count": 88,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "task_key": "library_loan_quota"
+    },
+    {
+      "run_id": "stage2e-small-lab-20261206T083015Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'answer_with_citations': [schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+      "total_wall_ms": 680.986,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations"
+      ],
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "total_prompt_eval_tokens": 471,
+      "total_eval_tokens": 84,
+      "validation_failures": [
+        {
+          "step_id": "answer_with_citations",
+          "message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces."
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.183,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 680.703,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "```json\n{\n    \"citations\": [\"w2_compute_lab_faq_v1#w2_lab_p0\", \"w2_library_guide_v1#w2_lib_p1\"],\n    \"answer\": \"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\n    \"claimed_numbers\": [\"4\", \"30\"]\n}\n```",
+            "client_wall_ms": 526.156,
+            "load_duration_ms": 20.204,
+            "prompt_eval_count": 471,
+            "eval_count": 84,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "task_key": "compute_lab_reservation"
+    },
+    {
+      "run_id": "stage2e-large-library-20261206T083015Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 7754.657,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations",
+        "structured_summary",
+        "validate_summary"
+      ],
+      "answer": "Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.",
+      "summary": "Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.",
+      "key_points": [
+        "6 volumes",
+        "14 calendar days",
+        "2 online renewals"
+      ],
+      "verified_citations": [
+        "w2_library_guide_v1#w2_lib_p0"
+      ],
+      "entailment_proven": false,
+      "total_prompt_eval_tokens": 1002,
+      "total_eval_tokens": 126,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.136,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 6092.534,
+          "validator_passed": true,
+          "validator_message": "Q&A schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_library_guide_v1#w2_lib_p0\"],\"answer\":\"Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\"claimed_numbers\":[6,14,2]}",
+            "client_wall_ms": 5741.616,
+            "load_duration_ms": 4214.79,
+            "prompt_eval_count": 471,
+            "eval_count": 60,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": [
+              "qwen2.5:1.5b-instruct-q4_K_M"
+            ]
+          }
+        },
+        "structured_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1661.797,
+          "validator_passed": true,
+          "validator_message": "Summary schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_library_guide_v1#w2_lib_p0\"],\"summary\":\"Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\"key_points\":[\"6 volumes\",\"14 calendar days\",\"2 online renewals\"]}",
+            "client_wall_ms": 1471.101,
+            "load_duration_ms": 21.228,
+            "prompt_eval_count": 531,
+            "eval_count": 66,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.062,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "task_key": "library_loan_quota"
+    },
+    {
+      "run_id": "stage2e-large-lab-20261206T083015Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 3097.109,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations",
+        "structured_summary",
+        "validate_summary"
+      ],
+      "answer": "GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.",
+      "summary": "GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.",
+      "key_points": [
+        "GPU workstations can be reserved for 4 hour blocks.",
+        "Idle sessions are reclaimed automatically after 30 minutes."
+      ],
+      "verified_citations": [
+        "w2_compute_lab_faq_v1#w2_lab_p0"
+      ],
+      "entailment_proven": false,
+      "total_prompt_eval_tokens": 995,
+      "total_eval_tokens": 128,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.122,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1329.052,
+          "validator_passed": true,
+          "validator_message": "Q&A schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_compute_lab_faq_v1#w2_lab_p0\"],\"answer\":\"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\"claimed_numbers\":[\"4\"]}",
+            "client_wall_ms": 1176.05,
+            "load_duration_ms": 20.068,
+            "prompt_eval_count": 471,
+            "eval_count": 53,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1767.78,
+          "validator_passed": true,
+          "validator_message": "Summary schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_compute_lab_faq_v1#w2_lab_p0\"],\"summary\":\"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\"key_points\":[\"GPU workstations can be reserved for 4 hour blocks.\",\"Idle sessions are reclaimed automatically after 30 minutes.\"]}",
+            "client_wall_ms": 1605.084,
+            "load_duration_ms": 17.907,
+            "prompt_eval_count": 524,
+            "eval_count": 75,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.053,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "task_key": "compute_lab_reservation"
+    },
+    {
+      "run_id": "stage2e-small-abstain-20261206T083015Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": null,
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "ABSTAIN",
+      "terminal_reason": "No corpus passages matched query terms for workflow W2.",
+      "total_wall_ms": 0.095,
+      "total_steps_executed": 1,
+      "execution_order": [
+        "retrieve_passages"
+      ],
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "total_prompt_eval_tokens": 0,
+      "total_eval_tokens": 0,
+      "validation_failures": [
+        {
+          "step_id": "retrieve_passages",
+          "message": "No corpus passages matched query terms for workflow W2."
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.052,
+          "validator_passed": false,
+          "validator_message": "No corpus passages matched query terms for workflow W2.",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "task_key": "missing_evidence_abstain"
+    }
+  ]
+}

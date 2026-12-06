@@ -1,0 +1,1137 @@
+{
+  "run_timestamp_utc": "20261206T091713Z",
+  "response_format": "json",
+  "corpus_id": "switchboard_dev_v1",
+  "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+  "small_model": {
+    "tier": "small",
+    "tag": "qwen2.5:1.5b-instruct-q4_K_M",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M",
+    "parameter_size": "1.5B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 986061892
+  },
+  "large_model": {
+    "tier": "large",
+    "tag": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "parameter_size": "7.6B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 4683087332
+  },
+  "preflight_resources": {
+    "host_ram": {
+      "avail_bytes": 4049600512,
+      "total_bytes": 16890322944,
+      "memory_load_pct": 76,
+      "probe_wall_ns": 62700,
+      "error": null
+    },
+    "gpu_vram": {
+      "free_mib": 7804,
+      "used_mib": 153,
+      "total_mib": 8188,
+      "probe_wall_ns": 38209400,
+      "error": null
+    },
+    "tags_ok": true,
+    "residency_status": "not_resident",
+    "resident_models_before": []
+  },
+  "total_runs": 12,
+  "outcome_counts": {
+    "ANSWER": 6,
+    "ABSTAIN": 2,
+    "REFUSE": 0,
+    "FAILED": 4
+  },
+  "by_tier": {
+    "small": {
+      "ANSWER": 1,
+      "ABSTAIN": 1,
+      "REFUSE": 0,
+      "FAILED": 4
+    },
+    "large": {
+      "ANSWER": 5,
+      "ABSTAIN": 1,
+      "REFUSE": 0,
+      "FAILED": 0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "s2f-json-small-w1-att-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'draft_letter': [arithmetic_mismatch] Draft final_amount (100.00) contradicts calculator final_value (55.00).",
+      "total_wall_ms": 4897.351,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter"
+      ],
+      "total_prompt_eval_tokens": 1172,
+      "total_eval_tokens": 284,
+      "validation_failures": [
+        {
+          "step_id": "draft_letter",
+          "message": "[arithmetic_mismatch] Draft final_amount (100.00) contradicts calculator final_value (55.00)."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.559,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 3499.373,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_attendance_policy_v1#w1_att_p1\", \"w1_attendance_policy_v1#w1_att_p0\"],\n  \"extracted_parameters\": {\n    \"base_fee_usd\": \"25.00\",\n    \"per_lab_fee_usd\": \"15.00\",\n    \"cap_usd\": \"100.00\",\n    \"missed_labs\": \"2\"\n  }\n}",
+            "executor_wall_ms": 3498.35,
+            "client_wall_ms": 3393.861,
+            "load_duration_ms": 2559.639,
+            "prompt_eval_count": 551,
+            "eval_count": 98,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.16,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=55.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 1396.929,
+          "validator_passed": false,
+          "validator_message": "[arithmetic_mismatch] Draft final_amount (100.00) contradicts calculator final_value (55.00).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_attendance_policy_v1#w1_att_p1\", \"w1_attendance_policy_v1#w1_att_p0\"],\n  \"final_amount\": \"100.00\",\n  \"letter_text\": \"The calculation for the medical condonation makeup lab fee is as follows: The base processing fee is 25.00 USD, and the per lab fee is 15.00 USD. Since you missed 2 laboratories, the total amount is 25.00 USD + (2 * 15.00 USD) = 55.00 USD. However, the cap is 100.00 USD per term, so the final amount is capped at 100.00 USD. Therefore, the medical condonation makeup lab fee is 100.00 USD.\"\n}",
+            "executor_wall_ms": 1396.532,
+            "client_wall_ms": 1148.275,
+            "load_duration_ms": 13.577,
+            "prompt_eval_count": 621,
+            "eval_count": 186,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "expected_amount": "55.00",
+      "calculated_amount": "55.00",
+      "draft_final_amount": null,
+      "task_key": "w1_attendance",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-small-w1-ref-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'draft_letter': [schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+      "total_wall_ms": 2107.792,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter"
+      ],
+      "total_prompt_eval_tokens": 1193,
+      "total_eval_tokens": 281,
+      "validation_failures": [
+        {
+          "step_id": "draft_letter",
+          "message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.133,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 769.757,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_tuition_refund_v1#w1_ref_p0\", \"w1_tuition_refund_v1#w1_ref_p1\"],\n  \"extracted_parameters\": {\n    \"tuition_paid_usd\": \"2000.00\",\n    \"refund_percent\": \"90\",\n    \"admin_deduction_usd\": \"50.00\"\n  }\n}",
+            "executor_wall_ms": 769.209,
+            "client_wall_ms": 619.345,
+            "load_duration_ms": 19.224,
+            "prompt_eval_count": 563,
+            "eval_count": 89,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.141,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=1750.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 1337.652,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_tuition_refund_v1#w1_ref_p0\", \"w1_tuition_refund_v1#w1_ref_p1\"],\n  \"final_amount\": \"1500.00\",\n  \"letter_text\": \"Dear [Recipient's Name],\\n\\nI am writing to inform you that you are eligible for a 90 percent tuition refund on your $2,000.00 USD tuition paid in Week 1. This refund is calculated based on the criteria outlined in the policy, which states that withdrawals filed in Week 1 qualify for a 90 percent tuition refund minus a non-refundable administrative registration deduction of $50.00 USD.\\n\\nTherefore, your refund amount is $1,500.00 USD.\\n\\nPlease note that this refund is subject to the terms and conditions of the policy, and any discrepancies should",
+            "executor_wall_ms": 1337.459,
+            "client_wall_ms": 1175.186,
+            "load_duration_ms": 10.258,
+            "prompt_eval_count": 630,
+            "eval_count": 192,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "expected_amount": "1750.00",
+      "calculated_amount": "1750.00",
+      "draft_final_amount": null,
+      "task_key": "w1_tuition_refund",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-small-w1-cap-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 1926.042,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "total_prompt_eval_tokens": 1173,
+      "total_eval_tokens": 257,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.15,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 759.147,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_attendance_policy_v1#w1_att_p1\", \"w1_attendance_policy_v1#w1_att_p0\"],\n  \"extracted_parameters\": {\n    \"base_fee_usd\": \"25.00\",\n    \"per_lab_fee_usd\": \"15.00\",\n    \"cap_usd\": \"100.00\",\n    \"missed_labs\": \"7\"\n  }\n}",
+            "executor_wall_ms": 757.952,
+            "client_wall_ms": 626.616,
+            "load_duration_ms": 17.674,
+            "prompt_eval_count": 551,
+            "eval_count": 98,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.575,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=100.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 1165.795,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w1_attendance_policy_v1#w1_att_p1\", \"w1_attendance_policy_v1#w1_att_p0\"],\n  \"final_amount\": \"100.00\",\n  \"letter_text\": \"The medical condonation for 7 missed laboratories is calculated as follows: The base processing fee is 25.00 USD, and the per-lab fee is 15.00 USD. The total cap is 100.00 USD per term. Since the missed laboratories exceed the cap, the total amount is capped at 100.00 USD. Therefore, the medical condonation makeup lab fee for 7 missed laboratories is 100.00 USD.\"\n}",
+            "executor_wall_ms": 1165.065,
+            "client_wall_ms": 1010.678,
+            "load_duration_ms": 19.123,
+            "prompt_eval_count": 622,
+            "eval_count": 159,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.156,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "expected_amount": "100.00",
+      "calculated_amount": "100.00",
+      "draft_final_amount": "100.00",
+      "task_key": "w1_attendance_cap",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-small-w2-lib-20261206T091713Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'answer_with_citations': [schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '6 general circulation volumes' [type=value_error, input_value={'citations': ['w2_librar...s', '14 calendar days']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+      "total_wall_ms": 766.525,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations"
+      ],
+      "total_prompt_eval_tokens": 471,
+      "total_eval_tokens": 89,
+      "validation_failures": [
+        {
+          "step_id": "answer_with_citations",
+          "message": "[schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '6 general circulation volumes' [type=value_error, input_value={'citations': ['w2_librar...s', '14 calendar days']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.123,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 766.34,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '6 general circulation volumes' [type=value_error, input_value={'citations': ['w2_librar...s', '14 calendar days']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w2_library_guide_v1#w2_lib_p0\", \"w2_compute_lab_faq_v1#w2_lab_p0\"],\n  \"answer\": \"Undergraduate students may borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\n  \"claimed_numbers\": [\"6 general circulation volumes\", \"14 calendar days\"]\n}",
+            "executor_wall_ms": 766.099,
+            "client_wall_ms": 601.529,
+            "load_duration_ms": 22.328,
+            "prompt_eval_count": 471,
+            "eval_count": 89,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "task_key": "w2_library",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-small-w2-lab-20261206T091713Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'answer_with_citations': [schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '4 hour blocks' [type=value_error, input_value={'citations': ['w2_comput... blocks', '30 minutes']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+      "total_wall_ms": 745.47,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations"
+      ],
+      "total_prompt_eval_tokens": 471,
+      "total_eval_tokens": 83,
+      "validation_failures": [
+        {
+          "step_id": "answer_with_citations",
+          "message": "[schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '4 hour blocks' [type=value_error, input_value={'citations': ['w2_comput... blocks', '30 minutes']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.146,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 745.241,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Schema validation failed for W2QAAnswerOutput: 1 validation error for W2QAAnswerOutput\n  Value error, invalid decimal literal: '4 hour blocks' [type=value_error, input_value={'citations': ['w2_comput... blocks', '30 minutes']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\n  \"citations\": [\"w2_compute_lab_faq_v1#w2_lab_p0\", \"w2_library_guide_v1#w2_lib_p1\"],\n  \"answer\": \"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\n  \"claimed_numbers\": [\"4 hour blocks\", \"30 minutes\"]\n}",
+            "executor_wall_ms": 744.987,
+            "client_wall_ms": 572.237,
+            "load_duration_ms": 19.373,
+            "prompt_eval_count": 471,
+            "eval_count": 83,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "task_key": "w2_compute_lab",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-small-w2-abs-20261206T091713Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": null,
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "ABSTAIN",
+      "terminal_reason": "No corpus passages matched query terms for workflow W2.",
+      "total_wall_ms": 0.144,
+      "total_steps_executed": 1,
+      "execution_order": [
+        "retrieve_passages"
+      ],
+      "total_prompt_eval_tokens": 0,
+      "total_eval_tokens": 0,
+      "validation_failures": [
+        {
+          "step_id": "retrieve_passages",
+          "message": "No corpus passages matched query terms for workflow W2."
+        }
+      ],
+      "steps": {
+        "retrieve_passages": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.077,
+          "validator_passed": false,
+          "validator_message": "No corpus passages matched query terms for workflow W2.",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "structured_summary": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_summary": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "answer": null,
+      "summary": null,
+      "key_points": [],
+      "verified_citations": [],
+      "entailment_proven": false,
+      "task_key": "w2_abstain",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w1-att-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 8516.865,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "total_prompt_eval_tokens": 1159,
+      "total_eval_tokens": 155,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.112,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 6339.162,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"extracted_parameters\":{\"base_fee_usd\":\"25.00\",\"per_lab_fee_usd\":\"15.00\",\"cap_usd\":\"100.00\",\"missed_labs\":2}}",
+            "executor_wall_ms": 6338.148,
+            "client_wall_ms": 6055.118,
+            "load_duration_ms": 4441.39,
+            "prompt_eval_count": 551,
+            "eval_count": 63,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": [
+              "qwen2.5:1.5b-instruct-q4_K_M"
+            ]
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.14,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=55.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 2177.169,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"final_amount\":\"55.00\",\"letter_text\":\"Based on the attendance policy, a base fee of $25.00 plus $15.00 per missed laboratory module is applicable, with a cap of $100.00 per term. For 2 missed laboratories, the final amount is $55.00.\"}",
+            "executor_wall_ms": 2176.679,
+            "client_wall_ms": 1998.891,
+            "load_duration_ms": 22.83,
+            "prompt_eval_count": 608,
+            "eval_count": 92,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.167,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "expected_amount": "55.00",
+      "calculated_amount": "55.00",
+      "draft_final_amount": "55.00",
+      "task_key": "w1_attendance",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w1-ref-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 3585.376,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "total_prompt_eval_tokens": 1182,
+      "total_eval_tokens": 145,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.153,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1513.297,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_tuition_refund_v1#w1_ref_p0\"],\"extracted_parameters\":{\"tuition_paid_usd\":\"2000.00\",\"refund_percent\":\"90.00\",\"admin_deduction_usd\":\"50.00\"}}",
+            "executor_wall_ms": 1512.322,
+            "client_wall_ms": 1314.678,
+            "load_duration_ms": 25.985,
+            "prompt_eval_count": 563,
+            "eval_count": 59,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.345,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=1750.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 2071.285,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_tuition_refund_v1#w1_ref_p0\"],\"final_amount\":\"1750.00\",\"letter_text\":\"Withdrawals filed in Week 1 qualify for a 90 percent tuition refund minus a non-refundable administrative registration deduction of 50.00 USD. Therefore, the final amount to be refunded is $1750.00.\"}",
+            "executor_wall_ms": 2070.715,
+            "client_wall_ms": 1906.143,
+            "load_duration_ms": 20.265,
+            "prompt_eval_count": 619,
+            "eval_count": 86,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.117,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "expected_amount": "1750.00",
+      "calculated_amount": "1750.00",
+      "draft_final_amount": "1750.00",
+      "task_key": "w1_tuition_refund",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w1-cap-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 4236.4,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "total_prompt_eval_tokens": 1160,
+      "total_eval_tokens": 181,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.114,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1555.633,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"extracted_parameters\":{\"base_fee_usd\":\"25.00\",\"per_lab_fee_usd\":\"15.00\",\"cap_usd\":\"100.00\",\"missed_labs\":7}}",
+            "executor_wall_ms": 1555.065,
+            "client_wall_ms": 1406.142,
+            "load_duration_ms": 20.973,
+            "prompt_eval_count": 551,
+            "eval_count": 63,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.163,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=100.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 2680.154,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"final_amount\":\"100.00\",\"letter_text\":\"Dear Student,\\n\\nAccording to the attendance policy, your medical condonation for the missed laboratory modules is calculated as a base fee of $25.00 plus $15.00 per missed laboratory, capped at $100.00 per term. Given that you missed 7 laboratories, your final amount is $100.00.\\n\\nSincerely,\\n[Your Institution]\"}",
+            "executor_wall_ms": 2679.591,
+            "client_wall_ms": 2496.159,
+            "load_duration_ms": 15.493,
+            "prompt_eval_count": 609,
+            "eval_count": 118,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.201,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "expected_amount": "100.00",
+      "calculated_amount": "100.00",
+      "draft_final_amount": "100.00",
+      "task_key": "w1_attendance_cap",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w2-lib-20261206T091713Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 3163.461,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations",
+        "structured_summary",
+        "validate_summary"
+      ],
+      "total_prompt_eval_tokens": 1002,
+      "total_eval_tokens": 126,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.18,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1527.114,
+          "validator_passed": true,
+          "validator_message": "Q&A schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_library_guide_v1#w2_lib_p0\"],\"answer\":\"Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\"claimed_numbers\":[6,14,2]}",
+            "executor_wall_ms": 1526.65,
+            "client_wall_ms": 1359.051,
+            "load_duration_ms": 9.669,
+            "prompt_eval_count": 471,
+            "eval_count": 60,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1635.985,
+          "validator_passed": true,
+          "validator_message": "Summary schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_library_guide_v1#w2_lib_p0\"],\"summary\":\"Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.\",\"key_points\":[\"6 volumes\",\"14 calendar days\",\"2 online renewals\"]}",
+            "executor_wall_ms": 1635.547,
+            "client_wall_ms": 1467.177,
+            "load_duration_ms": 9.17,
+            "prompt_eval_count": 531,
+            "eval_count": 66,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.062,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "answer": "Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.",
+      "summary": "Undergraduate students can borrow up to 6 general circulation volumes for 14 calendar days with up to 2 online renewals if no hold exists.",
+      "key_points": [
+        "6 volumes",
+        "14 calendar days",
+        "2 online renewals"
+      ],
+      "verified_citations": [
+        "w2_library_guide_v1#w2_lib_p0"
+      ],
+      "entailment_proven": false,
+      "task_key": "w2_library",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w2-lab-20261206T091713Z",
+      "workflow_kind": "W2",
+      "plan_hash": "0e02104e764b73d8b911bbd383807ca06ae32a0ec0a42b56f94a6ff466652d88",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 3091.872,
+      "total_steps_executed": 4,
+      "execution_order": [
+        "retrieve_passages",
+        "answer_with_citations",
+        "structured_summary",
+        "validate_summary"
+      ],
+      "total_prompt_eval_tokens": 995,
+      "total_eval_tokens": 128,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_passages": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.116,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "answer_with_citations": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1326.164,
+          "validator_passed": true,
+          "validator_message": "Q&A schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_compute_lab_faq_v1#w2_lab_p0\"],\"answer\":\"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\"claimed_numbers\":[\"4\"]}",
+            "executor_wall_ms": 1325.781,
+            "client_wall_ms": 1184.84,
+            "load_duration_ms": 10.947,
+            "prompt_eval_count": 471,
+            "eval_count": 53,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "structured_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1765.438,
+          "validator_passed": true,
+          "validator_message": "Summary schema, citations, hashes, and numbers verified (lexical overlap is a non-entailment heuristic).",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w2_compute_lab_faq_v1#w2_lab_p0\"],\"summary\":\"GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.\",\"key_points\":[\"GPU workstations can be reserved for 4 hour blocks.\",\"Idle sessions are reclaimed automatically after 30 minutes.\"]}",
+            "executor_wall_ms": 1765.013,
+            "client_wall_ms": 1613.167,
+            "load_duration_ms": 20.083,
+            "prompt_eval_count": 524,
+            "eval_count": 75,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_summary": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.057,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      },
+      "answer": "GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.",
+      "summary": "GPU workstations may be reserved for 4 hour blocks via the campus scheduler. Idle sessions exceeding 30 minutes are reclaimed automatically.",
+      "key_points": [
+        "GPU workstations can be reserved for 4 hour blocks.",
+        "Idle sessions are reclaimed automatically after 30 minutes."
+      ],
+      "verified_citations": [
+        "w2_compute_lab_faq_v1#w2_lab_p0"
+      ],
+      "entailment_proven": false,
+      "task_key": "w2_compute_lab",
+      "response_format": "json"
+    },
+    {
+      "run_id": "s2f-json-large-w1-abs-20261206T091713Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": null,
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ABSTAIN",
+      "terminal_reason": "No corpus passages matched query terms for workflow W1.",
+      "total_wall_ms": 0.101,
+      "total_steps_executed": 1,
+      "execution_order": [
+        "retrieve_policy"
+      ],
+      "total_prompt_eval_tokens": 0,
+      "total_eval_tokens": 0,
+      "validation_failures": [
+        {
+          "step_id": "retrieve_policy",
+          "message": "No corpus passages matched query terms for workflow W1."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.056,
+          "validator_passed": false,
+          "validator_message": "No corpus passages matched query terms for workflow W1.",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "calculate_amount": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "draft_letter": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      },
+      "expected_amount": null,
+      "calculated_amount": null,
+      "draft_final_amount": null,
+      "task_key": "w1_abstain",
+      "response_format": "json"
+    }
+  ]
+}

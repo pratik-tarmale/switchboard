@@ -400,6 +400,8 @@ def build_generate_payload(request: InferenceRequest) -> dict[str, object]:
     }
     if request.system_prompt is not None:
         payload["system"] = request.system_prompt
+    if request.config.response_format is not None:
+        payload["format"] = request.config.response_format
     return payload
 
 

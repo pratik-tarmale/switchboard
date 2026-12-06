@@ -9,9 +9,11 @@ residency from confirmed non-residency.
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime
 from enum import StrEnum
+from typing import Any, Literal
 
 from pydantic import (
     BaseModel,
@@ -125,6 +127,19 @@ class InferenceConfig(StrictContractModel):
     keep_alive: str | StrictInt = Field(default="5m")
     timeout_s: StrictFloat = Field(default=120.0, gt=0.0, le=300.0)
     num_gpu: StrictInt | None = Field(default=None, ge=0)
+    response_format: Literal["json"] | dict[str, Any] | None = Field(default=None)
+
+    @field_validator("response_format")
+    @classmethod
+    def _validate_response_format(
+        cls,
+        value: Literal["json"] | dict[str, Any] | None,
+    ) -> Literal["json"] | dict[str, Any] | None:
+        if isinstance(value, dict):
+            serialized = json.dumps(value, allow_nan=False, separators=(",", ":"))
+            if len(serialized.encode("utf-8")) > 4096:
+                raise ValueError("response_format JSON schema exceeds 4096 bytes")
+        return value
 
     @field_validator("keep_alive", mode="before")
     @classmethod

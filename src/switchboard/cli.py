@@ -1,0 +1,174 @@
+"""Minimal Stage 2 CLI for executing bounded W1 and W2 workflows."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Literal, TextIO
+
+from switchboard.config import (
+    SwitchboardConfig,
+    build_p1a_single_residency_config,
+    build_p1b_simultaneous_residency_config,
+)
+from switchboard.contracts import ModelTier
+from switchboard.executors import OllamaExecutor, build_dev_corpus
+from switchboard.executors.base import InferenceExecutor
+from switchboard.executors.mock import MockExecutor, MockResponseSpec
+from switchboard.executors.retrieval import DeterministicBM25Retriever
+from switchboard.planner import WorkflowKind
+from switchboard.runtime.pipeline import execute_workflow
+
+_MOCK_DEV_RESPONSES: dict[str, MockResponseSpec] = {
+    "extract_thresholds": MockResponseSpec(
+        output_text=json.dumps(
+            {
+                "citations": ["w1_attendance_policy_v1#w1_att_p1"],
+                "extracted_parameters": {
+                    "base_fee_usd": "25.00",
+                    "per_lab_fee_usd": "15.00",
+                    "cap_usd": "100.00",
+                    "missed_labs": "2",
+                },
+            }
+        )
+    ),
+    "draft_letter": MockResponseSpec(
+        output_text=json.dumps(
+            {
+                "citations": ["w1_attendance_policy_v1#w1_att_p1"],
+                "final_amount": "55.00",
+                "letter_text": (
+                    "Under policy, the approved medical condonation fee for 2 missed "
+                    "laboratories is 55.00 USD (25.00 USD base plus 15.00 USD per module, "
+                    "capped at 100.00 USD)."
+                ),
+            }
+        )
+    ),
+    "answer_with_citations": MockResponseSpec(
+        output_text=json.dumps(
+            {
+                "citations": ["w2_library_guide_v1#w2_lib_p0"],
+                "answer": (
+                    "Undergraduate students may borrow up to 6 general circulation volumes for "
+                    "14 calendar days with up to 2 online renewals."
+                ),
+                "claimed_numbers": ["6", "14", "2"],
+            }
+        )
+    ),
+    "structured_summary": MockResponseSpec(
+        output_text=json.dumps(
+            {
+                "citations": ["w2_library_guide_v1#w2_lib_p0"],
+                "summary": (
+                    "Undergraduate students may borrow up to 6 general circulation volumes for "
+                    "14 calendar days."
+                ),
+                "key_points": [
+                    "6 general circulation volumes.",
+                    "14 calendar days with 2 online renewals.",
+                ],
+            }
+        )
+    ),
+}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Construct the minimal argument parser for Switchboard W1/W2 execution."""
+    parser = argparse.ArgumentParser(
+        prog="switchboard",
+        description="Run bounded deterministic Switchboard v3 W1 or W2 workflows.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    run_cmd = sub.add_parser("run", help="Execute a W1 or W2 workflow run.")
+    run_cmd.add_argument("--workflow", required=True, choices=["W1", "W2"])
+    run_cmd.add_argument("--query", required=True, help="Input query text.")
+    run_cmd.add_argument("--tier", default="small", choices=["small", "large"])
+    run_cmd.add_argument("--regime", default="P1-A", choices=["P1-A", "P1-B"])
+    run_cmd.add_argument("--run-id", default="cli-run-1")
+    run_cmd.add_argument(
+        "--format",
+        dest="response_format",
+        default="json",
+        choices=["none", "json"],
+        help="Ollama structured JSON format setting (default: json).",
+    )
+    run_cmd.add_argument(
+        "--mock",
+        action="store_true",
+        help="Run deterministically offline using MockExecutor instead of live Ollama.",
+    )
+    run_cmd.add_argument("--expected-amount", default=None)
+    run_cmd.add_argument("--max-steps", type=int, default=None)
+    run_cmd.add_argument("--max-attempts", type=int, default=None)
+    run_cmd.add_argument("--deny-policy", action="store_true")
+    run_cmd.add_argument("--refusal-reason", default=None)
+    run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
+    return parser
+
+
+def _build_config(regime: str) -> SwitchboardConfig:
+    if regime == "P1-B":
+        return build_p1b_simultaneous_residency_config()
+    return build_p1a_single_residency_config()
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    executor_override: InferenceExecutor | None = None,
+    stdout: TextIO | None = None,
+) -> int:
+    """CLI entrypoint for Switchboard Stage 2 unified W1/W2 execution."""
+    out = stdout or sys.stdout
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    config = _build_config(args.regime)
+    retriever = DeterministicBM25Retriever(build_dev_corpus())
+    response_format: Literal["json"] | None = "json" if args.response_format == "json" else None
+
+    owned_ollama: OllamaExecutor | None = None
+    executor: InferenceExecutor
+    if executor_override is not None:
+        executor = executor_override
+    elif args.mock:
+        executor = MockExecutor(step_specs=dict(_MOCK_DEV_RESPONSES))
+    else:
+        owned_ollama = OllamaExecutor(config=config)
+        executor = owned_ollama
+
+    try:
+        state, summary = execute_workflow(
+            workflow_kind=WorkflowKind(args.workflow),
+            run_id=args.run_id,
+            query=args.query,
+            config=config,
+            llm_executor=executor,
+            retriever=retriever,
+            fixed_model_tier=ModelTier(args.tier),
+            policy_allowed=not args.deny_policy,
+            refusal_reason=args.refusal_reason,
+            max_total_steps=args.max_steps,
+            max_total_attempts=args.max_attempts,
+            response_format=response_format,
+            expected_amount=args.expected_amount,
+        )
+    finally:
+        if owned_ollama is not None:
+            owned_ollama.close()
+
+    rendered = json.dumps(summary, indent=2, sort_keys=True)
+    if args.output_json:
+        Path(args.output_json).write_text(rendered + "\n", encoding="utf-8")
+    out.write(rendered + "\n")
+    return 0 if state.terminal_outcome is not None else 1
+
+
+__all__ = ["build_parser", "main"]
