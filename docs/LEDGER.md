@@ -359,3 +359,20 @@
   - Audited mandatory W1/W2 template step kinds, DAG transitive dependency enforcement, cumulative step/attempt workflow budgets (`max_total_steps`, `max_total_attempts`), all four terminal outcome consistency rules (`ANSWER`/`ABSTAIN`/`REFUSE`/`FAILED`), and deserialized state invariants (`StepAttemptRecord`, `StepExecutionRecord`, `WorkflowExecutionState`), plus fixed `output.terminal_reason` priority when schema validation passes on an abstaining/refusing tool output.
   - Added regression tests covering mandatory template omissions, bypassed dependencies, cumulative attempt budgets, deserialized state tampering, and abstention reason preservation (`92 passed, 1 skipped` in `pytest -q -rs`).
   - All five quality gates (`uv sync --locked`, `ruff check .`, `ruff format --check .`, `mypy src`, `pytest`), secret scan, and historical spec/evidence diff against `32bc6be` passed cleanly.
+
+### Entry S2B-01 — Deterministic Read-Only BM25 Retrieval Implementation
+- **Date:** `2026-12-06 13:03:00 +05:30`
+- **Commit:** Uncommitted atop `38fe811` (held for review)
+- **Result:**
+  - Stage 2A committed cleanly at `38fe811` prior to Stage 2B work.
+  - Added typed retrieval contracts (`CorpusPassage`, `CorpusDocument`, `FrozenCorpus`, `RetrievalQuery`, `RetrievalProvenance`, `RetrievalHit`, `RetrievalResult`, `RetrievalStatus`), deterministic pure-Python Okapi BM25 retriever (`DeterministicBM25Retriever`), and `RetrievalToolRunner` (`ToolStepRunner` adapter) in `src/switchboard/executors/retrieval.py` plus ADR-0010 (`docs/adr/0010-deterministic-bm25-retrieval.md`).
+  - Added small read-only synthetic development corpus (`build_dev_corpus()`, `corpus_kind="dev_synthetic"`) in `src/switchboard/executors/dev_corpus.py` covering W1 and W2 without creating or freezing the final benchmark dataset.
+  - Added offline test suite `tests/unit/test_retrieval.py` covering BM25 ranking, order invariance and strict tie-breaking, provenance and SHA-256 tamper rejection, empty queries (`EMPTY_QUERY`), missing evidence (`NO_EVIDENCE` / `ABSTAIN`), malformed documents and bounds, adversarial prompt-injection data isolation (`untrusted_data=True`), and `SequentialWorkflowRuntime` strategy parity across `SMALL`/`LARGE`.
+  - Spec SHA-256 unchanged and historical `bench/results/` untouched (`git diff --exit-code 38fe811` exit `0`); dense embeddings, adaptive routing, production validators, live workflows, and SQLite checkpointing remain unimplemented by design.
+
+### Entry S2B-02 — Stage 2B Audit & Separate Commit
+- **Date:** `2026-12-06 13:07:00 +05:30`
+- **Commit:** Separate Stage 2B commit atop `38fe811`
+- **Result:**
+  - Audited retrieval ID uniqueness, canonical hashing, deterministic ranking, corpus bounds, and missing-evidence semantics; included `section_heading` and sorted `workflow_kinds` in canonical `doc_hash`, clamped zero-token `_avgdl` to `1.0` to prevent `ZeroDivisionError`, and verified hit `corpus_id`, `citation_id`, duplicate citation, and `passage_hash` consistency on `RetrievalResult`.
+  - Added regression tests (`99 passed, 1 skipped` in `pytest -q -rs`); all five quality gates (`uv sync --locked`, `ruff check .`, `ruff format --check .`, `mypy src`, `pytest`), secret scan, and historical spec/evidence diff passed cleanly.
