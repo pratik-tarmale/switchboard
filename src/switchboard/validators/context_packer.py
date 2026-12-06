@@ -87,12 +87,28 @@ def _extract_retrieval_hits(upstream_outputs: dict[str, Any]) -> tuple[Retrieval
     return ()
 
 
+_OMITTED_UPSTREAM_KEYS = frozenset(
+    {
+        "cited_hits",
+        "verified_evidence_hashes",
+        "calculator_request",
+        "steps",
+    }
+)
+
+
 def _compact_upstream_non_retrieval(upstream_outputs: dict[str, Any]) -> dict[str, Any]:
     compacted: dict[str, Any] = {}
     for step_id in sorted(upstream_outputs):
         payload = upstream_outputs[step_id]
         if isinstance(payload, dict) and payload.get("step_kind") != "retrieval":
-            compacted[step_id] = payload.get("data", {})
+            raw_data = payload.get("data", {})
+            if isinstance(raw_data, dict):
+                compacted[step_id] = {
+                    k: v for k, v in raw_data.items() if k not in _OMITTED_UPSTREAM_KEYS
+                }
+            else:
+                compacted[step_id] = raw_data
     return compacted
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
@@ -489,11 +490,51 @@ def _verify_citations_and_hashes(
     return None, None, verified_hashes, tuple(cited_hits)
 
 
+TrustedCalcDeriver = Callable[
+    [StepInputPayload, dict[str, str], tuple[RetrievalHit, ...]],
+    tuple[str, CalculatorRequest],
+]
+
+
+def _requests_equivalent(a: CalculatorRequest, b: CalculatorRequest) -> bool:
+    """Return True if two CalculatorRequests use identical operations, operands, and rounding."""
+    if len(a.steps) != len(b.steps):
+        return False
+    a_idx_map = {step.step_id: idx for idx, step in enumerate(a.steps)}
+    b_idx_map = {step.step_id: idx for idx, step in enumerate(b.steps)}
+    for sa, sb in zip(a.steps, b.steps, strict=True):
+        if (
+            sa.operation != sb.operation
+            or sa.decimal_places != sb.decimal_places
+            or sa.rounding != sb.rounding
+            or len(sa.operands) != len(sb.operands)
+        ):
+            return False
+        for oa, ob in zip(sa.operands, sb.operands, strict=True):
+            if isinstance(oa, LiteralOperand) and isinstance(ob, LiteralOperand):
+                if _normalize_decimal(oa.value) != _normalize_decimal(ob.value):
+                    return False
+            elif not isinstance(oa, LiteralOperand) and not isinstance(ob, LiteralOperand):
+                if a_idx_map.get(oa.ref_step_id) != b_idx_map.get(ob.ref_step_id):
+                    return False
+            else:
+                return False
+    return True
+
+
 class SwitchboardStepValidator:
     """Strict deterministic validator for W1 and W2 integrating into ``StepValidator``."""
 
-    def __init__(self, *, context_packer: ContextPacker | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        context_packer: ContextPacker | None = None,
+        trusted_calc_deriver: TrustedCalcDeriver | None = None,
+        step_system_prompt_provider: Callable[[StepKind], str | None] | None = None,
+    ) -> None:
         self._context_packer = context_packer or ContextPacker()
+        self._trusted_calc_deriver = trusted_calc_deriver
+        self._step_system_prompt_provider = step_system_prompt_provider
 
     def _packed_citation_scope(
         self,
@@ -506,7 +547,12 @@ class SwitchboardStepValidator:
         )
         if not has_retrieval:
             return None
-        packed = self._context_packer.pack(step, step_input)
+        sys_prompt = (
+            self._step_system_prompt_provider(step.kind)
+            if self._step_system_prompt_provider is not None
+            else None
+        )
+        packed = self._context_packer.pack(step, step_input, system_prompt=sys_prompt)
         return set(packed.included_citation_ids)
 
     def validate(
@@ -762,55 +808,96 @@ class SwitchboardStepValidator:
             normalized_params[param_name] = str(param_raw)
             extracted_param_decimals.add(param_dec)
 
+        trusted_rule_id: str | None = None
         calc_req = parsed_any.calculator_request
-        if calc_req is None:
-            return DetailedValidationReport(
-                step_id=step.step_id,
-                step_kind=step.kind,
-                category=ValidationOutcomeCategory.SCHEMA_ERROR,
-                valid=False,
-                schema_valid=False,
-                citation_valid=True,
-                reason="W1 extraction must include a typed calculator_request.",
-                cited_ids=parsed_any.citations,
-            )
+        if self._trusted_calc_deriver is not None:
+            try:
+                trusted_rule_id, derived_req = self._trusted_calc_deriver(
+                    step_input,
+                    normalized_params,
+                    cited_hits,
+                )
+            except ValueError as exc:
+                return DetailedValidationReport(
+                    step_id=step.step_id,
+                    step_kind=step.kind,
+                    category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
+                    valid=False,
+                    schema_valid=True,
+                    citation_valid=True,
+                    factually_supported=False,
+                    numerical_consistent=False,
+                    reason=f"Trusted W1 rule derivation failed: {exc}",
+                    cited_ids=parsed_any.citations,
+                )
+            if calc_req is not None and not _requests_equivalent(calc_req, derived_req):
+                return DetailedValidationReport(
+                    step_id=step.step_id,
+                    step_kind=step.kind,
+                    category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
+                    valid=False,
+                    schema_valid=True,
+                    citation_valid=True,
+                    factually_supported=False,
+                    numerical_consistent=False,
+                    reason=(
+                        "Model-supplied calculator operations violate trusted workflow rule "
+                        f"'{trusted_rule_id}'."
+                    ),
+                    cited_ids=parsed_any.citations,
+                )
+            calc_req = derived_req
+        else:
+            if calc_req is None:
+                return DetailedValidationReport(
+                    step_id=step.step_id,
+                    step_kind=step.kind,
+                    category=ValidationOutcomeCategory.SCHEMA_ERROR,
+                    valid=False,
+                    schema_valid=False,
+                    citation_valid=True,
+                    reason="W1 extraction must include a typed calculator_request.",
+                    cited_ids=parsed_any.citations,
+                )
 
-        for calc_step in calc_req.steps:
-            for operand in calc_step.operands:
-                if isinstance(operand, LiteralOperand):
-                    op_dec = _normalize_decimal(parse_strict_decimal(operand.value))
-                    if op_dec not in supported_numbers:
-                        return DetailedValidationReport(
-                            step_id=step.step_id,
-                            step_kind=step.kind,
-                            category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
-                            valid=False,
-                            schema_valid=True,
-                            citation_valid=True,
-                            factually_supported=False,
-                            numerical_consistent=False,
-                            reason=(
-                                f"Calculator operand '{operand.value}' in step "
-                                f"'{calc_step.step_id}' is unsupported by cited evidence or query."
-                            ),
-                            cited_ids=parsed_any.citations,
-                        )
-                    if op_dec not in extracted_param_decimals:
-                        return DetailedValidationReport(
-                            step_id=step.step_id,
-                            step_kind=step.kind,
-                            category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
-                            valid=False,
-                            schema_valid=True,
-                            citation_valid=True,
-                            factually_supported=False,
-                            numerical_consistent=False,
-                            reason=(
-                                f"Calculator operand '{operand.value}' in step "
-                                f"'{calc_step.step_id}' is inconsistent with extracted_parameters."
-                            ),
-                            cited_ids=parsed_any.citations,
-                        )
+            for calc_step in calc_req.steps:
+                for operand in calc_step.operands:
+                    if isinstance(operand, LiteralOperand):
+                        op_dec = _normalize_decimal(parse_strict_decimal(operand.value))
+                        if op_dec not in supported_numbers:
+                            return DetailedValidationReport(
+                                step_id=step.step_id,
+                                step_kind=step.kind,
+                                category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
+                                valid=False,
+                                schema_valid=True,
+                                citation_valid=True,
+                                factually_supported=False,
+                                numerical_consistent=False,
+                                reason=(
+                                    f"Calculator operand '{operand.value}' in step "
+                                    f"'{calc_step.step_id}' is unsupported by cited evidence "
+                                    "or query."
+                                ),
+                                cited_ids=parsed_any.citations,
+                            )
+                        if op_dec not in extracted_param_decimals:
+                            return DetailedValidationReport(
+                                step_id=step.step_id,
+                                step_kind=step.kind,
+                                category=ValidationOutcomeCategory.ARITHMETIC_MISMATCH,
+                                valid=False,
+                                schema_valid=True,
+                                citation_valid=True,
+                                factually_supported=False,
+                                numerical_consistent=False,
+                                reason=(
+                                    f"Calculator operand '{operand.value}' in step "
+                                    f"'{calc_step.step_id}' is inconsistent with "
+                                    "extracted_parameters."
+                                ),
+                                cited_ids=parsed_any.citations,
+                            )
 
         dry_run = safe_calculate(calc_req)
         if not dry_run.ok or dry_run.final_value is None:
@@ -828,13 +915,15 @@ class SwitchboardStepValidator:
                 cited_ids=parsed_any.citations,
             )
 
-        normalized_payload = {
+        normalized_payload: dict[str, Any] = {
             "citations": list(parsed_any.citations),
             "extracted_parameters": normalized_params,
             "calculator_request": calc_req.model_dump(mode="json"),
             "verified_evidence_hashes": verified_hashes,
             "cited_hits": {h.provenance.citation_id: h.model_dump(mode="json") for h in cited_hits},
         }
+        if trusted_rule_id is not None:
+            normalized_payload["trusted_rule_id"] = trusted_rule_id
         return DetailedValidationReport(
             step_id=step.step_id,
             step_kind=step.kind,

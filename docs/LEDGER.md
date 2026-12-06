@@ -394,3 +394,27 @@
   - Audited context token accounting, chat/template overhead, packed-evidence citation scope, numerical role consistency, JSON parser bounds, and honest non-entailment semantics for lexical overlap.
   - Applied fixes: reserved explicit `RESERVED_TEMPLATE_TOKENS = 64` alongside `RESERVED_GENERATION_TOKENS = 256` (`prompt_token_budget = 1728` at `num_ctx=2048`), added conservative symbol-dense token accounting and contiguous rank-prefix truncation in `ContextPacker`, scoped LLM step citations strictly to hits actually packed inside `ContextPacker`, added `calculator_request` vs `extracted_parameters` consistency and clause-window role grounding (`_check_parameter_role_grounding`), bounded JSON key/string/node/integer limits (`INTEGER_OUT_OF_BOUNDS`, `JSON_KEY_TOO_LONG`, `JSON_STRING_TOO_LONG`), and added explicit `entailment_proven` vs `heuristic_lexical_overlap` distinction on `DetailedValidationReport`.
   - Added regression tests (`108 passed, 1 skipped` in `pytest -q -rs`); all five quality gates, secret scan, and historical evidence integrity check passed cleanly.
+
+### Entry S2D-01 — Complete W1 Workflow Pipeline & Bounded Live Smoke Validation
+- **Date:** `2026-12-06 13:44:00 +05:30`
+- **Commit:** Uncommitted atop `912a850` (held for review)
+- **Result:**
+  - Stage 2C committed cleanly at `912a850` prior to Stage 2D work.
+  - Added complete W1 workflow pipeline in `src/switchboard/runtime/w1_workflow.py` (`W1WorkflowRunner`, `W1ToolRunner`, `derive_trusted_w1_calculation`, `build_w1_prompt_builder`, `summarize_w1_run`) + ADR-0012 (`docs/adr/0012-w1-end-to-end-workflow.md`), plus `trusted_calc_deriver` verification in `SwitchboardStepValidator` so calculation operations come exclusively from verified `doc_family` rules (`attendance_policy`, `tuition_refund`) rather than arbitrary model instructions.
+  - Added offline end-to-end suite (`tests/unit/test_w1_workflow.py`) and opt-in live test (`tests/integration/test_w1_live_smoke.py`), plus smoke runner (`bench/runner/run_stage2d_w1_smoke.py`).
+  - Executed bounded live W1 smoke validation preserving every attempt in unique artifacts (`bench/results/stage2d_w1_live_20261206T080810Z.jsonl` initial run before summary script fix, plus `bench/results/stage2d_w1_live_20261206T080946Z.jsonl` and `bench/results/stage2d_w1_summary_20261206T080946Z.json`, and `pytest --run-live` passing `test_w1_live_smoke.py` in `12.70s`) across `qwen2.5:1.5b-instruct-q4_K_M` (`SMALL`) and `qwen2.5:7b-instruct-q4_K_M` (`LARGE`):
+    - `LARGE`: `2/2` `ANSWER` (`55.00` expected vs `55.00` calculated in `8473.86 ms` cold load, `1653` prompt / `151` eval tokens; `100.00` expected cap vs `100.00` calculated in `4251.612 ms` warm reuse, `1661` prompt / `171` eval tokens).
+    - `SMALL`: `2/2` policy-rule extraction runs hit `FAILED` at `extract_thresholds` (`[schema_error] MALFORMED_JSON_OBJECT`) because `1.5B` wrapped valid JSON extraction inside Markdown ```` ```json ```` code fences (`3652.699 ms` / `102` eval tokens; `756.372 ms` / `93` eval tokens); `1/1` unindexed query hit clean `ABSTAIN` after retrieval (`0.108 ms`, `0` LLM calls). No failures discarded or masked.
+  - All historical evidence (`stage0_*`, `stage1*`) and `specs/Switchboard_v3_Build_Spec.pdf` remain unchanged; W2 live execution, adaptive routing, checkpointing, and the frozen benchmark dataset remain out of scope.
+
+### Entry S2D-02 — Stage 2D Audit & Separate Commit
+- **Date:** `2026-12-06 13:55:00 +05:30`
+- **Commit:** Separate Stage 2D commit atop `912a850`
+- **Result:**
+  - Audited W1 raw evidence (`stage2d_w1_live_20261206T080810Z.jsonl`, `stage2d_w1_live_20261206T080946Z.jsonl`, `stage2d_w1_summary_20261206T080946Z.json`), trusted calculation rules, live-test assertions, and context token accounting.
+  - Applied confirmed audit fixes without weakening strict JSON/validation rules:
+    1. Added `step_system_prompt_provider` on `SwitchboardStepValidator` so `_packed_citation_scope` packs with the exact step schema instruction prefix used by `build_w1_prompt_builder`.
+    2. Compacted `_compact_upstream_non_retrieval` in `ContextPacker` (`_OMITTED_UPSTREAM_KEYS`: excluding duplicated `cited_hits`, `verified_evidence_hashes`, `calculator_request`, and `steps` from `Upstream=...`) so downstream `draft_letter` retains full packed evidence blocks within `prompt_token_budget`.
+    3. Added independent `safe_calculate` verification inside `W1ToolRunner` (`StepKind.VALIDATE`).
+    4. Strengthened `tests/integration/test_w1_live_smoke.py` assertions (`LARGE` asserts `ANSWER` + `55.00` + `eval_tokens > 0`; `SMALL` explicitly records strict JSON failure without hidden Markdown fence stripping).
+  - Re-ran `pytest tests/integration/test_w1_live_smoke.py --run-live -q -rs` (`1 passed in 12.18s`), all five offline quality gates (`118 passed, 2 skipped`), secret scan, and historical spec/evidence integrity check (`stage0_*`, `stage1*`, spec SHA-256 unchanged).

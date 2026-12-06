@@ -1,0 +1,453 @@
+{
+  "run_timestamp_utc": "20261206T080946Z",
+  "corpus_id": "switchboard_dev_v1",
+  "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+  "small_model": {
+    "tier": "small",
+    "tag": "qwen2.5:1.5b-instruct-q4_K_M",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M",
+    "parameter_size": "1.5B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 986061892
+  },
+  "large_model": {
+    "tier": "large",
+    "tag": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "parameter_size": "7.6B",
+    "max_context_length": 32768,
+    "disk_size_bytes": 4683087332
+  },
+  "preflight_resources": {
+    "host_ram": {
+      "avail_bytes": 2618449920,
+      "total_bytes": 16890322944,
+      "memory_load_pct": 84,
+      "probe_wall_ns": 26000,
+      "error": null
+    },
+    "gpu_vram": {
+      "free_mib": 3140,
+      "used_mib": 4817,
+      "total_mib": 8188,
+      "probe_wall_ns": 51190600,
+      "error": null
+    },
+    "tags_ok": true,
+    "residency_status": "not_resident",
+    "resident_models_before": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ]
+  },
+  "total_runs": 5,
+  "outcome_counts": {
+    "ANSWER": 2,
+    "ABSTAIN": 1,
+    "REFUSE": 0,
+    "FAILED": 2
+  },
+  "runs": [
+    {
+      "run_id": "stage2d-small-attendance-20261206T080946Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'extract_thresholds': [schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+      "total_wall_ms": 3652.699,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds"
+      ],
+      "expected_amount": "55.00",
+      "calculated_amount": null,
+      "draft_final_amount": null,
+      "total_prompt_eval_tokens": 551,
+      "total_eval_tokens": 102,
+      "validation_failures": [
+        {
+          "step_id": "extract_thresholds",
+          "message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.381,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 3652.106,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "```json\n{\n  \"citations\": [\"w1_attendance_policy_v1#w1_att_p1\", \"w1_attendance_policy_v1#w1_att_p0\"],\n  \"extracted_parameters\": {\n    \"base_fee_usd\": \"25.00\",\n    \"per_lab_fee_usd\": \"15.00\",\n    \"cap_usd\": \"100.00\",\n    \"missed_labs\": \"2\"\n  }\n}\n```",
+            "client_wall_ms": 3362.732,
+            "load_duration_ms": 2570.028,
+            "prompt_eval_count": 551,
+            "eval_count": 102,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": [
+              "qwen2.5:7b-instruct-q4_K_M"
+            ]
+          }
+        },
+        "calculate_amount": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "draft_letter": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      }
+    },
+    {
+      "run_id": "stage2d-small-refund-20261206T080946Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "FAILED",
+      "terminal_reason": "Validation failed for step 'extract_thresholds': [schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+      "total_wall_ms": 756.372,
+      "total_steps_executed": 2,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds"
+      ],
+      "expected_amount": "1750.00",
+      "calculated_amount": null,
+      "draft_final_amount": null,
+      "total_prompt_eval_tokens": 563,
+      "total_eval_tokens": 93,
+      "validation_failures": [
+        {
+          "step_id": "extract_thresholds",
+          "message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.177,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+          "duration_ms": 756.102,
+          "validator_passed": false,
+          "validator_message": "[schema_error] Strict JSON parse failure (MALFORMED_JSON_OBJECT): Output must be a standalone JSON object enclosed in braces.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "```json\n{\n  \"citations\": [\"w1_tuition_refund_v1#w1_ref_p0\", \"w1_tuition_refund_v1#w1_ref_p1\"],\n  \"extracted_parameters\": {\n    \"tuition_paid_usd\": \"2000.00\",\n    \"refund_percent\": \"90\",\n    \"admin_deduction_usd\": \"50.00\"\n  }\n}\n```",
+            "client_wall_ms": 605.707,
+            "load_duration_ms": 10.54,
+            "prompt_eval_count": 563,
+            "eval_count": 93,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "draft_letter": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      }
+    },
+    {
+      "run_id": "stage2d-large-attendance-20261206T080946Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 8473.86,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "expected_amount": "55.00",
+      "calculated_amount": "55.00",
+      "draft_final_amount": "55.00",
+      "total_prompt_eval_tokens": 1653,
+      "total_eval_tokens": 151,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.135,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 6107.904,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"extracted_parameters\":{\"base_fee_usd\":\"25.00\",\"per_lab_fee_usd\":\"15.00\",\"cap_usd\":\"100.00\",\"missed_labs\":2}}",
+            "client_wall_ms": 5793.643,
+            "load_duration_ms": 4169.482,
+            "prompt_eval_count": 551,
+            "eval_count": 63,
+            "residency_before": "not_resident",
+            "residency_after": "resident",
+            "evicted_model_tags": [
+              "qwen2.5:1.5b-instruct-q4_K_M"
+            ]
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.888,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=55.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 2364.643,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"final_amount\":\"55.00\",\"letter_text\":\"Based on the Academic Attendance and Medical Condonation Policy, the approved medical condonation for 2 missed laboratory modules includes a base processing fee of 25.00 USD plus 15.00 USD per missed laboratory, totaling 55.00 USD.\"}",
+            "client_wall_ms": 2158.634,
+            "load_duration_ms": 17.203,
+            "prompt_eval_count": 1102,
+            "eval_count": 88,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.09,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      }
+    },
+    {
+      "run_id": "stage2d-large-cap-20261206T080946Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": "e7f396b7db04e39375215d0833d0c9b44b67b8ca094b8bf62552a04a9b62ad1e",
+      "model_tier": "large",
+      "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+      "terminal_outcome": "ANSWER",
+      "terminal_reason": "All workflow steps completed and validated.",
+      "total_wall_ms": 4251.612,
+      "total_steps_executed": 5,
+      "execution_order": [
+        "retrieve_policy",
+        "extract_thresholds",
+        "calculate_amount",
+        "draft_letter",
+        "validate_letter"
+      ],
+      "expected_amount": "100.00",
+      "calculated_amount": "100.00",
+      "draft_final_amount": "100.00",
+      "total_prompt_eval_tokens": 1661,
+      "total_eval_tokens": 171,
+      "validation_failures": [],
+      "steps": {
+        "retrieve_policy": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.183,
+          "validator_passed": true,
+          "validator_message": "Retrieval verified (2 hash-checked hit(s)).",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 1529.754,
+          "validator_passed": true,
+          "validator_message": "Extracted thresholds, citations, hashes, and calculator arguments verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"extracted_parameters\":{\"base_fee_usd\":\"25.00\",\"per_lab_fee_usd\":\"15.00\",\"cap_usd\":\"100.00\",\"missed_labs\":7}}",
+            "client_wall_ms": 1371.747,
+            "load_duration_ms": 15.899,
+            "prompt_eval_count": 551,
+            "eval_count": 63,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "calculate_amount": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.281,
+          "validator_passed": true,
+          "validator_message": "Calculator output verified (final_value=100.00).",
+          "error": null
+        },
+        "draft_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "llm",
+          "model_tag": "qwen2.5:7b-instruct-q4_K_M",
+          "duration_ms": 2721.182,
+          "validator_passed": true,
+          "validator_message": "Draft letter schema, citations, and numerical consistency verified.",
+          "error": null,
+          "inference": {
+            "status": "succeeded",
+            "raw_output": "{\"citations\":[\"w1_attendance_policy_v1#w1_att_p1\"],\"final_amount\":\"100.00\",\"letter_text\":\"Based on the Academic Attendance and Medical Condonation Policy, the approved medical condonation for 7 missed laboratory modules includes a base processing fee of 25.00 USD plus 15.00 USD per missed laboratory, capped at 100.00 USD per term. Therefore, the final amount is 100.00 USD.\"}",
+            "client_wall_ms": 2514.004,
+            "load_duration_ms": 17.526,
+            "prompt_eval_count": 1110,
+            "eval_count": 108,
+            "residency_before": "resident",
+            "residency_after": "resident",
+            "evicted_model_tags": []
+          }
+        },
+        "validate_letter": {
+          "state": "SUCCEEDED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.054,
+          "validator_passed": true,
+          "validator_message": "Final end-to-end citation, hash, and numerical consistency check passed.",
+          "error": null
+        }
+      }
+    },
+    {
+      "run_id": "stage2d-small-abstain-20261206T080946Z",
+      "workflow_kind": "W1",
+      "plan_hash": "e19cff175ca3c54dc4056a7c53bd077db53932878f07b0899c9e2942976f29d8",
+      "corpus_hash": null,
+      "model_tier": "small",
+      "model_tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "terminal_outcome": "ABSTAIN",
+      "terminal_reason": "No corpus passages matched query terms for workflow W1.",
+      "total_wall_ms": 0.108,
+      "total_steps_executed": 1,
+      "execution_order": [
+        "retrieve_policy"
+      ],
+      "expected_amount": null,
+      "calculated_amount": null,
+      "draft_final_amount": null,
+      "total_prompt_eval_tokens": 0,
+      "total_eval_tokens": 0,
+      "validation_failures": [
+        {
+          "step_id": "retrieve_policy",
+          "message": "No corpus passages matched query terms for workflow W1."
+        }
+      ],
+      "steps": {
+        "retrieve_policy": {
+          "state": "FAILED",
+          "executed": true,
+          "executor_kind": "tool",
+          "model_tag": null,
+          "duration_ms": 0.058,
+          "validator_passed": false,
+          "validator_message": "No corpus passages matched query terms for workflow W1.",
+          "error": null
+        },
+        "extract_thresholds": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "calculate_amount": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "draft_letter": {
+          "state": "PENDING",
+          "executed": false
+        },
+        "validate_letter": {
+          "state": "PENDING",
+          "executed": false
+        }
+      }
+    }
+  ]
+}
