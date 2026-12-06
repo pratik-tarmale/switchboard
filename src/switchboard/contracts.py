@@ -48,6 +48,14 @@ class ModelTier(StrEnum):
     LARGE = "large"
 
 
+class RoutingStrategyId(StrEnum):
+    """Stage 3A routing strategies (A, B, and C only)."""
+
+    A = "A"
+    B = "B"
+    C = "C"
+
+
 class ResidencyRegime(StrEnum):
     """Experimental residency configuration on the primary GPU profile (P1)."""
 

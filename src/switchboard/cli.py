@@ -14,7 +14,7 @@ from switchboard.config import (
     build_p1a_single_residency_config,
     build_p1b_simultaneous_residency_config,
 )
-from switchboard.contracts import ModelTier
+from switchboard.contracts import ModelTier, RoutingStrategyId
 from switchboard.executors import OllamaExecutor, build_dev_corpus
 from switchboard.executors.base import InferenceExecutor
 from switchboard.executors.mock import MockExecutor, MockResponseSpec
@@ -89,7 +89,13 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd = sub.add_parser("run", help="Execute a W1 or W2 workflow run.")
     run_cmd.add_argument("--workflow", required=True, choices=["W1", "W2"])
     run_cmd.add_argument("--query", required=True, help="Input query text.")
-    run_cmd.add_argument("--tier", default="small", choices=["small", "large"])
+    run_cmd.add_argument("--tier", default=None, choices=["small", "large"])
+    run_cmd.add_argument(
+        "--strategy",
+        default=None,
+        choices=["A", "B", "C"],
+        help="Optional routing strategy (A=all-small, B=all-large, C=static rules).",
+    )
     run_cmd.add_argument("--regime", default="P1-A", choices=["P1-A", "P1-B"])
     run_cmd.add_argument("--run-id", default="cli-run-1")
     run_cmd.add_argument(
@@ -129,10 +135,14 @@ def main(
     out = stdout or sys.stdout
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
+    if args.strategy is not None and args.tier is not None:
+        parser.error("--strategy and --tier are mutually exclusive; specify one.")
 
     config = _build_config(args.regime)
     retriever = DeterministicBM25Retriever(build_dev_corpus())
     response_format: Literal["json"] | None = "json" if args.response_format == "json" else None
+    routing_strategy = RoutingStrategyId(args.strategy) if args.strategy is not None else None
+    fixed_tier = ModelTier(args.tier or "small") if routing_strategy is None else None
 
     owned_ollama: OllamaExecutor | None = None
     executor: InferenceExecutor
@@ -152,7 +162,8 @@ def main(
             config=config,
             llm_executor=executor,
             retriever=retriever,
-            fixed_model_tier=ModelTier(args.tier),
+            fixed_model_tier=fixed_tier,
+            routing_strategy=routing_strategy,
             policy_allowed=not args.deny_policy,
             refusal_reason=args.refusal_reason,
             max_total_steps=args.max_steps,

@@ -450,3 +450,23 @@
     - Eliminated `100%` of Markdown code-fence errors while keeping strict validators unchanged: `SMALL` scored `1/5` task `ANSWER` + `1/1` `ABSTAIN` (`3/3` W1 tasks passed deterministic `calculate_amount`); `LARGE` scored `5/5` task `ANSWER` + `1/1` `ABSTAIN`.
     - Adopted `response_format="json"` uniformly as the default (`ADR-0014`).
   - Added unit tests (`tests/unit/test_stage2_unified_and_cli.py`), `docs/adr/0014-unified-stage2-runner-and-json-format.md`, and `docs/STAGE_2_REPORT.md` (`137 passed, 3 skipped` offline tests). Spec SHA-256 and historical Stage 0 / Stage 1 / Stage 2D evidence remain unmodified.
+
+---
+
+## Stage 3A Entries
+
+### Entry S3A-00 — Git Permission Resolution, Stage 2E/2F Verification, and Combined Commit
+- **Date:** `2026-12-06 15:03:00 +05:30`
+- **Commit:** Combined Stage 2E/2F committed at `e72d29f` (`22 files changed, 3859 insertions(+), 225 deletions(-)`)
+- **Result:**
+  - Confirmed why `git add` failed in standard sandbox mode (`fatal: Unable to create 'C:/switchboard/.git/index.lock': Permission denied` because the workspace root is `C:\switchboard\specs`). Resolved cleanly using prefix-matchable `git -C C:\switchboard add -A` and `git commit` with `BypassSandbox: true` (no push).
+  - Independently verified exact JSONL-to-summary equality across all `5` Stage 2E rows (`bench/results/stage2e_w2_live_20261206T083015Z.jsonl` vs `stage2e_w2_summary_20261206T083015Z.json`) and all `12` Stage 2F rows (`bench/results/stage2f_structured_json_live_20261206T091713Z.jsonl` vs `stage2f_structured_json_summary_20261206T091713Z.json`) plus `137 passed, 3 skipped` offline tests, all 5 quality gates, and secret scan.
+  - Combined Stage 2E and Stage 2F into `e72d29f` because Stage 2F unified/refactored `w1_workflow.py`, `w2_workflow.py`, `_telemetry.py`, `__init__.py`, and `LEDGER.md` in place before `git add` succeeded, preventing clean hunks separation without rewriting edits.
+
+### Entry S3A-01 — Typed Routing Interface & Baseline/Static Strategies A, B, and C
+- **Date:** `2026-12-06 15:12:00 +05:30`
+- **Commit:** Uncommitted atop `e72d29f` (held for review)
+- **Result:**
+  - Added typed Stage 3A routing package under `src/switchboard/router/` (`RoutingContext`, `StaticRuleSpec`, `StaticRoutingRuleSet`, `StepRouter`, `FixedSmallRouter`, `FixedLargeRouter`, `StaticRuleRouter`, `DEFAULT_STATIC_STEP_RULES`, `build_router`) plus `RoutingStrategyId` (`A`, `B`, `C`) in `src/switchboard/contracts.py` and `RoutingDecision` / per-attempt routing invariants in `src/switchboard/planner/contracts.py`.
+  - Wired `StepRouter` into `SequentialWorkflowRuntime`, `SwitchboardWorkflowRunner`, `execute_workflow`, `collect_step_telemetry`, and minimal CLI (`--strategy A|B|C` mutually exclusive with `--tier`), enforcing tool-step bypass (`RETRIEVAL`, `CALCULATOR`, `VALIDATE`), identical prompts/validators/`ResourceGuard`/generation bounds, zero hidden retries/escalation, zero access to expected answers or labels, and separate `routing_wall_ns` / `total_routing_wall_ns` telemetry.
+  - Added `tests/router/test_strategies_a_b_c.py` (`9` test functions covering all strategies across W1/W2, tool independence, byte-for-byte prompt/config/ResourceGuard parity, determinism, label blindness, telemetry tamper detection, invalid configurations including unimplemented `D–F`, no-escalation/timeout/budget/abstain/refuse bounds, and CLI `--strategy`) plus `docs/adr/0015-routing-interface-and-strategies-a-b-c.md`. Offline suite reaches `146 passed, 3 skipped` in `pytest -q -rs`; Strategies D–F, SQLite checkpointing, and the final benchmark dataset remain unimplemented.

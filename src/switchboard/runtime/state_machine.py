@@ -18,6 +18,8 @@ from switchboard.contracts import (
     InferenceRequest,
     InferenceResult,
     ModelIdentity,
+    ModelTier,
+    RoutingStrategyId,
     StrictContractModel,
     TaskTerminalOutcome,
 )
@@ -25,6 +27,7 @@ from switchboard.executors.base import InferenceExecutor
 from switchboard.planner.contracts import (
     MAX_TOTAL_WORKFLOW_ATTEMPTS,
     MAX_WORKFLOW_STEPS,
+    RoutingDecision,
     StepAttemptRecord,
     StepExecutionRecord,
     StepInputPayload,
@@ -38,6 +41,8 @@ from switchboard.planner.contracts import (
     is_llm_step_kind,
     validate_step_transition,
 )
+from switchboard.router.contracts import RoutingContext, StepRouter
+from switchboard.router.strategies import build_router
 
 
 class StepValidationResult(StrictContractModel):
@@ -166,12 +171,14 @@ class SequentialWorkflowRuntime:
         tool_runner: ToolStepRunner,
         validator: StepValidator,
         prompt_builder: PromptBuilder | None = None,
+        router: StepRouter | None = None,
     ) -> None:
         self._config = config
         self._llm_executor = llm_executor
         self._tool_runner = tool_runner
         self._validator = validator
         self._prompt_builder = prompt_builder or default_prompt_builder
+        self._router = router
 
     def _build_completed_state(
         self,
@@ -184,6 +191,9 @@ class SequentialWorkflowRuntime:
         step_records: dict[str, StepExecutionRecord],
         execution_order: list[str],
         run_start_ns: int,
+        routing_strategy: RoutingStrategyId | None,
+        effective_fixed_tier: ModelTier | None,
+        total_routing_wall_ns: int,
     ) -> WorkflowExecutionState:
         return WorkflowExecutionState(
             run_id=workflow_input.run_id,
@@ -192,12 +202,41 @@ class SequentialWorkflowRuntime:
             lifecycle_state=WorkflowLifecycleState.COMPLETED,
             terminal_outcome=outcome,
             terminal_reason=reason,
-            fixed_model_tier=workflow_input.fixed_model_tier,
+            routing_strategy=routing_strategy,
+            fixed_model_tier=effective_fixed_tier,
             step_states=step_records,
             execution_order=tuple(execution_order),
             total_steps_executed=len(execution_order),
             total_wall_ns=max(1, perf_counter_ns() - run_start_ns),
+            total_routing_wall_ns=total_routing_wall_ns,
         )
+
+    def _resolve_active_router(
+        self,
+        workflow_input: WorkflowInput,
+    ) -> tuple[StepRouter | None, RoutingStrategyId | None, ModelTier | None]:
+        active_router: StepRouter | None = self._router
+        if active_router is not None:
+            if (
+                workflow_input.routing_strategy is not None
+                and active_router.strategy_id != workflow_input.routing_strategy
+            ):
+                raise ValueError(
+                    f"Injected router strategy '{active_router.strategy_id.value}' conflicts with "
+                    f"workflow_input.routing_strategy '{workflow_input.routing_strategy.value}'."
+                )
+        elif workflow_input.routing_strategy is not None:
+            active_router = build_router(workflow_input.routing_strategy)
+
+        if active_router is None:
+            return None, None, workflow_input.fixed_model_tier
+
+        strategy_id = active_router.strategy_id
+        if strategy_id == RoutingStrategyId.A:
+            return active_router, strategy_id, ModelTier.SMALL
+        if strategy_id == RoutingStrategyId.B:
+            return active_router, strategy_id, ModelTier.LARGE
+        return active_router, strategy_id, None
 
     def run(
         self,
@@ -215,7 +254,10 @@ class SequentialWorkflowRuntime:
         run_start_ns = perf_counter_ns()
         plan_hash = workflow.canonical_plan_hash()
         topo_order = workflow.topological_order()
-        fixed_model = self._config.model_for_tier(workflow_input.fixed_model_tier)
+        active_router, routing_strategy, effective_fixed_tier = self._resolve_active_router(
+            workflow_input
+        )
+        total_routing_wall_ns = 0
 
         step_records: dict[str, StepExecutionRecord] = {
             step_id: StepExecutionRecord(
@@ -237,6 +279,9 @@ class SequentialWorkflowRuntime:
                 step_records=step_records,
                 execution_order=[],
                 run_start_ns=run_start_ns,
+                routing_strategy=routing_strategy,
+                effective_fixed_tier=effective_fixed_tier,
+                total_routing_wall_ns=total_routing_wall_ns,
             )
 
         step_budget = min(workflow_input.max_total_steps, MAX_WORKFLOW_STEPS)
@@ -254,6 +299,9 @@ class SequentialWorkflowRuntime:
                 step_records=step_records,
                 execution_order=[],
                 run_start_ns=run_start_ns,
+                routing_strategy=routing_strategy,
+                effective_fixed_tier=effective_fixed_tier,
+                total_routing_wall_ns=total_routing_wall_ns,
             )
         if len(topo_order) > attempt_budget:
             return self._build_completed_state(
@@ -268,6 +316,9 @@ class SequentialWorkflowRuntime:
                 step_records=step_records,
                 execution_order=[],
                 run_start_ns=run_start_ns,
+                routing_strategy=routing_strategy,
+                effective_fixed_tier=effective_fixed_tier,
+                total_routing_wall_ns=total_routing_wall_ns,
             )
 
         execution_order: list[str] = []
@@ -287,6 +338,9 @@ class SequentialWorkflowRuntime:
                     step_records=step_records,
                     execution_order=execution_order,
                     run_start_ns=run_start_ns,
+                    routing_strategy=routing_strategy,
+                    effective_fixed_tier=effective_fixed_tier,
+                    total_routing_wall_ns=total_routing_wall_ns,
                 )
             if len(execution_order) >= step_budget or total_attempts_so_far >= attempt_budget:
                 return self._build_completed_state(
@@ -302,6 +356,9 @@ class SequentialWorkflowRuntime:
                     step_records=step_records,
                     execution_order=execution_order,
                     run_start_ns=run_start_ns,
+                    routing_strategy=routing_strategy,
+                    effective_fixed_tier=effective_fixed_tier,
+                    total_routing_wall_ns=total_routing_wall_ns,
                 )
 
             attempt_number = 1  # Stage 2A prohibits implicit retries or escalation.
@@ -325,20 +382,47 @@ class SequentialWorkflowRuntime:
             validation: StepValidationResult | None = None
             execution_error: ExecutionError | None = None
             runtime_failure_message: str | None = None
+            routing_decision: RoutingDecision | None = None
             executor_kind = "llm" if is_llm_step_kind(step.kind) else "tool"
-            model_tag = fixed_model.tag if is_llm_step_kind(step.kind) else None
+            model_tag: str | None = None
 
             if is_llm_step_kind(step.kind):
+                if active_router is not None:
+                    routing_ctx = RoutingContext(
+                        run_id=workflow_input.run_id,
+                        workflow_kind=workflow.workflow_kind,
+                        step_id=step.step_id,
+                        step_kind=step.kind,
+                        attempt_number=attempt_number,
+                    )
+                    routing_decision = active_router.select_model(routing_ctx, self._config)
+                    expected_model = self._config.model_for_tier(routing_decision.selected_tier)
+                    if (
+                        routing_decision.strategy_id != routing_strategy
+                        or routing_decision.step_id != step.step_id
+                        or routing_decision.step_kind != step.kind
+                        or routing_decision.selected_model_tag != expected_model.tag
+                    ):
+                        raise ValueError(
+                            f"Router returned inconsistent decision for step '{step.step_id}'."
+                        )
+                    total_routing_wall_ns += routing_decision.routing_wall_ns
+                    target_model = expected_model
+                else:
+                    assert effective_fixed_tier is not None
+                    target_model = self._config.model_for_tier(effective_fixed_tier)
+                model_tag = target_model.tag
+
                 try:
-                    request = self._prompt_builder(step, step_input, fixed_model)
+                    request = self._prompt_builder(step, step_input, target_model)
                 except Exception as exc:
                     runtime_failure_message = (
                         f"Prompt builder raised exception for step '{step.step_id}': {exc}"
                     )
                 else:
-                    if request.model != fixed_model:
+                    if request.model != target_model:
                         runtime_failure_message = (
-                            f"Model escalation prohibited: expected {fixed_model.tag}, "
+                            f"Model escalation prohibited: expected {target_model.tag}, "
                             f"got {request.model.tag}."
                         )
                     else:
@@ -360,6 +444,23 @@ class SequentialWorkflowRuntime:
                                     ),
                                     retryable=False,
                                 )
+                            elif (
+                                inference_result.model_tag != target_model.tag
+                                or inference_result.expected_digest != target_model.digest
+                                or inference_result.step_id != step.step_id
+                            ):
+                                execution_error = ExecutionError(
+                                    kind=ExecutionErrorKind.MODEL_UNAVAILABLE,
+                                    message=(
+                                        f"Executor identity mismatch for step '{step.step_id}': "
+                                        f"routed {target_model.tag} "
+                                        f"({target_model.digest[:12]}), "
+                                        f"executed {inference_result.model_tag} "
+                                        f"({inference_result.expected_digest[:12]})."
+                                    ),
+                                    retryable=False,
+                                )
+                                inference_result = None
                             else:
                                 output = StepOutputPayload(
                                     step_id=step.step_id,
@@ -434,6 +535,7 @@ class SequentialWorkflowRuntime:
                     final_state=final_step_state,
                     executor_kind=executor_kind,
                     model_tag=model_tag,
+                    routing_decision=routing_decision,
                     inference_result=inference_result,
                     output=output,
                     validator_passed=validator_ok,
@@ -458,6 +560,9 @@ class SequentialWorkflowRuntime:
                     step_records=step_records,
                     execution_order=execution_order,
                     run_start_ns=run_start_ns,
+                    routing_strategy=routing_strategy,
+                    effective_fixed_tier=effective_fixed_tier,
+                    total_routing_wall_ns=total_routing_wall_ns,
                 )
 
             assert output is not None and validation is not None
@@ -468,6 +573,7 @@ class SequentialWorkflowRuntime:
                 final_state=final_step_state,
                 executor_kind=executor_kind,
                 model_tag=model_tag,
+                routing_decision=routing_decision,
                 inference_result=inference_result,
                 output=output,
                 validator_passed=True,
@@ -499,6 +605,9 @@ class SequentialWorkflowRuntime:
             step_records=step_records,
             execution_order=execution_order,
             run_start_ns=run_start_ns,
+            routing_strategy=routing_strategy,
+            effective_fixed_tier=effective_fixed_tier,
+            total_routing_wall_ns=total_routing_wall_ns,
         )
 
 

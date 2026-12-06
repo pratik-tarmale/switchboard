@@ -12,6 +12,7 @@ from switchboard.contracts import (
     InferenceRequest,
     ModelIdentity,
     ModelTier,
+    RoutingStrategyId,
 )
 from switchboard.executors.base import InferenceExecutor
 from switchboard.executors.retrieval import (
@@ -30,6 +31,7 @@ from switchboard.planner import (
     build_w1_workflow,
     build_w2_workflow,
 )
+from switchboard.router.contracts import StepRouter
 from switchboard.runtime._telemetry import collect_step_telemetry
 from switchboard.runtime.state_machine import (
     PromptBuilder,
@@ -165,9 +167,11 @@ class SwitchboardWorkflowRunner:
         context_packer: ContextPacker | None = None,
         num_predict: int = 192,
         response_format: Literal["json"] | dict[str, Any] | None = "json",
+        router: StepRouter | None = None,
     ) -> None:
         self._profile = WORKFLOW_PROFILES[workflow_kind]
         self._config = config
+        self._router = router
         self._workflow = self._profile.build_definition()
         self._packer = context_packer or ContextPacker()
         self._retrieval_runner = RetrievalToolRunner(retriever, top_k=top_k)
@@ -187,6 +191,7 @@ class SwitchboardWorkflowRunner:
                 num_predict=num_predict,
                 response_format=response_format,
             ),
+            router=router,
         )
 
     @property
@@ -206,17 +211,24 @@ class SwitchboardWorkflowRunner:
         *,
         run_id: str,
         query: str,
-        fixed_model_tier: ModelTier = ModelTier.SMALL,
+        fixed_model_tier: ModelTier | None = None,
+        routing_strategy: RoutingStrategyId | None = None,
         policy_allowed: bool = True,
         refusal_reason: str | None = None,
         max_total_steps: int | None = None,
         max_total_attempts: int | None = None,
     ) -> WorkflowExecutionState:
-        """Execute ``W1`` or ``W2`` sequentially with fixed model tier and bounded budgets."""
+        """Execute ``W1`` or ``W2`` sequentially under fixed tier or routing strategy."""
+        effective_strategy = (
+            routing_strategy
+            if routing_strategy is not None
+            else (self._router.strategy_id if self._router is not None else None)
+        )
         wf_input = WorkflowInput(
             run_id=run_id,
             workflow_kind=self._profile.workflow_kind,
             query=query,
+            routing_strategy=effective_strategy,
             fixed_model_tier=fixed_model_tier,
             policy_allowed=policy_allowed,
             refusal_reason=refusal_reason,
@@ -238,11 +250,22 @@ def summarize_workflow_run(
     config: SwitchboardConfig,
     expected_amount: str | None = None,
 ) -> dict[str, Any]:
-    """Summarize telemetry, outcomes, and workflow-specific outputs for W1 or W2."""
-    model_identity = config.model_for_tier(state.fixed_model_tier)
+    """Summarize telemetry, outcomes, routing decisions, and workflow outputs for W1 or W2."""
+    if state.fixed_model_tier is not None:
+        model_tier_label: str = state.fixed_model_tier.value
+        model_tag: str | None = config.model_for_tier(state.fixed_model_tier).tag
+    else:
+        model_tier_label = "mixed"
+        model_tag = None
     steps_summary, total_prompt_tokens, total_eval_tokens, validation_failures = (
         collect_step_telemetry(state)
     )
+    routing_decisions = [
+        attempt.routing_decision.model_dump(mode="json")
+        for step_id in state.execution_order
+        for attempt in state.step_states[step_id].attempts
+        if attempt.routing_decision is not None
+    ]
 
     ret_step_id = (
         "retrieve_policy" if state.workflow_kind == WorkflowKind.W1 else "retrieve_passages"
@@ -259,11 +282,17 @@ def summarize_workflow_run(
         "workflow_kind": state.workflow_kind.value,
         "plan_hash": state.plan_hash,
         "corpus_hash": corpus_hash,
-        "model_tier": state.fixed_model_tier.value,
-        "model_tag": model_identity.tag,
+        "routing_strategy": (
+            state.routing_strategy.value if state.routing_strategy is not None else None
+        ),
+        "model_tier": model_tier_label,
+        "model_tag": model_tag,
         "terminal_outcome": state.terminal_outcome.value if state.terminal_outcome else None,
         "terminal_reason": state.terminal_reason,
         "total_wall_ms": round(state.total_wall_ns / 1_000_000, 3),
+        "total_routing_wall_ns": state.total_routing_wall_ns,
+        "total_routing_wall_ms": round(state.total_routing_wall_ns / 1_000_000, 3),
+        "routing_decisions": routing_decisions,
         "total_steps_executed": state.total_steps_executed,
         "execution_order": list(state.execution_order),
         "total_prompt_eval_tokens": total_prompt_tokens,
@@ -336,7 +365,9 @@ def execute_workflow(
     config: SwitchboardConfig,
     llm_executor: InferenceExecutor,
     retriever: DeterministicBM25Retriever,
-    fixed_model_tier: ModelTier = ModelTier.SMALL,
+    fixed_model_tier: ModelTier | None = None,
+    routing_strategy: RoutingStrategyId | None = None,
+    router: StepRouter | None = None,
     policy_allowed: bool = True,
     refusal_reason: str | None = None,
     max_total_steps: int | None = None,
@@ -357,11 +388,13 @@ def execute_workflow(
         context_packer=context_packer,
         num_predict=num_predict,
         response_format=response_format,
+        router=router,
     )
     state = runner.run(
         run_id=run_id,
         query=query,
         fixed_model_tier=fixed_model_tier,
+        routing_strategy=routing_strategy,
         policy_allowed=policy_allowed,
         refusal_reason=refusal_reason,
         max_total_steps=max_total_steps,
@@ -388,6 +421,7 @@ class W1WorkflowRunner(SwitchboardWorkflowRunner):
         context_packer: ContextPacker | None = None,
         num_predict: int = 192,
         response_format: Literal["json"] | dict[str, Any] | None = "json",
+        router: StepRouter | None = None,
     ) -> None:
         super().__init__(
             workflow_kind=WorkflowKind.W1,
@@ -398,6 +432,7 @@ class W1WorkflowRunner(SwitchboardWorkflowRunner):
             context_packer=context_packer,
             num_predict=num_predict,
             response_format=response_format,
+            router=router,
         )
 
 
@@ -414,6 +449,7 @@ class W2WorkflowRunner(SwitchboardWorkflowRunner):
         context_packer: ContextPacker | None = None,
         num_predict: int = 192,
         response_format: Literal["json"] | dict[str, Any] | None = "json",
+        router: StepRouter | None = None,
     ) -> None:
         super().__init__(
             workflow_kind=WorkflowKind.W2,
@@ -424,6 +460,7 @@ class W2WorkflowRunner(SwitchboardWorkflowRunner):
             context_packer=context_packer,
             num_predict=num_predict,
             response_format=response_format,
+            router=router,
         )
 
 

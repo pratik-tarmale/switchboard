@@ -3,6 +3,7 @@
 from switchboard.planner.contracts import (
     LEGAL_STEP_TRANSITIONS,
     MAX_WORKFLOW_STEPS,
+    RoutingDecision,
     StepAttemptRecord,
     StepExecutionRecord,
     StepInputPayload,
@@ -27,6 +28,7 @@ from switchboard.planner.templates import (
 __all__ = [
     "LEGAL_STEP_TRANSITIONS",
     "MAX_WORKFLOW_STEPS",
+    "RoutingDecision",
     "StepAttemptRecord",
     "StepExecutionRecord",
     "StepInputPayload",

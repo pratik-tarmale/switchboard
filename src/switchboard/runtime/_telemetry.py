@@ -27,6 +27,11 @@ def collect_step_telemetry(
             "executed": True,
             "executor_kind": attempt.executor_kind,
             "model_tag": attempt.model_tag,
+            "routing": (
+                attempt.routing_decision.model_dump(mode="json")
+                if attempt.routing_decision is not None
+                else None
+            ),
             "duration_ms": round(attempt.duration_ns / 1_000_000, 3),
             "validator_passed": attempt.validator_passed,
             "validator_message": attempt.validator_message,

@@ -14,6 +14,7 @@ from switchboard.contracts import (
     ExecutionError,
     InferenceResult,
     ModelTier,
+    RoutingStrategyId,
     StrictContractModel,
     TaskTerminalOutcome,
 )
@@ -308,7 +309,8 @@ class WorkflowInput(StrictContractModel):
     run_id: str = Field(min_length=1, max_length=64)
     workflow_kind: WorkflowKind
     query: str = Field(min_length=1, max_length=4096)
-    fixed_model_tier: ModelTier = Field(default=ModelTier.SMALL)
+    routing_strategy: RoutingStrategyId | None = None
+    fixed_model_tier: ModelTier | None = None
     policy_allowed: StrictBool = Field(default=True)
     refusal_reason: str | None = None
     max_total_steps: StrictInt = Field(default=MAX_WORKFLOW_STEPS, ge=1, le=MAX_WORKFLOW_STEPS)
@@ -319,9 +321,62 @@ class WorkflowInput(StrictContractModel):
     )
 
     @model_validator(mode="after")
-    def _validate_policy_flags(self) -> WorkflowInput:
+    def _validate_policy_and_routing(self) -> WorkflowInput:
         if self.policy_allowed and self.refusal_reason is not None:
             raise ValueError("refusal_reason cannot be set when policy_allowed=True")
+
+        if self.routing_strategy is None:
+            if self.fixed_model_tier is None:
+                object.__setattr__(self, "fixed_model_tier", ModelTier.SMALL)
+        elif self.routing_strategy == RoutingStrategyId.A:
+            if self.fixed_model_tier not in (None, ModelTier.SMALL):
+                raise ValueError("Strategy A requires fixed_model_tier=ModelTier.SMALL")
+            object.__setattr__(self, "fixed_model_tier", ModelTier.SMALL)
+        elif self.routing_strategy == RoutingStrategyId.B:
+            if self.fixed_model_tier not in (None, ModelTier.LARGE):
+                raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
+            object.__setattr__(self, "fixed_model_tier", ModelTier.LARGE)
+        elif self.routing_strategy == RoutingStrategyId.C and self.fixed_model_tier is not None:
+            raise ValueError(
+                "Strategy C uses per-step static routing; fixed_model_tier must be None"
+            )
+        return self
+
+
+class RoutingDecision(StrictContractModel):
+    """Explicit, auditable record of one LLM-step model selection decision."""
+
+    strategy_id: RoutingStrategyId
+    step_id: str = Field(min_length=1, max_length=32)
+    step_kind: StepKind
+    selected_tier: ModelTier
+    selected_model_tag: str = Field(min_length=1, max_length=128)
+    rule_id: str = Field(min_length=1, max_length=64)
+    reason: str = Field(min_length=1, max_length=256)
+    routing_wall_ns: StrictInt = Field(ge=0)
+
+    @field_validator("step_id")
+    @classmethod
+    def _validate_step_id(cls, value: str) -> str:
+        if not _STEP_ID_RE.match(value):
+            raise ValueError(f"invalid step_id format: {value!r}")
+        return value
+
+    @field_validator("step_kind")
+    @classmethod
+    def _validate_llm_step_kind(cls, value: StepKind) -> StepKind:
+        if not is_llm_step_kind(value):
+            raise ValueError(
+                f"deterministic tool step kind '{value.value}' cannot receive a routing decision"
+            )
+        return value
+
+    @model_validator(mode="after")
+    def _validate_strategy_tier(self) -> RoutingDecision:
+        if self.strategy_id == RoutingStrategyId.A and self.selected_tier != ModelTier.SMALL:
+            raise ValueError("Strategy A must select ModelTier.SMALL")
+        if self.strategy_id == RoutingStrategyId.B and self.selected_tier != ModelTier.LARGE:
+            raise ValueError("Strategy B must select ModelTier.LARGE")
         return self
 
 
@@ -357,6 +412,7 @@ class StepAttemptRecord(StrictContractModel):
     final_state: StepLifecycleState
     executor_kind: Literal["llm", "tool"]
     model_tag: str | None = None
+    routing_decision: RoutingDecision | None = None
     inference_result: InferenceResult | None = None
     output: StepOutputPayload | None = None
     validator_passed: StrictBool | None = None
@@ -373,9 +429,21 @@ class StepAttemptRecord(StrictContractModel):
         if self.executor_kind == "llm":
             if self.model_tag is None:
                 raise ValueError("llm step attempt must record model_tag")
+            if (
+                self.routing_decision is not None
+                and self.routing_decision.selected_model_tag != self.model_tag
+            ):
+                raise ValueError("routing_decision selected_model_tag must match attempt model_tag")
+            if (
+                self.inference_result is not None
+                and self.inference_result.model_tag != self.model_tag
+            ):
+                raise ValueError("inference_result model_tag must match attempt model_tag")
         else:
             if self.model_tag is not None:
                 raise ValueError("tool step attempt cannot record model_tag")
+            if self.routing_decision is not None:
+                raise ValueError("tool step attempt cannot record routing_decision")
             if self.inference_result is not None:
                 raise ValueError("tool step attempt cannot record inference_result")
         if self.final_state == StepLifecycleState.SUCCEEDED:
@@ -418,6 +486,14 @@ class StepExecutionRecord(StrictContractModel):
                 raise ValueError(
                     f"attempt inference_result step_id mismatch for step '{self.step_id}'"
                 )
+            if attempt.routing_decision is not None and (
+                attempt.routing_decision.step_id != self.step_id
+                or attempt.routing_decision.step_kind != self.step_kind
+            ):
+                raise ValueError(
+                    f"attempt routing_decision mismatch for step '{self.step_id}' "
+                    f"({self.step_kind.value})"
+                )
 
         if self.final_output is not None and (
             self.final_output.step_id != self.step_id
@@ -454,11 +530,13 @@ class WorkflowExecutionState(StrictContractModel):
     lifecycle_state: WorkflowLifecycleState
     terminal_outcome: TaskTerminalOutcome | None = None
     terminal_reason: str | None = None
-    fixed_model_tier: ModelTier
+    routing_strategy: RoutingStrategyId | None = None
+    fixed_model_tier: ModelTier | None = None
     step_states: dict[str, StepExecutionRecord] = Field(min_length=1, max_length=MAX_WORKFLOW_STEPS)
     execution_order: tuple[str, ...] = ()
     total_steps_executed: StrictInt = Field(ge=0, le=MAX_WORKFLOW_STEPS)
     total_wall_ns: StrictInt = Field(ge=0)
+    total_routing_wall_ns: StrictInt = Field(default=0, ge=0)
 
     @field_validator("plan_hash")
     @classmethod
@@ -490,6 +568,42 @@ class WorkflowExecutionState(StrictContractModel):
             raise ValueError(
                 f"total workflow attempts ({total_attempts}) exceeds bound "
                 f"({MAX_TOTAL_WORKFLOW_ATTEMPTS})"
+            )
+
+        if self.routing_strategy is None:
+            if self.fixed_model_tier is None:
+                raise ValueError("fixed_model_tier is required when routing_strategy is None")
+        elif self.routing_strategy == RoutingStrategyId.A:
+            if self.fixed_model_tier != ModelTier.SMALL:
+                raise ValueError("Strategy A requires fixed_model_tier=ModelTier.SMALL")
+        elif self.routing_strategy == RoutingStrategyId.B:
+            if self.fixed_model_tier != ModelTier.LARGE:
+                raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
+        elif self.routing_strategy == RoutingStrategyId.C and self.fixed_model_tier is not None:
+            raise ValueError("Strategy C uses per-step routing; fixed_model_tier must be None")
+
+        recorded_routing_ns = 0
+        for rec in self.step_states.values():
+            for attempt in rec.attempts:
+                if attempt.routing_decision is not None:
+                    if (
+                        self.routing_strategy is not None
+                        and attempt.routing_decision.strategy_id != self.routing_strategy
+                    ):
+                        raise ValueError(
+                            f"attempt routing_decision strategy "
+                            f"{attempt.routing_decision.strategy_id} "
+                            f"contradicts workflow routing_strategy {self.routing_strategy}"
+                        )
+                    recorded_routing_ns += attempt.routing_decision.routing_wall_ns
+                elif attempt.executor_kind == "llm" and self.routing_strategy is not None:
+                    raise ValueError(
+                        "LLM step attempt must record routing_decision when routing_strategy is set"
+                    )
+        if self.total_routing_wall_ns != recorded_routing_ns:
+            raise ValueError(
+                f"total_routing_wall_ns ({self.total_routing_wall_ns}) must match sum of attempt "
+                f"routing_wall_ns ({recorded_routing_ns})"
             )
 
         executed_set = set(self.execution_order)
