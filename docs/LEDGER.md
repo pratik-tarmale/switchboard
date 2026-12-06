@@ -490,3 +490,30 @@
   - Added `RoutingStrategyId.D` (`contracts.py`), `CascadeRouter` (`router/strategies.py`), `ESCALATION_ELIGIBLE_CATEGORIES` (`router/contracts.py`), and `StepValidationResult.failure_category` (`workflow_validators.py` / `state_machine.py`).
   - Implemented bounded single-escalation `ESCALATION_PENDING` loop in `SequentialWorkflowRuntime` (`runtime/state_machine.py`) enforcing specification-approved validation categories (`schema_error`, `citation_error`, `factual_support_error`, `arithmetic_mismatch`), blocking escalation on `REFUSE`/`ABSTAIN`/`hash_mismatch`/tools/infrastructure errors (`TIMEOUT`, `RESOURCE_GUARD_ABORT`, `MODEL_UNAVAILABLE`), preserving all failed attempt tokens/telemetry/reasons in `collect_step_telemetry`, and validating `total_escalations` & `SMALL -> LARGE` escalation invariants on `WorkflowExecutionState`.
   - Unified DAG LLM step bounds (`max_attempts=2`, `default_max_attempts=7` W1 / `6` W2) cleanly across `A–D` (`Spec Section 5` parity), wired `--strategy D` and `--max-escalations` in `cli.py`, wrote `docs/adr/0016-strategy-d-cascade-routing.md`, and added `tests/router/test_strategy_d_cascade.py` (`8` test suites, `156 passed, 3 skipped` offline tests). Strategies E–F, checkpointing, and the final benchmark dataset remain unimplemented.
+
+---
+
+## Stage 3C Entries
+
+### Entry S3C-00 — Stage 3B Audit & Separate Commit
+- **Date:** `2026-12-06 15:30:50 +05:30`
+- **Commit:** Separate Stage 3B commit at `ad25482` (`15 files changed, 1455 insertions(+), 270 deletions(-)`)
+- **Result:**
+  - Audited Strategy D escalation eligibility, cumulative execution budgets, attempt accounting, model identity, and terminal outcomes; added explicit `active_router.strategy_id == RoutingStrategyId.D` check on escalation in `SequentialWorkflowRuntime.run`.
+  - Passed all five quality gates (`156 passed, 3 skipped`) and secret scan; committed Stage 3B separately at `ad25482` (no push).
+
+### Entry S3C-01 — Matched Live Development Validation (`A–D` across `P1-A` & `P1-B`) & `STAGE_3_REPORT.md`
+- **Date:** `2026-12-06 15:40:00 +05:30`
+- **Commit:** Uncommitted atop `ad25482` (held for review)
+- **Result:**
+  - Exposed `resource_guard_ms`, `eviction_ms`, `eviction_count`, and `cold_load_count` in `src/switchboard/runtime/_telemetry.py` and `pipeline.py`; built bounded live runner `bench/runner/run_stage3c_live_eval.py`.
+  - Executed `32` matched live runs (`4` dev tasks * `4` strategies * `2` regimes `P1-A`/`P1-B`) against Ollama without passing expected answers during execution, preserving raw evidence in `bench/results/stage3c_routing_live_20261206T100340Z.jsonl` and `stage3c_routing_summary_20261206T100340Z.json` and cleaning approved residency to `[]` (`7795 MiB` VRAM free post-cleanup).
+  - Independently recomputed all JSONL vs summary counts and aggregates (`raw_len=32`, `runs_equal=True`, `agg_equal=True`): `P1-A` swaps slowed `D` (`13483.716 ms`, `8` evictions, `4/4 ANSWER`) vs `B` (`4864.311 ms`, `4/4 ANSWER`), whereas `P1-B` coexistence eliminated evictions (`0`), reducing `D` to `5447.530 ms` (`3` escalations, `4/4 ANSWER`) vs `B` (`5535.062 ms`). Noted & fixed post-run `Decimal('30').normalize() -> '3E+1'` harness comparator bug in `run_stage3c_live_eval.py` for future runs without mutating preserved `20261206T100340Z` artifacts. Created `docs/STAGE_3_REPORT.md`; `E/F`, checkpointing, and the frozen benchmark remain unimplemented.
+
+### Entry S3C-02 - Independent handover audit and closure
+- **Date:** `2026-12-06` (IST).
+- **Commit:** Prepared atop `ad25482` for separate Stage 3C commit.
+- **Environment:** Windows, locked Python 3.12 environment; offline, no Ollama calls.
+- **Commands:** `uv run pytest -q -rs` baseline; `uv run python -m bench.runner.audit_stage3c`; `uv sync --locked`; `uv run ruff check .`; `uv run ruff format --check .`; `uv run mypy src`; `uv run pytest -q -rs`; `uv run python scripts/verify_evidence.py`.
+- **Result:** Baseline 156 passed/3 skipped. Audit verified 32 matched runs and original aggregates. Separate corrected scoring artifact changes four Decimal false negatives only. Final gates all exit 0: 24 packages checked, 83 files formatted, 30 source files typechecked, 166 passed/3 skipped in 0.56s. Integrity: 18 SHA-256 entries and 16 HEAD blobs unchanged. Credential-pattern scan: 109 files, zero matches.
+- **Caveats:** Initial failed runner attempt has no preserved log/command/traceback; cause, timestamp and partial call count unknown (see Stage 3 report). No claim of full semantic correctness. First sandboxed uv call failed on cache access; approved cache access used thereafter. Temporary pypdf extraction read the eight-page spec without changing project dependencies or lockfile. Historical stage reports retain their original pre-commit status descriptions; actual git history supersedes those stale statuses.

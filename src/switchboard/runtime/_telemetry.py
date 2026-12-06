@@ -49,12 +49,21 @@ def collect_step_telemetry(
                     total_prompt_tokens += tel.prompt_eval_count
                 if tel.eval_count is not None:
                     total_eval_tokens += tel.eval_count
+                oh = inf.overhead
                 att_entry["inference"] = {
                     "status": inf.status.value,
                     "raw_output": inf.output_text,
                     "executor_wall_ms": (
-                        round(inf.overhead.executor_total_wall_ns / 1_000_000, 3)
-                        if inf.overhead is not None
+                        round(oh.executor_total_wall_ns / 1_000_000, 3) if oh is not None else None
+                    ),
+                    "resource_guard_ms": (
+                        round(oh.resource_guard_ns / 1_000_000, 3)
+                        if oh is not None and oh.resource_guard_ns is not None
+                        else None
+                    ),
+                    "eviction_ms": (
+                        round(((oh.eviction_ns or 0) + (oh.eviction_verify_ns or 0)) / 1_000_000, 3)
+                        if oh is not None and oh.eviction_ns is not None
                         else None
                     ),
                     "client_wall_ms": tel.client_wall_ms,
@@ -63,9 +72,8 @@ def collect_step_telemetry(
                     "eval_count": tel.eval_count,
                     "residency_before": inf.residency_before.status.value,
                     "residency_after": inf.residency_after.status.value,
-                    "evicted_model_tags": (
-                        list(inf.overhead.evicted_model_tags) if inf.overhead is not None else []
-                    ),
+                    "resident_models_after": [m.name for m in inf.residency_after.resident_models],
+                    "evicted_model_tags": list(oh.evicted_model_tags) if oh is not None else [],
                 }
             if attempt.validator_passed is False and attempt.validator_message:
                 validation_failures.append(

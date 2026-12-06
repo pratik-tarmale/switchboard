@@ -269,6 +269,26 @@ def summarize_workflow_run(
         for attempt in state.step_states[step_id].attempts
         if attempt.routing_decision is not None
     ]
+    total_resource_guard_ns = 0
+    total_eviction_ns = 0
+    eviction_count = 0
+    cold_load_count = 0
+    for rec in state.step_states.values():
+        for attempt in rec.attempts:
+            inf = attempt.inference_result
+            if inf is None:
+                continue
+            if (
+                inf.residency_before.status.value == "not_resident"
+                and inf.status.value == "succeeded"
+            ):
+                cold_load_count += 1
+            if inf.overhead is not None:
+                total_resource_guard_ns += inf.overhead.resource_guard_ns or 0
+                total_eviction_ns += (inf.overhead.eviction_ns or 0) + (
+                    inf.overhead.eviction_verify_ns or 0
+                )
+                eviction_count += len(inf.overhead.evicted_model_tags)
 
     ret_step_id = (
         "retrieve_policy" if state.workflow_kind == WorkflowKind.W1 else "retrieve_passages"
@@ -295,6 +315,10 @@ def summarize_workflow_run(
         "total_wall_ms": round(state.total_wall_ns / 1_000_000, 3),
         "total_routing_wall_ns": state.total_routing_wall_ns,
         "total_routing_wall_ms": round(state.total_routing_wall_ns / 1_000_000, 3),
+        "total_resource_guard_ms": round(total_resource_guard_ns / 1_000_000, 3),
+        "total_eviction_ms": round(total_eviction_ns / 1_000_000, 3),
+        "eviction_count": eviction_count,
+        "cold_load_count": cold_load_count,
         "routing_decisions": routing_decisions,
         "total_escalations": state.total_escalations,
         "total_attempts": sum(len(rec.attempts) for rec in state.step_states.values()),

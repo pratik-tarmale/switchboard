@@ -1,0 +1,20 @@
+{
+  "bench/results/stage0_profile.jsonl": "906a5b2d4b8ba17ebc6b00a8d5d10ab853ecea830693aa6a9c7e44fc8fc0cb24",
+  "bench/results/stage0_smoke.jsonl": "b220aa489abd9103b64b61db1d07761980f89bcea754a2da6ff0664c67c47dd7",
+  "bench/results/stage0_smoke_summary.json": "2d4a0271482d4619b2c8393aa46cf6857f1a436028cc10e18713249248ad82d3",
+  "bench/results/stage0_summary.json": "ef5490a284beb1b38d5bd2c28786a036bd53cf7596389f73539b8ca23033afe0",
+  "bench/results/stage1b3_live.jsonl": "1976335794ca0ab396fbddf379aef8253e54b1791a8c3862edfe0514658807a2",
+  "bench/results/stage1b3_summary.json": "e052e25ab0b365595a6544d0f133604593760259e9c96f06f77eb1ab9741fa56",
+  "bench/results/stage1d_live_20261205T201526Z.jsonl": "34cc2032251dfd9b71f20b4a60fdb189bcd5f07dd738c2a37b278b2a388159ba",
+  "bench/results/stage1d_summary_20261205T201526Z.json": "9ab239ff9b5ba9ff4fe7adc876a7c24b79a122736ea9c540f7ea8c0f3c96e6af",
+  "bench/results/stage2d_w1_live_20261206T080810Z.jsonl": "99e8cac5c3f5ed327326edd97cb597c85d04a20d5e6005ef123948adc29599e8",
+  "bench/results/stage2d_w1_live_20261206T080946Z.jsonl": "03f50982100c7de02ac7515dd30a7b6be0fbd98d3977d11235f57d84d2318fbe",
+  "bench/results/stage2d_w1_summary_20261206T080946Z.json": "46fead4927b6c0b94d37e7fb929686fc2ff9d52d6373fd2f27328d801c77c90d",
+  "bench/results/stage2e_w2_live_20261206T083015Z.jsonl": "8866bf12bcc79c2b75cf8485ece73043b313cd9f190c02187068dcdc307edcd0",
+  "bench/results/stage2e_w2_summary_20261206T083015Z.json": "49786cdca96022e97834708a7e3c9bb53e822f5319246fd3d7ffa1940f13847a",
+  "bench/results/stage2f_structured_json_live_20261206T091713Z.jsonl": "c852b252490627794d7e77a9a7da5eedb406f0319cab33207a38fc11ff1c40bc",
+  "bench/results/stage2f_structured_json_summary_20261206T091713Z.json": "5482f1cb2cb02037c4a7640dce96deb993f0b18618af7b071965e9863420f5aa",
+  "bench/results/stage3c_routing_live_20261206T100340Z.jsonl": "5d370732c48ce5374c158dafa5fd6a653aa3f042c61cd6dfd562b6f856b16ae6",
+  "bench/results/stage3c_routing_summary_20261206T100340Z.json": "376d2b2cd2225763342e1b8c8b8df3c96cc0142632857c80d49175010cd27b90",
+  "specs/Switchboard_v3_Build_Spec.pdf": "17720cc2e2f094f0ca7db9cf22646ada66e4472b319c862040412751274ee777"
+}
