@@ -342,3 +342,20 @@
 
 
 
+
+### Entry S2A-01 — Tasks 2A.1 & 2A.2 Workflow Contracts and Sequential Runtime
+- **Date:** `2026-12-06 12:43:00 +05:30`
+- **Commit:** Uncommitted atop `32bc6be` (held for review)
+- **Result:**
+  - Stage 1 closed at commit `32bc6be`; `specs/Switchboard_v3_Build_Spec.pdf` SHA-256 unchanged (`17720CC2E2F094F0CA7DB9CF22646ADA66E4472B319C862040412751274EE777`) and historical `bench/results/` unchanged (`git diff --exit-code 32bc6be` exit `0`).
+  - Added strict bounded workflow contracts and W1 (`5`-step) / W2 (`4`-step) templates under `src/switchboard/planner/` (`WorkflowDefinition`, `WorkflowStepSpec`, `StepLifecycleState`, `LEGAL_STEP_TRANSITIONS`, `WorkflowExecutionState`).
+  - Added deterministic sequential state machine `SequentialWorkflowRuntime` (`src/switchboard/runtime/state_machine.py`) with injected `InferenceExecutor`, `ToolStepRunner`, and `StepValidator`, fixed `ModelTier` execution (zero implicit retries or escalation), explicit lifecycle history validation, `ANSWER`/`ABSTAIN`/`REFUSE`/`FAILED` separation, and ADR-0009 (`docs/adr/0009-workflow-contracts-and-sequential-runtime.md`).
+  - Offline verification passed all five quality gates (`89 passed, 1 skipped` opt-in live test in `pytest -q -rs`), with Stage 2A kept strictly free of retrieval, live workflow execution, adaptive routing, benchmark datasets, or SQLite persistence; hosted GitHub Actions CI remains unverified (no remote, no push).
+
+### Entry S2A-02 — Stage 2A Audit & Separate Commit
+- **Date:** `2026-12-06 12:50:00 +05:30`
+- **Commit:** Separate Stage 2A commit atop `32bc6be`
+- **Result:**
+  - Audited mandatory W1/W2 template step kinds, DAG transitive dependency enforcement, cumulative step/attempt workflow budgets (`max_total_steps`, `max_total_attempts`), all four terminal outcome consistency rules (`ANSWER`/`ABSTAIN`/`REFUSE`/`FAILED`), and deserialized state invariants (`StepAttemptRecord`, `StepExecutionRecord`, `WorkflowExecutionState`), plus fixed `output.terminal_reason` priority when schema validation passes on an abstaining/refusing tool output.
+  - Added regression tests covering mandatory template omissions, bypassed dependencies, cumulative attempt budgets, deserialized state tampering, and abstention reason preservation (`92 passed, 1 skipped` in `pytest -q -rs`).
+  - All five quality gates (`uv sync --locked`, `ruff check .`, `ruff format --check .`, `mypy src`, `pytest`), secret scan, and historical spec/evidence diff against `32bc6be` passed cleanly.
