@@ -93,8 +93,8 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument(
         "--strategy",
         default=None,
-        choices=["A", "B", "C"],
-        help="Optional routing strategy (A=all-small, B=all-large, C=static rules).",
+        choices=["A", "B", "C", "D"],
+        help="Optional routing strategy (A=all-small, B=all-large, C=static, D=cascade).",
     )
     run_cmd.add_argument("--regime", default="P1-A", choices=["P1-A", "P1-B"])
     run_cmd.add_argument("--run-id", default="cli-run-1")
@@ -113,6 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument("--expected-amount", default=None)
     run_cmd.add_argument("--max-steps", type=int, default=None)
     run_cmd.add_argument("--max-attempts", type=int, default=None)
+    run_cmd.add_argument("--max-escalations", type=int, default=None)
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
     run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
@@ -168,6 +169,7 @@ def main(
             refusal_reason=args.refusal_reason,
             max_total_steps=args.max_steps,
             max_total_attempts=args.max_attempts,
+            max_escalations=args.max_escalations,
             response_format=response_format,
             expected_amount=args.expected_amount,
         )

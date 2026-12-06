@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from time import perf_counter_ns
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from pydantic import Field, StrictBool
 
@@ -41,7 +41,11 @@ from switchboard.planner.contracts import (
     is_llm_step_kind,
     validate_step_transition,
 )
-from switchboard.router.contracts import RoutingContext, StepRouter
+from switchboard.router.contracts import (
+    ESCALATION_ELIGIBLE_CATEGORIES,
+    RoutingContext,
+    StepRouter,
+)
 from switchboard.router.strategies import build_router
 
 
@@ -50,6 +54,7 @@ class StepValidationResult(StrictContractModel):
 
     valid: StrictBool
     reason: str = Field(min_length=1, max_length=512)
+    failure_category: str | None = Field(default=None, min_length=1, max_length=64)
     evidence_missing: StrictBool = False
     policy_denied: StrictBool = False
     normalized_data: dict[str, Any] | None = None
@@ -107,6 +112,19 @@ def default_prompt_builder(
             keep_alive="5m",
         ),
     )
+
+
+def _resolve_failure_category(validation: StepValidationResult | None) -> str | None:
+    if validation is None:
+        return None
+    if validation.failure_category is not None:
+        return validation.failure_category
+    reason = validation.reason
+    if reason.startswith("[") and "]" in reason:
+        tag = reason[1 : reason.index("]")].strip()
+        if tag:
+            return tag
+    return None
 
 
 def _advance_history(
@@ -194,6 +212,7 @@ class SequentialWorkflowRuntime:
         routing_strategy: RoutingStrategyId | None,
         effective_fixed_tier: ModelTier | None,
         total_routing_wall_ns: int,
+        total_escalations: int = 0,
     ) -> WorkflowExecutionState:
         return WorkflowExecutionState(
             run_id=workflow_input.run_id,
@@ -209,6 +228,7 @@ class SequentialWorkflowRuntime:
             total_steps_executed=len(execution_order),
             total_wall_ns=max(1, perf_counter_ns() - run_start_ns),
             total_routing_wall_ns=total_routing_wall_ns,
+            total_escalations=total_escalations,
         )
 
     def _resolve_active_router(
@@ -226,7 +246,13 @@ class SequentialWorkflowRuntime:
                     f"workflow_input.routing_strategy '{workflow_input.routing_strategy.value}'."
                 )
         elif workflow_input.routing_strategy is not None:
-            active_router = build_router(workflow_input.routing_strategy)
+            if workflow_input.routing_strategy == RoutingStrategyId.D:
+                active_router = build_router(
+                    RoutingStrategyId.D,
+                    max_escalations=workflow_input.max_escalations,
+                )
+            else:
+                active_router = build_router(workflow_input.routing_strategy)
 
         if active_router is None:
             return None, None, workflow_input.fixed_model_tier
@@ -324,8 +350,12 @@ class SequentialWorkflowRuntime:
         execution_order: list[str] = []
         upstream_outputs: dict[str, dict[str, Any]] = {}
         succeeded_steps: set[str] = set()
+        total_attempts_used = 0
+        total_escalations = 0
+        router_max_esc = getattr(active_router, "max_escalations", MAX_WORKFLOW_STEPS)
+        escalation_budget = min(workflow_input.max_escalations, router_max_esc)
 
-        for total_attempts_so_far, step_id in enumerate(topo_order):
+        for step_idx, step_id in enumerate(topo_order):
             step = workflow.step_by_id(step_id)
             unmet = [dep for dep in step.depends_on if dep not in succeeded_steps]
             if unmet:
@@ -341,8 +371,9 @@ class SequentialWorkflowRuntime:
                     routing_strategy=routing_strategy,
                     effective_fixed_tier=effective_fixed_tier,
                     total_routing_wall_ns=total_routing_wall_ns,
+                    total_escalations=total_escalations,
                 )
-            if len(execution_order) >= step_budget or total_attempts_so_far >= attempt_budget:
+            if len(execution_order) >= step_budget or total_attempts_used >= attempt_budget:
                 return self._build_completed_state(
                     workflow=workflow,
                     workflow_input=workflow_input,
@@ -351,7 +382,7 @@ class SequentialWorkflowRuntime:
                     reason=(
                         f"Cumulative workflow budget exhausted "
                         f"(steps={len(execution_order)}/{step_budget}, "
-                        f"attempts={total_attempts_so_far}/{attempt_budget})."
+                        f"attempts={total_attempts_used}/{attempt_budget})."
                     ),
                     step_records=step_records,
                     execution_order=execution_order,
@@ -359,176 +390,309 @@ class SequentialWorkflowRuntime:
                     routing_strategy=routing_strategy,
                     effective_fixed_tier=effective_fixed_tier,
                     total_routing_wall_ns=total_routing_wall_ns,
+                    total_escalations=total_escalations,
                 )
 
-            attempt_number = 1  # Stage 2A prohibits implicit retries or escalation.
-            step_start_ns = perf_counter_ns()
-            history: list[StepLifecycleState] = [StepLifecycleState.PENDING]
-            _advance_history(history, StepLifecycleState.READY)
-            _advance_history(history, StepLifecycleState.RUNNING)
+            step_attempts: list[StepAttemptRecord] = []
+            attempt_number = 1
+            escalated_from_tier: ModelTier | None = None
+            prev_failure_category: str | None = None
+            remaining_steps_after = len(topo_order) - step_idx - 1
 
-            step_input = StepInputPayload(
-                run_id=workflow_input.run_id,
-                workflow_kind=workflow.workflow_kind,
-                step_id=step.step_id,
-                step_kind=step.kind,
-                attempt_number=attempt_number,
-                query=workflow_input.query,
-                upstream_outputs={dep_id: upstream_outputs[dep_id] for dep_id in step.depends_on},
-            )
+            while True:
+                step_start_ns = perf_counter_ns()
+                history: list[StepLifecycleState] = (
+                    [StepLifecycleState.PENDING]
+                    if attempt_number == 1
+                    else [StepLifecycleState.ESCALATION_PENDING]
+                )
+                _advance_history(history, StepLifecycleState.READY)
+                _advance_history(history, StepLifecycleState.RUNNING)
 
-            output: StepOutputPayload | None = None
-            inference_result: InferenceResult | None = None
-            validation: StepValidationResult | None = None
-            execution_error: ExecutionError | None = None
-            runtime_failure_message: str | None = None
-            routing_decision: RoutingDecision | None = None
-            executor_kind = "llm" if is_llm_step_kind(step.kind) else "tool"
-            model_tag: str | None = None
+                step_input = StepInputPayload(
+                    run_id=workflow_input.run_id,
+                    workflow_kind=workflow.workflow_kind,
+                    step_id=step.step_id,
+                    step_kind=step.kind,
+                    attempt_number=attempt_number,
+                    query=workflow_input.query,
+                    upstream_outputs={
+                        dep_id: upstream_outputs[dep_id] for dep_id in step.depends_on
+                    },
+                )
 
-            if is_llm_step_kind(step.kind):
-                if active_router is not None:
-                    routing_ctx = RoutingContext(
-                        run_id=workflow_input.run_id,
-                        workflow_kind=workflow.workflow_kind,
-                        step_id=step.step_id,
-                        step_kind=step.kind,
-                        attempt_number=attempt_number,
-                    )
-                    routing_decision = active_router.select_model(routing_ctx, self._config)
-                    expected_model = self._config.model_for_tier(routing_decision.selected_tier)
-                    if (
-                        routing_decision.strategy_id != routing_strategy
-                        or routing_decision.step_id != step.step_id
-                        or routing_decision.step_kind != step.kind
-                        or routing_decision.selected_model_tag != expected_model.tag
-                    ):
-                        raise ValueError(
-                            f"Router returned inconsistent decision for step '{step.step_id}'."
+                output: StepOutputPayload | None = None
+                inference_result: InferenceResult | None = None
+                validation: StepValidationResult | None = None
+                execution_error: ExecutionError | None = None
+                runtime_failure_message: str | None = None
+                routing_decision: RoutingDecision | None = None
+                executor_kind: Literal["llm", "tool"] = (
+                    "llm" if is_llm_step_kind(step.kind) else "tool"
+                )
+                model_tag: str | None = None
+
+                if is_llm_step_kind(step.kind):
+                    if active_router is not None:
+                        routing_ctx = RoutingContext(
+                            run_id=workflow_input.run_id,
+                            workflow_kind=workflow.workflow_kind,
+                            step_id=step.step_id,
+                            step_kind=step.kind,
+                            attempt_number=attempt_number,
+                            escalated_from_tier=escalated_from_tier,
+                            previous_validation_failure_category=prev_failure_category,
                         )
-                    total_routing_wall_ns += routing_decision.routing_wall_ns
-                    target_model = expected_model
-                else:
-                    assert effective_fixed_tier is not None
-                    target_model = self._config.model_for_tier(effective_fixed_tier)
-                model_tag = target_model.tag
+                        routing_decision = active_router.select_model(routing_ctx, self._config)
+                        expected_model = self._config.model_for_tier(routing_decision.selected_tier)
+                        if (
+                            routing_decision.strategy_id != routing_strategy
+                            or routing_decision.step_id != step.step_id
+                            or routing_decision.step_kind != step.kind
+                            or routing_decision.selected_model_tag != expected_model.tag
+                        ):
+                            raise ValueError(
+                                f"Router returned inconsistent decision for step '{step.step_id}'."
+                            )
+                        total_routing_wall_ns += routing_decision.routing_wall_ns
+                        target_model = expected_model
+                    else:
+                        assert effective_fixed_tier is not None
+                        target_model = self._config.model_for_tier(effective_fixed_tier)
+                    model_tag = target_model.tag
 
-                try:
-                    request = self._prompt_builder(step, step_input, target_model)
-                except Exception as exc:
-                    runtime_failure_message = (
-                        f"Prompt builder raised exception for step '{step.step_id}': {exc}"
-                    )
-                else:
-                    if request.model != target_model:
+                    try:
+                        request = self._prompt_builder(step, step_input, target_model)
+                    except Exception as exc:
                         runtime_failure_message = (
-                            f"Model escalation prohibited: expected {target_model.tag}, "
-                            f"got {request.model.tag}."
+                            f"Prompt builder raised exception for step '{step.step_id}': {exc}"
                         )
                     else:
-                        try:
-                            inference_result = self._llm_executor.execute(request)
-                        except Exception as exc:
-                            execution_error = ExecutionError(
-                                kind=ExecutionErrorKind.TRANSPORT_ERROR,
-                                message=f"Executor raised unexpected exception: {exc}",
-                                retryable=False,
+                        if request.model != target_model:
+                            runtime_failure_message = (
+                                f"Model escalation prohibited: expected {target_model.tag}, "
+                                f"got {request.model.tag}."
                             )
                         else:
-                            if inference_result.status != ExecutionStatus.SUCCEEDED:
-                                execution_error = inference_result.error or ExecutionError(
-                                    kind=ExecutionErrorKind.TRANSPORT_ERROR,
-                                    message=(
-                                        f"Inference returned status={inference_result.status} "
-                                        "without error details."
-                                    ),
-                                    retryable=False,
-                                )
-                            elif (
-                                inference_result.model_tag != target_model.tag
-                                or inference_result.expected_digest != target_model.digest
-                                or inference_result.step_id != step.step_id
-                            ):
+                            try:
+                                inference_result = self._llm_executor.execute(request)
+                            except Exception as exc:
                                 execution_error = ExecutionError(
-                                    kind=ExecutionErrorKind.MODEL_UNAVAILABLE,
-                                    message=(
-                                        f"Executor identity mismatch for step '{step.step_id}': "
-                                        f"routed {target_model.tag} "
-                                        f"({target_model.digest[:12]}), "
-                                        f"executed {inference_result.model_tag} "
-                                        f"({inference_result.expected_digest[:12]})."
-                                    ),
+                                    kind=ExecutionErrorKind.TRANSPORT_ERROR,
+                                    message=f"Executor raised unexpected exception: {exc}",
                                     retryable=False,
                                 )
-                                inference_result = None
                             else:
-                                output = StepOutputPayload(
-                                    step_id=step.step_id,
-                                    step_kind=step.kind,
-                                    data={"text": inference_result.output_text or ""},
-                                    raw_text=inference_result.output_text,
-                                )
-            else:
-                try:
-                    output = self._tool_runner.run_step(step, step_input)
-                except Exception as exc:
-                    runtime_failure_message = (
-                        f"Tool runner raised exception for step '{step.step_id}': {exc}"
-                    )
+                                if inference_result.status != ExecutionStatus.SUCCEEDED:
+                                    execution_error = inference_result.error or ExecutionError(
+                                        kind=ExecutionErrorKind.TRANSPORT_ERROR,
+                                        message=(
+                                            f"Inference returned status={inference_result.status} "
+                                            "without error details."
+                                        ),
+                                        retryable=False,
+                                    )
+                                elif (
+                                    inference_result.model_tag != target_model.tag
+                                    or inference_result.expected_digest != target_model.digest
+                                    or inference_result.step_id != step.step_id
+                                ):
+                                    execution_error = ExecutionError(
+                                        kind=ExecutionErrorKind.MODEL_UNAVAILABLE,
+                                        message=(
+                                            "Executor identity mismatch for "
+                                            f"step '{step.step_id}': "
+                                            f"routed {target_model.tag} "
+                                            f"({target_model.digest[:12]}), "
+                                            f"executed {inference_result.model_tag} "
+                                            f"({inference_result.expected_digest[:12]})."
+                                        ),
+                                        retryable=False,
+                                    )
+                                    inference_result = None
+                                else:
+                                    output = StepOutputPayload(
+                                        step_id=step.step_id,
+                                        step_kind=step.kind,
+                                        data={"text": inference_result.output_text or ""},
+                                        raw_text=inference_result.output_text,
+                                    )
                 else:
-                    if output.step_id != step.step_id or output.step_kind != step.kind:
+                    try:
+                        output = self._tool_runner.run_step(step, step_input)
+                    except Exception as exc:
                         runtime_failure_message = (
-                            f"Tool output mismatch for '{step.step_id}': "
-                            f"got step_id='{output.step_id}', step_kind={output.step_kind}."
+                            f"Tool runner raised exception for step '{step.step_id}': {exc}"
                         )
-                        output = None
+                    else:
+                        if output.step_id != step.step_id or output.step_kind != step.kind:
+                            runtime_failure_message = (
+                                f"Tool output mismatch for '{step.step_id}': "
+                                f"got step_id='{output.step_id}', step_kind={output.step_kind}."
+                            )
+                            output = None
 
-            if execution_error is None and runtime_failure_message is None:
-                assert output is not None
-                _advance_history(history, StepLifecycleState.VALIDATING)
-                try:
-                    validation = self._validator.validate(step, step_input, output)
-                except Exception as exc:
-                    runtime_failure_message = (
-                        f"Validator raised exception for step '{step.step_id}': {exc}"
-                    )
-                else:
-                    if validation.normalized_data is not None:
-                        output = output.model_copy(
-                            update={"data": dict(validation.normalized_data)}
+                if execution_error is None and runtime_failure_message is None:
+                    assert output is not None
+                    _advance_history(history, StepLifecycleState.VALIDATING)
+                    try:
+                        validation = self._validator.validate(step, step_input, output)
+                    except Exception as exc:
+                        runtime_failure_message = (
+                            f"Validator raised exception for step '{step.step_id}': {exc}"
                         )
+                    else:
+                        if validation.normalized_data is not None:
+                            output = output.model_copy(
+                                update={"data": dict(validation.normalized_data)}
+                            )
 
-            failed_during_validation = validation is not None and (
-                not validation.valid
-                or validation.evidence_missing
-                or validation.policy_denied
-                or (output is not None and (output.evidence_missing or output.policy_denied))
-            )
+                total_attempts_used += 1
 
-            if (
-                execution_error is not None
-                or runtime_failure_message is not None
-                or failed_during_validation
-            ):
-                final_step_state = _advance_history(history, StepLifecycleState.FAILED)
-                outcome, reason = _classify_non_success_outcome(
-                    step, output, validation, execution_error, runtime_failure_message
+                failed_during_validation = validation is not None and (
+                    not validation.valid
+                    or validation.evidence_missing
+                    or validation.policy_denied
+                    or (output is not None and (output.evidence_missing or output.policy_denied))
                 )
-                if runtime_failure_message is not None:
-                    validator_msg: str | None = runtime_failure_message
-                elif (
-                    validation is not None
-                    and validation.valid
-                    and outcome in (TaskTerminalOutcome.ABSTAIN, TaskTerminalOutcome.REFUSE)
+
+                if (
+                    execution_error is not None
+                    or runtime_failure_message is not None
+                    or failed_during_validation
                 ):
-                    validator_msg = reason
-                else:
-                    validator_msg = validation.reason if validation is not None else None
-                validator_ok: bool | None = (
-                    False
-                    if runtime_failure_message is not None
-                    else (validation.valid if validation is not None else None)
-                )
+                    failure_cat = _resolve_failure_category(validation)
+                    cat_eligible = (
+                        failure_cat is None or failure_cat in ESCALATION_ELIGIBLE_CATEGORIES
+                    )
+                    router_can_escalate = (
+                        active_router is not None
+                        and active_router.strategy_id == RoutingStrategyId.D
+                        and active_router.allows_cascade_escalation
+                    )
+                    base_escalation_eligible = (
+                        router_can_escalate
+                        and is_llm_step_kind(step.kind)
+                        and execution_error is None
+                        and runtime_failure_message is None
+                        and validation is not None
+                        and not validation.policy_denied
+                        and not validation.evidence_missing
+                        and (
+                            output is None
+                            or (not output.policy_denied and not output.evidence_missing)
+                        )
+                        and cat_eligible
+                        and attempt_number == 1
+                        and attempt_number < step.max_attempts
+                        and routing_decision is not None
+                        and routing_decision.selected_tier == ModelTier.SMALL
+                    )
+                    within_escalation_budget = total_escalations < escalation_budget
+                    within_attempt_budget = (
+                        total_attempts_used + 1 + remaining_steps_after <= attempt_budget
+                    )
+
+                    if (
+                        base_escalation_eligible
+                        and within_escalation_budget
+                        and within_attempt_budget
+                    ):
+                        esc_state = _advance_history(history, StepLifecycleState.ESCALATION_PENDING)
+                        assert validation is not None
+                        esc_attempt = StepAttemptRecord(
+                            attempt_number=attempt_number,
+                            state_history=tuple(history),
+                            final_state=esc_state,
+                            executor_kind=executor_kind,
+                            model_tag=model_tag,
+                            routing_decision=routing_decision,
+                            inference_result=inference_result,
+                            output=output,
+                            validator_passed=validation.valid,
+                            validator_message=validation.reason,
+                            error=None,
+                            duration_ns=max(1, perf_counter_ns() - step_start_ns),
+                        )
+                        step_attempts.append(esc_attempt)
+                        total_escalations += 1
+                        escalated_from_tier = ModelTier.SMALL
+                        prev_failure_category = (
+                            failure_cat if failure_cat in ESCALATION_ELIGIBLE_CATEGORIES else None
+                        )
+                        attempt_number = 2
+                        continue
+
+                    final_step_state = _advance_history(history, StepLifecycleState.FAILED)
+                    outcome, reason = _classify_non_success_outcome(
+                        step, output, validation, execution_error, runtime_failure_message
+                    )
+                    if base_escalation_eligible and not within_escalation_budget:
+                        reason = (
+                            f"Escalation budget exhausted (escalations={total_escalations}/"
+                            f"{escalation_budget}) for step '{step.step_id}': {reason}"
+                        )
+                    elif base_escalation_eligible and not within_attempt_budget:
+                        reason = (
+                            f"Cumulative workflow attempt budget exhausted before escalating step "
+                            f"'{step.step_id}' (attempts={total_attempts_used}/{attempt_budget}): "
+                            f"{reason}"
+                        )
+                    if runtime_failure_message is not None:
+                        validator_msg: str | None = runtime_failure_message
+                    elif (
+                        validation is not None
+                        and validation.valid
+                        and outcome in (TaskTerminalOutcome.ABSTAIN, TaskTerminalOutcome.REFUSE)
+                    ):
+                        validator_msg = reason
+                    else:
+                        validator_msg = validation.reason if validation is not None else None
+                    validator_ok: bool | None = (
+                        False
+                        if runtime_failure_message is not None
+                        else (validation.valid if validation is not None else None)
+                    )
+                    attempt_record = StepAttemptRecord(
+                        attempt_number=attempt_number,
+                        state_history=tuple(history),
+                        final_state=final_step_state,
+                        executor_kind=executor_kind,
+                        model_tag=model_tag,
+                        routing_decision=routing_decision,
+                        inference_result=inference_result,
+                        output=output,
+                        validator_passed=validator_ok,
+                        validator_message=validator_msg,
+                        error=execution_error,
+                        duration_ns=max(1, perf_counter_ns() - step_start_ns),
+                    )
+                    step_attempts.append(attempt_record)
+                    step_records[step_id] = StepExecutionRecord(
+                        step_id=step.step_id,
+                        step_kind=step.kind,
+                        state=final_step_state,
+                        attempts=tuple(step_attempts),
+                        final_output=None,
+                    )
+                    execution_order.append(step_id)
+                    return self._build_completed_state(
+                        workflow=workflow,
+                        workflow_input=workflow_input,
+                        plan_hash=plan_hash,
+                        outcome=outcome,
+                        reason=reason,
+                        step_records=step_records,
+                        execution_order=execution_order,
+                        run_start_ns=run_start_ns,
+                        routing_strategy=routing_strategy,
+                        effective_fixed_tier=effective_fixed_tier,
+                        total_routing_wall_ns=total_routing_wall_ns,
+                        total_escalations=total_escalations,
+                    )
+
+                assert output is not None and validation is not None
+                final_step_state = _advance_history(history, StepLifecycleState.SUCCEEDED)
                 attempt_record = StepAttemptRecord(
                     attempt_number=attempt_number,
                     state_history=tuple(history),
@@ -538,63 +702,27 @@ class SequentialWorkflowRuntime:
                     routing_decision=routing_decision,
                     inference_result=inference_result,
                     output=output,
-                    validator_passed=validator_ok,
-                    validator_message=validator_msg,
-                    error=execution_error,
+                    validator_passed=True,
+                    validator_message=validation.reason,
+                    error=None,
                     duration_ns=max(1, perf_counter_ns() - step_start_ns),
                 )
+                step_attempts.append(attempt_record)
                 step_records[step_id] = StepExecutionRecord(
                     step_id=step.step_id,
                     step_kind=step.kind,
                     state=final_step_state,
-                    attempts=(attempt_record,),
-                    final_output=None,
+                    attempts=tuple(step_attempts),
+                    final_output=output,
                 )
                 execution_order.append(step_id)
-                return self._build_completed_state(
-                    workflow=workflow,
-                    workflow_input=workflow_input,
-                    plan_hash=plan_hash,
-                    outcome=outcome,
-                    reason=reason,
-                    step_records=step_records,
-                    execution_order=execution_order,
-                    run_start_ns=run_start_ns,
-                    routing_strategy=routing_strategy,
-                    effective_fixed_tier=effective_fixed_tier,
-                    total_routing_wall_ns=total_routing_wall_ns,
-                )
-
-            assert output is not None and validation is not None
-            final_step_state = _advance_history(history, StepLifecycleState.SUCCEEDED)
-            attempt_record = StepAttemptRecord(
-                attempt_number=attempt_number,
-                state_history=tuple(history),
-                final_state=final_step_state,
-                executor_kind=executor_kind,
-                model_tag=model_tag,
-                routing_decision=routing_decision,
-                inference_result=inference_result,
-                output=output,
-                validator_passed=True,
-                validator_message=validation.reason,
-                error=None,
-                duration_ns=max(1, perf_counter_ns() - step_start_ns),
-            )
-            step_records[step_id] = StepExecutionRecord(
-                step_id=step.step_id,
-                step_kind=step.kind,
-                state=final_step_state,
-                attempts=(attempt_record,),
-                final_output=output,
-            )
-            execution_order.append(step_id)
-            succeeded_steps.add(step_id)
-            upstream_outputs[step_id] = {
-                "step_kind": str(step.kind),
-                "data": dict(output.data),
-                "raw_text": output.raw_text,
-            }
+                succeeded_steps.add(step_id)
+                upstream_outputs[step_id] = {
+                    "step_kind": str(step.kind),
+                    "data": dict(output.data),
+                    "raw_text": output.raw_text,
+                }
+                break
 
         return self._build_completed_state(
             workflow=workflow,
@@ -608,6 +736,7 @@ class SequentialWorkflowRuntime:
             routing_strategy=routing_strategy,
             effective_fixed_tier=effective_fixed_tier,
             total_routing_wall_ns=total_routing_wall_ns,
+            total_escalations=total_escalations,
         )
 
 

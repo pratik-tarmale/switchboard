@@ -21,6 +21,7 @@ from switchboard.executors.retrieval import (
     RetrievalToolRunner,
 )
 from switchboard.planner import (
+    MAX_WORKFLOW_STEPS,
     StepInputPayload,
     StepKind,
     WorkflowDefinition,
@@ -95,7 +96,7 @@ WORKFLOW_PROFILES: dict[WorkflowKind, WorkflowProfile] = {
         build_tool_runner=W1ToolRunner,
         build_validator=_build_w1_validator,
         default_max_steps=5,
-        default_max_attempts=5,
+        default_max_attempts=7,
     ),
     WorkflowKind.W2: WorkflowProfile(
         workflow_kind=WorkflowKind.W2,
@@ -104,7 +105,7 @@ WORKFLOW_PROFILES: dict[WorkflowKind, WorkflowProfile] = {
         build_tool_runner=W2ToolRunner,
         build_validator=_build_w2_validator,
         default_max_steps=4,
-        default_max_attempts=4,
+        default_max_attempts=6,
     ),
 }
 
@@ -217,6 +218,7 @@ class SwitchboardWorkflowRunner:
         refusal_reason: str | None = None,
         max_total_steps: int | None = None,
         max_total_attempts: int | None = None,
+        max_escalations: int | None = None,
     ) -> WorkflowExecutionState:
         """Execute ``W1`` or ``W2`` sequentially under fixed tier or routing strategy."""
         effective_strategy = (
@@ -240,6 +242,7 @@ class SwitchboardWorkflowRunner:
                 if max_total_attempts is None
                 else max_total_attempts
             ),
+            max_escalations=(MAX_WORKFLOW_STEPS if max_escalations is None else max_escalations),
         )
         return self._runtime.run(self._workflow, wf_input)
 
@@ -293,6 +296,8 @@ def summarize_workflow_run(
         "total_routing_wall_ns": state.total_routing_wall_ns,
         "total_routing_wall_ms": round(state.total_routing_wall_ns / 1_000_000, 3),
         "routing_decisions": routing_decisions,
+        "total_escalations": state.total_escalations,
+        "total_attempts": sum(len(rec.attempts) for rec in state.step_states.values()),
         "total_steps_executed": state.total_steps_executed,
         "execution_order": list(state.execution_order),
         "total_prompt_eval_tokens": total_prompt_tokens,
@@ -372,6 +377,7 @@ def execute_workflow(
     refusal_reason: str | None = None,
     max_total_steps: int | None = None,
     max_total_attempts: int | None = None,
+    max_escalations: int | None = None,
     top_k: int = DEFAULT_TOP_K,
     context_packer: ContextPacker | None = None,
     num_predict: int = 192,
@@ -399,6 +405,7 @@ def execute_workflow(
         refusal_reason=refusal_reason,
         max_total_steps=max_total_steps,
         max_total_attempts=max_total_attempts,
+        max_escalations=max_escalations,
     )
     summary = summarize_workflow_run(
         state,

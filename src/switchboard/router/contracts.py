@@ -27,9 +27,18 @@ REQUIRED_LLM_STEP_KINDS: frozenset[StepKind] = frozenset(
     }
 )
 
+ESCALATION_ELIGIBLE_CATEGORIES: frozenset[str] = frozenset(
+    {
+        "schema_error",
+        "citation_error",
+        "factual_support_error",
+        "arithmetic_mismatch",
+    }
+)
+
 
 class RoutingContext(StrictContractModel):
-    """Trusted step metadata exposed to a Stage 3A router (no labels or document text)."""
+    """Trusted step metadata exposed to Stage 3A-3B routers (no labels or document text)."""
 
     run_id: str = Field(min_length=1, max_length=64)
     workflow_kind: WorkflowKind
@@ -37,6 +46,12 @@ class RoutingContext(StrictContractModel):
     step_kind: StepKind
     attempt_number: StrictInt = Field(default=1, ge=1, le=MAX_STEP_ATTEMPTS)
     prompt_token_estimate: StrictInt | None = Field(default=None, ge=0, le=32768)
+    escalated_from_tier: ModelTier | None = None
+    previous_validation_failure_category: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+    )
 
     @field_validator("step_kind")
     @classmethod
@@ -46,6 +61,24 @@ class RoutingContext(StrictContractModel):
                 f"deterministic tool step kind '{value.value}' must bypass model routing"
             )
         return value
+
+    @model_validator(mode="after")
+    def _validate_escalation_context(self) -> RoutingContext:
+        if self.attempt_number == 1:
+            if (
+                self.escalated_from_tier is not None
+                or self.previous_validation_failure_category is not None
+            ):
+                raise ValueError("attempt 1 cannot carry escalation context")
+        elif (
+            self.previous_validation_failure_category is not None
+            and self.previous_validation_failure_category not in ESCALATION_ELIGIBLE_CATEGORIES
+        ):
+            raise ValueError(
+                f"category '{self.previous_validation_failure_category}' is not eligible for "
+                "cascade escalation"
+            )
+        return self
 
 
 class StaticRuleSpec(StrictContractModel):
@@ -89,7 +122,11 @@ class StepRouter(Protocol):
 
     @property
     def strategy_id(self) -> RoutingStrategyId:
-        """Identifier of this routing strategy (A, B, or C)."""
+        """Identifier of this routing strategy (A, B, C, or D)."""
+
+    @property
+    def allows_cascade_escalation(self) -> bool:
+        """Whether validation failures may escalate once from SMALL to LARGE."""
 
     def select_model(
         self,
@@ -100,6 +137,7 @@ class StepRouter(Protocol):
 
 
 __all__ = [
+    "ESCALATION_ELIGIBLE_CATEGORIES",
     "REQUIRED_LLM_STEP_KINDS",
     "RoutingContext",
     "RoutingDecision",

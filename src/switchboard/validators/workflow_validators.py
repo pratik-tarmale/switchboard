@@ -108,6 +108,7 @@ class DetailedValidationReport(StrictContractModel):
             return StepValidationResult(
                 valid=True,
                 reason=self.reason,
+                failure_category=None,
                 evidence_missing=False,
                 policy_denied=False,
                 normalized_data=self.normalized_data,
@@ -120,6 +121,7 @@ class DetailedValidationReport(StrictContractModel):
         return StepValidationResult(
             valid=False,
             reason=prefixed_reason,
+            failure_category=self.category.value,
             evidence_missing=self.evidence_missing,
             policy_denied=self.policy_denied,
             normalized_data=None,

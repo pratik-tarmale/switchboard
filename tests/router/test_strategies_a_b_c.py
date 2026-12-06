@@ -465,11 +465,11 @@ def test_strategy_isolation_telemetry_roundtrip_and_tamper_detection() -> None:
 
 def test_invalid_routing_configurations_and_unsupported_strategies_rejected() -> None:
     with pytest.raises(ValueError):
-        RoutingStrategyId("D")
-    with pytest.raises(ValueError):
         RoutingStrategyId("E")
     with pytest.raises(ValueError):
         RoutingStrategyId("F")
+    with pytest.raises(ValueError):
+        RoutingStrategyId("X")
 
     # RoutingContext cannot be constructed for deterministic tool steps.
     with pytest.raises(ValidationError, match="bypass model routing"):
@@ -526,7 +526,7 @@ def test_invalid_routing_configurations_and_unsupported_strategies_rejected() ->
     with pytest.raises(ValidationError, match="deterministic tool step kinds"):
         StaticRoutingRuleSet(rules_by_step_kind=bad_rules)
 
-    with pytest.raises(ValueError, match="fixed tier"):
+    with pytest.raises(ValueError, match="cannot accept static_rules"):
         build_router(RoutingStrategyId.A, static_rules=DEFAULT_STATIC_STEP_RULES)
 
     with pytest.raises(ValidationError, match="fixed_model_tier must be None"):

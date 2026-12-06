@@ -28,7 +28,7 @@ def build_w1_workflow() -> WorkflowDefinition:
                 kind=StepKind.LLM_EXTRACT,
                 description="Extract numeric thresholds and conditions as structured JSON",
                 depends_on=("retrieve_policy",),
-                max_attempts=1,
+                max_attempts=2,
             ),
             WorkflowStepSpec(
                 step_id="calculate_amount",
@@ -42,7 +42,7 @@ def build_w1_workflow() -> WorkflowDefinition:
                 kind=StepKind.LLM_DRAFT,
                 description="Draft policy determination letter grounded in clauses and calculation",
                 depends_on=("retrieve_policy", "extract_thresholds", "calculate_amount"),
-                max_attempts=1,
+                max_attempts=2,
             ),
             WorkflowStepSpec(
                 step_id="validate_letter",
@@ -73,14 +73,14 @@ def build_w2_workflow() -> WorkflowDefinition:
                 kind=StepKind.LLM_QA,
                 description="Answer the query directly with explicit passage citations",
                 depends_on=("retrieve_passages",),
-                max_attempts=1,
+                max_attempts=2,
             ),
             WorkflowStepSpec(
                 step_id="structured_summary",
                 kind=StepKind.LLM_SUMMARY,
                 description="Synthesize cited findings into a structured summary schema",
                 depends_on=("retrieve_passages", "answer_with_citations"),
-                max_attempts=1,
+                max_attempts=2,
             ),
             WorkflowStepSpec(
                 step_id="validate_summary",

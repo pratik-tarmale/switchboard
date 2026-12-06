@@ -470,3 +470,23 @@
   - Added typed Stage 3A routing package under `src/switchboard/router/` (`RoutingContext`, `StaticRuleSpec`, `StaticRoutingRuleSet`, `StepRouter`, `FixedSmallRouter`, `FixedLargeRouter`, `StaticRuleRouter`, `DEFAULT_STATIC_STEP_RULES`, `build_router`) plus `RoutingStrategyId` (`A`, `B`, `C`) in `src/switchboard/contracts.py` and `RoutingDecision` / per-attempt routing invariants in `src/switchboard/planner/contracts.py`.
   - Wired `StepRouter` into `SequentialWorkflowRuntime`, `SwitchboardWorkflowRunner`, `execute_workflow`, `collect_step_telemetry`, and minimal CLI (`--strategy A|B|C` mutually exclusive with `--tier`), enforcing tool-step bypass (`RETRIEVAL`, `CALCULATOR`, `VALIDATE`), identical prompts/validators/`ResourceGuard`/generation bounds, zero hidden retries/escalation, zero access to expected answers or labels, and separate `routing_wall_ns` / `total_routing_wall_ns` telemetry.
   - Added `tests/router/test_strategies_a_b_c.py` (`9` test functions covering all strategies across W1/W2, tool independence, byte-for-byte prompt/config/ResourceGuard parity, determinism, label blindness, telemetry tamper detection, invalid configurations including unimplemented `D–F`, no-escalation/timeout/budget/abstain/refuse bounds, and CLI `--strategy`) plus `docs/adr/0015-routing-interface-and-strategies-a-b-c.md`. Offline suite reaches `146 passed, 3 skipped` in `pytest -q -rs`; Strategies D–F, SQLite checkpointing, and the final benchmark dataset remain unimplemented.
+
+---
+
+## Stage 3B Entries
+
+### Entry S3B-00 — Stage 3A Audit Fixes & Separate Commit
+- **Date:** `2026-12-06 15:17:00 +05:30`
+- **Commit:** Separate Stage 3A commit at `d968949` (`13 files changed, 1456 insertions(+), 19 deletions(-)`)
+- **Result:**
+  - Audited Stage 3A for routing determinism, decision/executor identity consistency, strategy isolation, budget enforcement, and benchmark-label leakage.
+  - Applied confirmed defects: froze `StaticRoutingRuleSet.rules_by_step_kind` via `MappingProxyType` (`router/contracts.py`) so singleton `DEFAULT_STATIC_STEP_RULES` cannot be mutated across strategies; enforced runtime identity verification (`inference_result.model_tag`, `expected_digest`, `step_id`) in `SequentialWorkflowRuntime.run` (`runtime/state_machine.py`) and `StepAttemptRecord._validate_attempt_consistency` (`planner/contracts.py`).
+  - Added regression tests (`test_static_rule_set_is_immutable_for_strategy_isolation`, `test_executor_model_identity_mismatch_rejected`), verified all 5 quality gates (`148 passed, 3 skipped`) + secret scan, and committed Stage 3A separately at `d968949` (no push).
+
+### Entry S3B-01 — Strategy D Cascade Routing Implementation & Deterministic Offline Tests
+- **Date:** `2026-12-06 15:25:00 +05:30`
+- **Commit:** Uncommitted atop `d968949` (held for review)
+- **Result:**
+  - Added `RoutingStrategyId.D` (`contracts.py`), `CascadeRouter` (`router/strategies.py`), `ESCALATION_ELIGIBLE_CATEGORIES` (`router/contracts.py`), and `StepValidationResult.failure_category` (`workflow_validators.py` / `state_machine.py`).
+  - Implemented bounded single-escalation `ESCALATION_PENDING` loop in `SequentialWorkflowRuntime` (`runtime/state_machine.py`) enforcing specification-approved validation categories (`schema_error`, `citation_error`, `factual_support_error`, `arithmetic_mismatch`), blocking escalation on `REFUSE`/`ABSTAIN`/`hash_mismatch`/tools/infrastructure errors (`TIMEOUT`, `RESOURCE_GUARD_ABORT`, `MODEL_UNAVAILABLE`), preserving all failed attempt tokens/telemetry/reasons in `collect_step_telemetry`, and validating `total_escalations` & `SMALL -> LARGE` escalation invariants on `WorkflowExecutionState`.
+  - Unified DAG LLM step bounds (`max_attempts=2`, `default_max_attempts=7` W1 / `6` W2) cleanly across `A–D` (`Spec Section 5` parity), wired `--strategy D` and `--max-escalations` in `cli.py`, wrote `docs/adr/0016-strategy-d-cascade-routing.md`, and added `tests/router/test_strategy_d_cascade.py` (`8` test suites, `156 passed, 3 skipped` offline tests). Strategies E–F, checkpointing, and the final benchmark dataset remain unimplemented.
