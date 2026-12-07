@@ -75,8 +75,10 @@ class CorpusPassage(StrictContractModel):
     @field_validator("passage_id", "doc_id")
     @classmethod
     def _validate_id(cls, value: str) -> str:
-        if not _ID_RE.match(value):
-            raise ValueError(f"identifier must match ^[a-z0-9][a-z0-9._-]{{0,63}}$: {value!r}")
+        if ".." in value or not _ID_RE.match(value):
+            raise ValueError(
+                f"identifier must match ^[a-z0-9][a-z0-9._-]{{0,63}}$ without '..': {value!r}"
+            )
         return value
 
     @field_validator("content_hash")
@@ -174,14 +176,16 @@ class CorpusDocument(StrictContractModel):
     @field_validator("doc_id", "doc_family")
     @classmethod
     def _validate_doc_id(cls, value: str) -> str:
-        if not _ID_RE.match(value):
-            raise ValueError(f"identifier must match ^[a-z0-9][a-z0-9._-]{{0,63}}$: {value!r}")
+        if ".." in value or not _ID_RE.match(value):
+            raise ValueError(
+                f"identifier must match ^[a-z0-9][a-z0-9._-]{{0,63}}$ without '..': {value!r}"
+            )
         return value
 
     @field_validator("source_uri")
     @classmethod
     def _validate_source_uri(cls, value: str) -> str:
-        if not value.startswith("corpus://") or ".." in value or "\\" in value:
+        if not re.fullmatch(r"corpus://[A-Za-z0-9][A-Za-z0-9._/-]*", value) or ".." in value:
             raise ValueError(
                 "source_uri must be a normalized 'corpus://' URI without path traversal"
             )
@@ -288,8 +292,10 @@ class FrozenCorpus(StrictContractModel):
     @field_validator("corpus_id")
     @classmethod
     def _validate_corpus_id(cls, value: str) -> str:
-        if not _ID_RE.match(value):
-            raise ValueError(f"corpus_id must match ^[a-z0-9][a-z0-9._-]{{0,63}}$: {value!r}")
+        if ".." in value or not _ID_RE.match(value):
+            raise ValueError(
+                f"corpus_id must match ^[a-z0-9][a-z0-9._-]{{0,63}}$ without '..': {value!r}"
+            )
         return value
 
     @field_validator("corpus_hash")
@@ -644,8 +650,11 @@ class RetrievalToolRunner:
             )
             raise ValueError(msg)
 
+        query_id = f"{step_input.run_id}:{step.step_id}"
+        if len(query_id) > 64:
+            query_id = hashlib.sha256(query_id.encode("utf-8")).hexdigest()
         request = RetrievalQuery(
-            query_id=f"{step_input.run_id}:{step.step_id}",
+            query_id=query_id,
             query=step_input.query,
             workflow_kind=step_input.workflow_kind,
             top_k=self._top_k,

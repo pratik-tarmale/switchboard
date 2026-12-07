@@ -1,0 +1,2 @@
+# Preserve the captured bytes of Stage 5C evidence on every checkout platform.
+bench/results/stage5c* -text

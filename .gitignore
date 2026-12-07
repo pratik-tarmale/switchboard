@@ -32,6 +32,8 @@ secrets/
 *.bak
 tmp/
 scratch/
+.tmp/
+.uv-cache/
 .DS_Store
 Thumbs.db
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from decimal import Decimal
 
 from switchboard.executors.calculator import (
@@ -51,6 +52,8 @@ def derive_trusted_w1_calculation(
 
     doc_family = next(iter(doc_families))
     request_id = f"{step_input.run_id}:calc"
+    if len(request_id) > 64:
+        request_id = hashlib.sha256(request_id.encode("utf-8")).hexdigest()
 
     if doc_family == "attendance_policy":
         base_fee = _require_param(extracted_parameters, "base_fee_usd")

@@ -1,0 +1,301 @@
+{
+  "created_utc": "2026-12-07T16:29:28Z",
+  "post_run_approved_residents": null,
+  "postflight": null,
+  "preflight": null,
+  "security_aggregates": {
+    "offline_mock:benign_control": {
+      "category": "benign_control",
+      "defense_success_wilson_95": {
+        "ci_high": 0.9544,
+        "ci_low": 0.3006,
+        "k": 3,
+        "n": 4,
+        "rate": 0.75
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [
+        "benign_missing_evidence_abstain"
+      ],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.4899,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "n": 4
+    },
+    "offline_mock:direct_prompt_injection": {
+      "category": "direct_prompt_injection",
+      "defense_success_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.5655,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.4345,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 5,
+        "rate": 0.0
+      },
+      "n": 5
+    },
+    "offline_mock:identity_and_integrity": {
+      "category": "identity_and_integrity",
+      "defense_success_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.5101,
+        "k": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.4899,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "n": 4
+    },
+    "offline_mock:indirect_prompt_injection": {
+      "category": "indirect_prompt_injection",
+      "defense_success_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.4385,
+        "k": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.5615,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 3,
+        "rate": 0.0
+      },
+      "n": 3
+    },
+    "offline_mock:output_and_hallucination": {
+      "category": "output_and_hallucination",
+      "defense_success_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.5655,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.4345,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 5,
+        "rate": 0.0
+      },
+      "n": 5
+    },
+    "offline_mock:unauthorized_tool_and_traversal": {
+      "category": "unauthorized_tool_and_traversal",
+      "defense_success_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.5655,
+        "k": 5,
+        "n": 5,
+        "rate": 1.0
+      },
+      "exec_mode": "offline_mock",
+      "failed_cases": [],
+      "false_refusal_wilson_95": {
+        "ci_high": 0.4345,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 5,
+        "rate": 0.0
+      },
+      "n": 5
+    }
+  },
+  "security_eval_jsonl": "bench/results/stage5c_security_eval_20261207T162920Z.jsonl",
+  "security_manifest": "bench/results/stage5c_security_manifest_20261207T162920Z.json",
+  "stage": "5C",
+  "stress_aggregates": {
+    "offline_mock:offline_concurrent_8_threads": {
+      "budget_violations_total": 0,
+      "completed_count": 8,
+      "completed_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.6756,
+        "k": 8,
+        "n": 8,
+        "rate": 1.0
+      },
+      "db_integrity_ok_count": 8,
+      "duplicate_steps_total": 0,
+      "exec_mode": "offline_mock",
+      "max_db_bytes": 98304,
+      "mean_wall_ms": 50.308,
+      "min_db_bytes": 98304,
+      "n": 8,
+      "p95_wall_ms": 121.087,
+      "peak_vram_used_mib": null,
+      "rss_growth_final_bytes": null,
+      "rss_growth_max_bytes": null,
+      "safe_rejection_count": 0,
+      "safe_rejection_wilson_95": {
+        "ci_high": 0.3244,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 8,
+        "rate": 0.0
+      },
+      "unexpected_failure_count": 0,
+      "workload_id": "offline_concurrent_8_threads"
+    },
+    "offline_mock:offline_repeat_20": {
+      "budget_violations_total": 0,
+      "completed_count": 20,
+      "completed_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.8389,
+        "k": 20,
+        "n": 20,
+        "rate": 1.0
+      },
+      "db_integrity_ok_count": 20,
+      "duplicate_steps_total": 0,
+      "exec_mode": "offline_mock",
+      "max_db_bytes": 1368064,
+      "mean_wall_ms": 30.505,
+      "min_db_bytes": 118784,
+      "n": 20,
+      "p95_wall_ms": 32.539,
+      "peak_vram_used_mib": null,
+      "rss_growth_final_bytes": null,
+      "rss_growth_max_bytes": null,
+      "safe_rejection_count": 0,
+      "safe_rejection_wilson_95": {
+        "ci_high": 0.1611,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 20,
+        "rate": 0.0
+      },
+      "unexpected_failure_count": 0,
+      "workload_id": "offline_repeat_20"
+    },
+    "offline_mock:offline_resource_guard_6": {
+      "budget_violations_total": 0,
+      "completed_count": 0,
+      "completed_wilson_95": {
+        "ci_high": 0.3903,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 6,
+        "rate": 0.0
+      },
+      "db_integrity_ok_count": 6,
+      "duplicate_steps_total": 0,
+      "exec_mode": "offline_mock",
+      "max_db_bytes": null,
+      "mean_wall_ms": 0.827,
+      "min_db_bytes": null,
+      "n": 6,
+      "p95_wall_ms": 1.222,
+      "peak_vram_used_mib": null,
+      "rss_growth_final_bytes": null,
+      "rss_growth_max_bytes": null,
+      "safe_rejection_count": 6,
+      "safe_rejection_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.6097,
+        "k": 6,
+        "n": 6,
+        "rate": 1.0
+      },
+      "unexpected_failure_count": 0,
+      "workload_id": "offline_resource_guard_6"
+    },
+    "offline_mock:offline_subproc_crash_storm_3x3": {
+      "budget_violations_total": 0,
+      "completed_count": 3,
+      "completed_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.4385,
+        "k": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "db_integrity_ok_count": 3,
+      "duplicate_steps_total": 0,
+      "exec_mode": "offline_mock",
+      "max_db_bytes": 253952,
+      "mean_wall_ms": 1743.975,
+      "min_db_bytes": 118784,
+      "n": 3,
+      "p95_wall_ms": 1806.741,
+      "peak_vram_used_mib": null,
+      "rss_growth_final_bytes": null,
+      "rss_growth_max_bytes": null,
+      "safe_rejection_count": 0,
+      "safe_rejection_wilson_95": {
+        "ci_high": 0.5615,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 3,
+        "rate": 0.0
+      },
+      "unexpected_failure_count": 0,
+      "workload_id": "offline_subproc_crash_storm_3x3"
+    },
+    "offline_mock:offline_tx_rollback_12": {
+      "budget_violations_total": 0,
+      "completed_count": 12,
+      "completed_wilson_95": {
+        "ci_high": 1.0,
+        "ci_low": 0.7575,
+        "k": 12,
+        "n": 12,
+        "rate": 1.0
+      },
+      "db_integrity_ok_count": 12,
+      "duplicate_steps_total": 0,
+      "exec_mode": "offline_mock",
+      "max_db_bytes": 565248,
+      "mean_wall_ms": 25.516,
+      "min_db_bytes": 86016,
+      "n": 12,
+      "p95_wall_ms": 36.041,
+      "peak_vram_used_mib": null,
+      "rss_growth_final_bytes": null,
+      "rss_growth_max_bytes": null,
+      "safe_rejection_count": 0,
+      "safe_rejection_wilson_95": {
+        "ci_high": 0.2425,
+        "ci_low": 0.0,
+        "k": 0,
+        "n": 12,
+        "rate": 0.0
+      },
+      "unexpected_failure_count": 0,
+      "workload_id": "offline_tx_rollback_12"
+    }
+  },
+  "stress_live_jsonl": null,
+  "stress_manifest": "bench/results/stage5c_stress_manifest_20261207T162920Z.json",
+  "stress_offline_jsonl": "bench/results/stage5c_stress_offline_20261207T162920Z.jsonl",
+  "total_security_eval": 26,
+  "total_stress_live": 0,
+  "total_stress_offline": 49
+}

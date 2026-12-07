@@ -675,3 +675,27 @@
   - **Combined Aggregate Proportions (`106` trials across `134245Z` + `134620Z` + `141606Z`):** Fault 2 checkpoint recovery `26/26` (Wilson 95% CI `[0.8713, 1.0000]`; live `13/13` `[0.7719, 1.0000]`), duplicate committed steps across non-restart trials `0/86` (`[0.0000, 0.0428]`), Fault 1 terminal `ANSWER` `8/8` (`[0.6756, 1.0000]`; strict `134245Z` flag `7/8` `[0.5291, 0.9776]`), Fault 3 deterministic `FAILED` with `0` escalations `12/12` (`[0.7575, 1.0000]`).
 - **Gates:** Post-audit verification ran `uv sync --locked --offline` (`24` packages), `ruff check --no-cache .`, `ruff format --check --no-cache .` (`113` files), `mypy --no-incremental --cache-dir ... src` (`37` source files), `pytest -p no:cacheprovider -q -rs` (**`241 passed, 3 skipped`**), `scripts/verify_evidence.py` (`18` SHA-256 entries, `30` HEAD blobs, `157` files scanned, no credential matches), and `git diff --check`.
 - **Boundaries & Limitations:** Small-sample intervals (`n=1..3`) are descriptive/exploratory only; power-loss durability relies on WAL `PRAGMA synchronous=FULL` + OS/hardware write barriers; Stage 6+ benchmark dataset (`120` tasks), `PREREGISTRATION.md`, `bench-v1`, Fernet encryption (`D10`), `H4` ablation, and static replay site remain deferred and unstarted.
+
+---
+
+## Stage 5C Entries
+
+### Entry S5C-00 — Recovery, security boundaries and bounded stress acceptance
+
+- **Date:** 2026-12-07 (Asia/Calcutta).
+- **Commit:** HEAD/local tracking/queried remote master remain `4afd5305bdf992da6b50bdb41366f0511a0f7a1a`; Stage 5C is uncommitted for review. No push or Stage 6 work.
+- **Recovery:** Continued the existing gateway, CLI/retrieval/pipeline/parser/packer changes, tests and runner. Preserved original `161245Z` manifests and all diagnostic runs. No Python benchmark process was observed at recovery. The original exit-1 traceback was unavailable; its exact cause is unresolved.
+- **Confirmed CI failure:** Actual hosted run `47845076042`, job `146718591364`, failed one historical SHA assertion because Linux LF bytes differed from the Windows CRLF digest (`1 failed, 240 passed, 3 skipped`). Canonical Git-content verification and legacy CRLF-manifest reconstruction now preserve strict content checks. LF/CRLF and mutation regressions added; Ubuntu/Windows matrix declared. Hosted verification awaits a reviewed commit/push.
+- **Hardening/audit fixes:** Kept heuristic request filtering separate from fixed tool authorization and independent validation; strengthened corpus URI grammar and malformed-Unicode rejection; bounded composed retrieval/calculator IDs; canonicalized checkpoint lock paths. Corrected Windows RSS pointer types and venv-worker measurement. Fixed contention seed/initialization so an incomplete workflow actually resumes, and made the runner flush raw rows and retain databases/failure evidence.
+- **Primary evidence:** `20261207T164230458429Z`; supplementary gateway/parser/overhead audit `20261207T164132002520Z`. Independent recomputation: `bench/results/stage5c_recomputed_20261207T164230458429Z.json`; all selected inputs and changed files in `stage5c_recovery_manifest_20261207.json`.
+- **Security:** Unique adversarial cases: mock attack success `0/22`, defense `22/22`; live `0/3`, defense `3/3`. Primary benign false rejection `0/4` mock and `0/3` live. Supplementary gateway false refusal `1/4`, detector evasion `2/3`. Earlier live benign failure remains preserved. Exact category denominators and Wilson intervals appear in `docs/STAGE_5C_REPORT.md`; repeated identical attacks are not pooled as new cases.
+- **Reliability:** `55` stress observations: `42` completed answers and `13` safe rejections; `0` unexpected failures. Contention: one ANSWER, seven lease rejections, one actual resumed draft call. SQLite integrity `49/49` checks across five DB files and `42` distinct run IDs; `0/42` repeated committed attempts and attempt/escalation violations. Sampled peak CLI tree RSS `83,861,504` bytes, system VRAM `6079 MiB`; no instantaneous-peak or long-term leak guarantee.
+- **Verification:** Locked sync, Ruff lint/format, strict mypy and full pytest passed (`278 passed, 3` existing opt-in skips). Historical verification: `18` legacy SHA entries and `39` HEAD blobs; narrow secret scan and `git diff --check` passed. Raw gate outputs are retained.
+- **Acceptance:** Bounded evaluation complete, broader acceptance qualified. Gateway false positives/evasions, unproven semantic entailment, unkeyed DB integrity, compatible snapshot rollback, trusted-server identity, cooperative-lock assumptions, in-flight budget overrun potential and default Linux-live RAM limitation remain. ADR-0024 and THREAT_MODEL.md document these boundaries. No held-out Stage 6 evaluation, encryption or deployment.
+
+### Entry S5C-01 - Stage 6A prerequisite review and commit
+
+- Revalidated all 79 recovery inventory files before follow-up edits; negative outcomes and residual vulnerabilities retained.
+- Confirmed a narrow scanner portability defect: BOM-encoded PowerShell UTF-16 logs now decode correctly, with a regression.
+- All five local gates, legacy evidence verification, credential-pattern scan and diff check passed; 279 tests passed with three existing opt-in skips. See `stage5c_precommit_review_20261207.json` and `stage5c_gates_20261207T165803306761Z.json`.
+- This entry and the Stage 5C implementation are committed separately before Stage 6A dataset construction; commit and hosted status are recorded in the subsequent Stage 6A ledger entry.

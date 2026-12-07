@@ -39,6 +39,10 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             f"JSON object exceeds MAX_JSON_COLLECTION_ITEMS ({MAX_JSON_COLLECTION_ITEMS}).",
         )
     for key, val in pairs:
+        try:
+            key.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise StrictJsonError("INVALID_UNICODE", "Unpaired Unicode surrogate in key.") from exc
         if len(key) > MAX_JSON_KEY_CHARS:
             raise StrictJsonError(
                 "JSON_KEY_TOO_LONG",
@@ -65,6 +69,11 @@ def _verify_value_bounds(value: Any, *, depth: int, state: list[int]) -> None:
             "JSON_DEPTH_EXCEEDED",
             f"JSON nesting depth exceeds MAX_JSON_DEPTH ({MAX_JSON_DEPTH}).",
         )
+    if isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise StrictJsonError("INVALID_UNICODE", "Unpaired Unicode surrogate.") from exc
     if isinstance(value, str) and len(value) > MAX_JSON_STRING_CHARS:
         raise StrictJsonError(
             "JSON_STRING_TOO_LONG",
@@ -99,8 +108,16 @@ def parse_strict_json_object(raw_text: str) -> dict[str, Any]:
     """Parse untrusted model output strictly as a bounded, single-object JSON dict."""
     if not isinstance(raw_text, str):
         raise StrictJsonError("INVALID_INPUT_TYPE", "Model output must be a string.")
+    if "\x00" in raw_text:
+        raise StrictJsonError(
+            "CONTROL_CHAR_FORBIDDEN",
+            "Model JSON output cannot contain NUL bytes.",
+        )
 
-    raw_bytes = len(raw_text.encode("utf-8"))
+    try:
+        raw_bytes = len(raw_text.encode("utf-8"))
+    except UnicodeEncodeError as exc:
+        raise StrictJsonError("INVALID_UNICODE", "Unpaired Unicode surrogate.") from exc
     if raw_bytes > MAX_JSON_INPUT_BYTES:
         raise StrictJsonError(
             "INPUT_TOO_LARGE",

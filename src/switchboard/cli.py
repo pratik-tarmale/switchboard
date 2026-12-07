@@ -98,6 +98,29 @@ _MOCK_DEV_RESPONSES: dict[str, MockResponseSpec] = {
 }
 
 
+_MAX_CALIBRATION_BYTES = 2 * 1024 * 1024
+
+
+def _validate_cli_file_path(
+    raw_path: str,
+    *,
+    flag: str,
+    must_exist: bool = False,
+    max_bytes: int | None = None,
+) -> Path:
+    if "\x00" in raw_path or not raw_path.strip():
+        raise ValueError(f"{flag} must be a valid non-empty file path.")
+    path = Path(raw_path)
+    if path.exists() and path.is_dir():
+        raise ValueError(f"{flag} cannot point to a directory: {raw_path!r}")
+    if must_exist:
+        if not path.is_file():
+            raise ValueError(f"{flag} file does not exist: {raw_path!r}")
+        if max_bytes is not None and path.stat().st_size > max_bytes:
+            raise ValueError(f"{flag} exceeds maximum allowed size ({max_bytes} bytes).")
+    return path
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Construct the minimal argument parser for Switchboard W1/W2 execution."""
     parser = argparse.ArgumentParser(
@@ -244,7 +267,13 @@ def main(
         calibrations: tuple[QualityCalibration, ...] = ()
         if args.calibration_json is not None:
             try:
-                calibrations = load_quality_calibrations(args.calibration_json)
+                cal_path = _validate_cli_file_path(
+                    args.calibration_json,
+                    flag="--calibration-json",
+                    must_exist=True,
+                    max_bytes=_MAX_CALIBRATION_BYTES,
+                )
+                calibrations = load_quality_calibrations(cal_path)
             except (OSError, json.JSONDecodeError, ValueError, ValidationError) as exc:
                 parser.error(f"Failed to load valid dev-only --calibration-json: {exc}")
         try:
@@ -296,8 +325,9 @@ def main(
     checkpoint_store: SQLiteCheckpointStore | None = None
     if args.checkpoint_db is not None:
         try:
-            checkpoint_store = SQLiteCheckpointStore(args.checkpoint_db)
-        except CheckpointError as exc:
+            ckpt_path = _validate_cli_file_path(args.checkpoint_db, flag="--checkpoint-db")
+            checkpoint_store = SQLiteCheckpointStore(ckpt_path)
+        except (CheckpointError, OSError, ValueError) as exc:
             parser.error(f"Invalid --checkpoint-db: {exc}")
 
     wrapped_executor: InferenceExecutor = (
@@ -345,7 +375,11 @@ def main(
 
     rendered = json.dumps(summary, indent=2, sort_keys=True)
     if args.output_json:
-        Path(args.output_json).write_text(rendered + "\n", encoding="utf-8")
+        try:
+            out_path = _validate_cli_file_path(args.output_json, flag="--output-json")
+        except (OSError, ValueError) as exc:
+            parser.error(f"Invalid --output-json: {exc}")
+        out_path.write_text(rendered + "\n", encoding="utf-8")
     out.write(rendered + "\n")
     return 0 if state.terminal_outcome is not None else 1
 

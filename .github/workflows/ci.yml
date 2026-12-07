@@ -7,7 +7,11 @@ on:
 
 jobs:
   quality-gates:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,3 +35,6 @@ jobs:
 
       - name: Offline unit tests
         run: uv run pytest -q -rs
+
+      - name: Verify preserved evidence and scan credential patterns
+        run: uv run python scripts/verify_evidence.py

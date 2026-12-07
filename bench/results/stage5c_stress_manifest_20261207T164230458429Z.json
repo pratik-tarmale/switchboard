@@ -1,0 +1,37 @@
+{
+  "live_workloads": [
+    {
+      "description": "6 sequential live Ollama checkpointed runs (3 W1 E P1-B + 3 W2 F P1-A).",
+      "n_trials": 6,
+      "workload_id": "live_repeat_6"
+    }
+  ],
+  "offline_workloads": [
+    {
+      "description": "20 sequential W1 Strategy E (beta z=0, P1-B) checkpointed runs.",
+      "n_trials": 20,
+      "workload_id": "offline_repeat_20"
+    },
+    {
+      "description": "8 threads synchronized via Barrier racing to resume one run_id.",
+      "n_contenders": 8,
+      "workload_id": "offline_concurrent_8_threads"
+    },
+    {
+      "description": "12 simulated mid-commit failures verifying atomic WAL rollback and resume.",
+      "n_trials": 12,
+      "workload_id": "offline_tx_rollback_12"
+    },
+    {
+      "crashes_per_workflow": 3,
+      "description": "3 W1 workflows each killed 3x via os._exit(137) and CLI resumed.",
+      "n_workflows": 3,
+      "workload_id": "offline_subproc_crash_storm_3x3"
+    },
+    {
+      "description": "6 resource exhaustion or unavailable telemetry probes forcing fail-closed abort.",
+      "n_trials": 6,
+      "workload_id": "offline_resource_guard_6"
+    }
+  ]
+}

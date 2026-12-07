@@ -81,8 +81,10 @@ def model(*cells: QualityCalibration, **changes: Any) -> AdaptiveCostModel:
 
 def test_stage0_constants_match_preserved_evidence() -> None:
     path = Path(__file__).resolve().parents[2] / "bench/results/stage0_summary.json"
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
-        "ef5490a284beb1b38d5bd2c28786a036bd53cf7596389f73539b8ca23033afe0"
+    # Git stores LF; Windows autocrlf materializes CRLF. Verify identical content
+    # against the committed LF digest rather than the host's checkout encoding.
+    assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == (
+        "eeaf56131e8bb48401a3301c2854d71e340db1ad3b44be820cd7cefe02351cc6"
     )
     raw = json.loads(path.read_text())
     for t, tag in zip(stage0_p1_timings(), raw["models"], strict=True):

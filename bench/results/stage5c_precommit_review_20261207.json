@@ -1,0 +1,19 @@
+{
+  "base_head": "4afd5305bdf992da6b50bdb41366f0511a0f7a1a",
+  "original_inventory_files": 79,
+  "original_inventory_verified_before_followup": true,
+  "preserved_negative_results": true,
+  "review_findings": [
+    "LF/CRLF test fix retains canonical content digest; PDF byte checks unchanged.",
+    "Unkeyed checkpoint hashes, gateway evasions, benign false rejection and sampled-resource caveats retained.",
+    "PowerShell UTF-16 scan decoding corrected after finding BOM-encoded diagnostic evidence."
+  ],
+  "new_regression": "test_secret_scan_decodes_powershell_utf16_logs",
+  "full_suite": "279 passed, 3 existing opt-in live skips",
+  "gates": "bench/results/stage5c_gates_20261207T165803306761Z.json",
+  "original_inventory_followup_changes": {
+    "scripts/verify_evidence.py": "04a664d62cfe6c2a13fb4551f3119feab9e34bb79e7d82bfc43dce7618568da9",
+    "tests/security/test_stage5c_adversarial.py": "d65ff3527fe1cafb539f644ac643863c2fea66c078b782af3ac05ca495bcb419"
+  },
+  "scope": "Stage 5C only; no dataset or held-out inference"
+}

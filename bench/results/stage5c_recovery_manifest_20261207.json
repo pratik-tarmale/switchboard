@@ -1,0 +1,503 @@
+{
+  "branch": "master",
+  "changed_file_raw_sha256": {
+    ".gitattributes": {
+      "bytes": 108,
+      "sha256": "9773033e695741b75d2e6182510fa99747c6cc0a68fb8751a8d84433f98df1b1"
+    },
+    ".github/workflows/ci.yml": {
+      "bytes": 868,
+      "sha256": "c568923870bb2e0b75086f09722b8c162731c7a5004a8206f3bc9c4467485d41"
+    },
+    ".gitignore": {
+      "bytes": 584,
+      "sha256": "995d5538cbc693985b4753f5a19a2fbc29d7cbc5b5cdd55968b6ef99a487c489"
+    },
+    "bench/results/stage5c_audit_20261207T163543013271Z.jsonl": {
+      "bytes": 141859,
+      "sha256": "3b963e4ec1118cf7b6530d611b8e609230ffa79600f81f165b8c06a318f3b91d"
+    },
+    "bench/results/stage5c_audit_20261207T163543013271Z.manifest.json": {
+      "bytes": 4009,
+      "sha256": "8e12be9f4798612204a3fd6cdcd054afafd6d0440fd17b5f1136a71f37c5a1af"
+    },
+    "bench/results/stage5c_audit_20261207T164132002520Z.jsonl": {
+      "bytes": 141848,
+      "sha256": "8db1094dd05583ba4b53fb256807b6064e80b0c18064fb8ece739e917ee0e752"
+    },
+    "bench/results/stage5c_audit_20261207T164132002520Z.manifest.json": {
+      "bytes": 4009,
+      "sha256": "4e1de29b40a3bd92da8519a20dc8c60ebd837da470e98bf3a61d53fffaca70d3"
+    },
+    "bench/results/stage5c_ci_actual_log.txt": {
+      "bytes": 18722,
+      "sha256": "59fe1071552e379d7cc0a633c412eb6fc621bd0c35e0325a1474d1b87296d14f"
+    },
+    "bench/results/stage5c_ci_annotations_recovery.json": {
+      "bytes": 979,
+      "sha256": "da0b16c18b48198493c9f1410ae8777ef40b6c1ff15eaaa506690a31ca82a189"
+    },
+    "bench/results/stage5c_ci_jobs_recovery.json": {
+      "bytes": 3897,
+      "sha256": "39cabdbe81e0e9258a5cfe2d896532b13e91bdad864b254707939138a953f525"
+    },
+    "bench/results/stage5c_ci_log_access_denied.json": {
+      "bytes": 190,
+      "sha256": "6ca691454865d888a2d353fa7d2c98835508affb11cf428992e1bd3115f995a4"
+    },
+    "bench/results/stage5c_ci_run_logs_recovery.zip": {
+      "bytes": 5899,
+      "sha256": "e66a887e6fdc9c4dbcb3d7aab4c802a2350eec051eac0719569d4702b163e3cf"
+    },
+    "bench/results/stage5c_ci_runs_recovery.json": {
+      "bytes": 30856,
+      "sha256": "d11b21d3bd2d567eda08c22a23a0e26612ced039153e0231bada7ac58c350137"
+    },
+    "bench/results/stage5c_ci_test_log_recovery.txt": {
+      "bytes": 9,
+      "sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+    },
+    "bench/results/stage5c_gates_20261207T164549325755Z.json": {
+      "bytes": 3107,
+      "sha256": "f75c8e7e3e78930998101211d110ce0ca580213be9f7b0098b489f9dbf0c2684"
+    },
+    "bench/results/stage5c_gates_20261207T165124421131Z.json": {
+      "bytes": 3109,
+      "sha256": "2bdcd1c1fcebc7a3848e91fcb44efcd96b5762839ca84593bc3107cc5380eac8"
+    },
+    "bench/results/stage5c_pytest_recovery.txt": {
+      "bytes": 1738,
+      "sha256": "fb26ef45767ac6fe7a234decee949c1c2df9ab1650456bbece631305be099e19"
+    },
+    "bench/results/stage5c_recomputed_20261207T164230458429Z.json": {
+      "bytes": 20245,
+      "sha256": "d72f2c73943bfee4481afeffe862b21c4d17e9b54fbad79ad9890c1166919540"
+    },
+    "bench/results/stage5c_recomputed_provisional.json": {
+      "bytes": 19760,
+      "sha256": "e381d97c3a5520a22d29ecff994d1eddc5f1634c2e11f2de19dbded0fa4b8b90"
+    },
+    "bench/results/stage5c_recovery_final_offline.txt": {
+      "bytes": 216,
+      "sha256": "b1d293e26baf3d7605934dc23929666388dc9d483903d0bea3f88d40dd0b442e"
+    },
+    "bench/results/stage5c_recovery_live_attempt1.txt": {
+      "bytes": 216,
+      "sha256": "12eb3c3dd654a4ecaf5c80c566ee862bf521183d40680a47aaddd6c162081d6a"
+    },
+    "bench/results/stage5c_recovery_live_attempt2.txt": {
+      "bytes": 216,
+      "sha256": "8feb6ff7c6157972b4292b128c30228cf636f80a4ffc8b17a244baf46ad8eb56"
+    },
+    "bench/results/stage5c_recovery_live_attempt3.txt": {
+      "bytes": 216,
+      "sha256": "e44c6c522b9778488a06cc201d5c3a37ff5994a036c0c5848e800f5e7ff34e3b"
+    },
+    "bench/results/stage5c_security_eval_20261207T162920Z.jsonl": {
+      "bytes": 9060,
+      "sha256": "8662a370f02ddbc2451444643e469138643f492eddf5e860b0d90662a660c89f"
+    },
+    "bench/results/stage5c_security_eval_20261207T163356409397Z.jsonl": {
+      "bytes": 51638,
+      "sha256": "01dead0e57e7f680dfcaef47e27bf2cd79a2962324e2d5d5aea1cc9f1d88d908"
+    },
+    "bench/results/stage5c_security_eval_20261207T163419795298Z.jsonl": {
+      "bytes": 82010,
+      "sha256": "04a7c0467500f4ee7b96e462ba7e12007e325216b40a20d614f27f5e4cc8de30"
+    },
+    "bench/results/stage5c_security_eval_20261207T163737867835Z.jsonl": {
+      "bytes": 305141,
+      "sha256": "207fdd5e4787d8312727af93641fc8ca2a51818dab5cc8680d295ee8d3173141"
+    },
+    "bench/results/stage5c_security_eval_20261207T164113409772Z.jsonl": {
+      "bytes": 201933,
+      "sha256": "053a0ce37b39ddaa19e341dc4fb383b0d9adf62d322b7bf94d72cc38f19590bb"
+    },
+    "bench/results/stage5c_security_eval_20261207T164230458429Z.jsonl": {
+      "bytes": 305088,
+      "sha256": "821482a3ed84eef6e1f1422045b0a5a58513c250803f4743658e64fcca5410da"
+    },
+    "bench/results/stage5c_security_manifest_20261207T161245Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T162920Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T163356409397Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T163419795298Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T163737867835Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T164113409772Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_manifest_20261207T164230458429Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_security_tests.txt": {
+      "bytes": 204,
+      "sha256": "9b6903735c06341ca67e5eed9b954ad9726402551158b7496d0073fdb9df7763"
+    },
+    "bench/results/stage5c_stress_live_20261207T163419795298Z.jsonl": {
+      "bytes": 218337,
+      "sha256": "f1b937cc5f7587a7f79d025e3786572c25b4ff29ef70930be6ac459b4e4f0194"
+    },
+    "bench/results/stage5c_stress_live_20261207T163737867835Z.jsonl": {
+      "bytes": 217466,
+      "sha256": "742ed165b055d6632d25ef0c77ad76a9beb7c59f106d09887d3061f65942eeca"
+    },
+    "bench/results/stage5c_stress_live_20261207T164230458429Z.jsonl": {
+      "bytes": 228776,
+      "sha256": "dbdb1d71a4a94f6d04d6203cda569f1deaff77bb0b12edcb28d76e6126194d85"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T161245Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T162920Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T163356409397Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T163419795298Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T163737867835Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T164113409772Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T164230458429Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    },
+    "bench/results/stage5c_stress_offline_20261207T162920Z.jsonl": {
+      "bytes": 15301,
+      "sha256": "8b3ab0b052252db0babfc662c5c2ba4d0d92548f56fad5a2f0008afd44f0e80b"
+    },
+    "bench/results/stage5c_stress_offline_20261207T163356409397Z.jsonl": {
+      "bytes": 811703,
+      "sha256": "682978e20ba665b91f61ff67af6c1b8cfb455bf60fb3e74e895bdf2b2d7939a1"
+    },
+    "bench/results/stage5c_stress_offline_20261207T163419795298Z.jsonl": {
+      "bytes": 811718,
+      "sha256": "6516fae6234a40e0e2d577451b34bd25af3b79bcb87e0d42e77aafd0bdb58876"
+    },
+    "bench/results/stage5c_stress_offline_20261207T163737867835Z.jsonl": {
+      "bytes": 812146,
+      "sha256": "81bd2163cb6551141b79710fd87800557316b0b0462e3fcd64d1a2d058e0782b"
+    },
+    "bench/results/stage5c_stress_offline_20261207T164113409772Z.jsonl": {
+      "bytes": 836631,
+      "sha256": "5c0c6f89ef0975b10e1d8bd2c9b81f0ff51e4c47690067a63b7a75395ab4f7bf"
+    },
+    "bench/results/stage5c_stress_offline_20261207T164230458429Z.jsonl": {
+      "bytes": 836758,
+      "sha256": "1a1f4079c8df5508e71c2cc495d8bb9b2275531c245146324ced721e2e4fa6e5"
+    },
+    "bench/results/stage5c_summary_20261207T162920Z.json": {
+      "bytes": 8175,
+      "sha256": "996f91cb4dd4be22299ffb567a330502a89f1b51880fbea76f76b07bd026759a"
+    },
+    "bench/results/stage5c_summary_20261207T163356409397Z.json": {
+      "bytes": 8149,
+      "sha256": "0c476209e208ad205b4456673761e00bafc6c6531e69282ee9628710495d8d3c"
+    },
+    "bench/results/stage5c_summary_20261207T163419795298Z.json": {
+      "bytes": 12308,
+      "sha256": "1102a169f30419ab815417e2df6686c0204f973c177a4fe4e6eb05172862859b"
+    },
+    "bench/results/stage5c_summary_20261207T163737867835Z.json": {
+      "bytes": 12258,
+      "sha256": "869826336f3bebbceaaf8924239dc4a9b0f8761df76d4078f4d1687979641b97"
+    },
+    "bench/results/stage5c_summary_20261207T164113409772Z.json": {
+      "bytes": 8157,
+      "sha256": "ca1cadafeac4398db556f7960b66b4581dca7bbaacbd1417449d1bbbc3632c94"
+    },
+    "bench/results/stage5c_summary_20261207T164230458429Z.json": {
+      "bytes": 12264,
+      "sha256": "f3540cc8204caa6b4d439e0651ef0fea17febac00e399017a83ba2fbd17aaf7d"
+    },
+    "bench/runner/run_stage5c_audit_probes.py": {
+      "bytes": 4958,
+      "sha256": "e5d7c443de81ad7f1d1843eb3b2292ac93e63b468cad2fe89192b092de068d4f"
+    },
+    "bench/runner/run_stage5c_stress_and_security.py": {
+      "bytes": 72982,
+      "sha256": "2855109cb4a0a9acdf3d3dee38b7b79acb559419f3eb8ce02e001d39590d9dbd"
+    },
+    "docs/LEDGER.md": {
+      "bytes": 88118,
+      "sha256": "dc38582e830525c28a51fa5ad573a99e0163580026225d862d854315ed813de4"
+    },
+    "docs/STAGE_5C_REPORT.md": {
+      "bytes": 15234,
+      "sha256": "4cb1ed5add77150af8ca7c2ab2ffe7142f5c9f7e879e206134cc2c1738937564"
+    },
+    "docs/THREAT_MODEL.md": {
+      "bytes": 5438,
+      "sha256": "6dbe870583d79ab00138fd2fda8cb6a44bf0cbe14b770743c51bdfadec9d7b5c"
+    },
+    "docs/adr/0024-stage5c-security-boundaries-and-evidence.md": {
+      "bytes": 3659,
+      "sha256": "44ab1d83b9c6fcfca070279dae6190bea2177941f7e91ea3c5f1b6caa960a2ab"
+    },
+    "scripts/recompute_stage5c.py": {
+      "bytes": 13800,
+      "sha256": "58b743042f8a1d4ccadae9bac7c5cdb00e35f94ed6a091aebc1f5d46a2abc03a"
+    },
+    "scripts/verify_evidence.py": {
+      "bytes": 2520,
+      "sha256": "5122295c1a05b6f25a3a34ce7eaa2da2ddcbaef2b9efc080be3ae793ddd1efee"
+    },
+    "src/switchboard/cli.py": {
+      "bytes": 14850,
+      "sha256": "4e4463c03bd24fa1e8385ddfe02d5723ee339c8bdb2e65ac7008e9f0ea78cc8e"
+    },
+    "src/switchboard/executors/retrieval.py": {
+      "bytes": 26887,
+      "sha256": "cc83637187cfdddba4089a66cb8a3a316b40563d0d7575f77dd6c2a235ad9eb7"
+    },
+    "src/switchboard/policy/__init__.py": {
+      "bytes": 339,
+      "sha256": "29a7c70f7e8777cd5bd06dc439ca3dea1d27c732f3a20165c8eb4c62720e486e"
+    },
+    "src/switchboard/policy/gateway.py": {
+      "bytes": 6288,
+      "sha256": "ee9c230b882d7e229155b9971d7d30653fa85a8c3dd6c20a233d23d6be07c56a"
+    },
+    "src/switchboard/runtime/pipeline.py": {
+      "bytes": 22045,
+      "sha256": "dce789e0eee13a88548b5853684663109fe0be98c4fe1736d6d091108cf6236c"
+    },
+    "src/switchboard/runtime/w1_workflow.py": {
+      "bytes": 9813,
+      "sha256": "ccfc9a11057c83de69f22235341c457709d8da51c003e2c6a5db65c3ee46db6a"
+    },
+    "src/switchboard/storage/sqlite.py": {
+      "bytes": 45089,
+      "sha256": "5d63d1c4547dc84d8c25595764c3b948e56be073cf91045f5c6fcb5fe9b05ba0"
+    },
+    "src/switchboard/validators/context_packer.py": {
+      "bytes": 10839,
+      "sha256": "560bf4bdfdf4ddf4395089d1a2ffb2815f82afb2b1296663e925848c2d0f13ef"
+    },
+    "src/switchboard/validators/json_parser.py": {
+      "bytes": 6268,
+      "sha256": "8639afd18dbda8acfa24550ef6ea6d5b23428f009912404c5b7f7da03cfe5b74"
+    },
+    "tests/router/test_cost_model.py": {
+      "bytes": 13884,
+      "sha256": "fe60fb9a53dc22c530f7561f71b6a9b0d5a21abf9c5de0c4514fc355e46b6fa1"
+    },
+    "tests/security/test_stage5c_adversarial.py": {
+      "bytes": 33542,
+      "sha256": "bfb262cc365a86ce461b24974d8c8b398d40531561bd15f0cdfa7d9dd570eb18"
+    }
+  },
+  "changed_files": [
+    ".gitattributes",
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "bench/results/stage5c_audit_20261207T163543013271Z.jsonl",
+    "bench/results/stage5c_audit_20261207T163543013271Z.manifest.json",
+    "bench/results/stage5c_audit_20261207T164132002520Z.jsonl",
+    "bench/results/stage5c_audit_20261207T164132002520Z.manifest.json",
+    "bench/results/stage5c_ci_actual_log.txt",
+    "bench/results/stage5c_ci_annotations_recovery.json",
+    "bench/results/stage5c_ci_jobs_recovery.json",
+    "bench/results/stage5c_ci_log_access_denied.json",
+    "bench/results/stage5c_ci_run_logs_recovery.zip",
+    "bench/results/stage5c_ci_runs_recovery.json",
+    "bench/results/stage5c_ci_test_log_recovery.txt",
+    "bench/results/stage5c_gates_20261207T164549325755Z.json",
+    "bench/results/stage5c_gates_20261207T165124421131Z.json",
+    "bench/results/stage5c_pytest_recovery.txt",
+    "bench/results/stage5c_recomputed_20261207T164230458429Z.json",
+    "bench/results/stage5c_recomputed_provisional.json",
+    "bench/results/stage5c_recovery_final_offline.txt",
+    "bench/results/stage5c_recovery_live_attempt1.txt",
+    "bench/results/stage5c_recovery_live_attempt2.txt",
+    "bench/results/stage5c_recovery_live_attempt3.txt",
+    "bench/results/stage5c_recovery_manifest_20261207.json",
+    "bench/results/stage5c_security_eval_20261207T162920Z.jsonl",
+    "bench/results/stage5c_security_eval_20261207T163356409397Z.jsonl",
+    "bench/results/stage5c_security_eval_20261207T163419795298Z.jsonl",
+    "bench/results/stage5c_security_eval_20261207T163737867835Z.jsonl",
+    "bench/results/stage5c_security_eval_20261207T164113409772Z.jsonl",
+    "bench/results/stage5c_security_eval_20261207T164230458429Z.jsonl",
+    "bench/results/stage5c_security_manifest_20261207T161245Z.json",
+    "bench/results/stage5c_security_manifest_20261207T162920Z.json",
+    "bench/results/stage5c_security_manifest_20261207T163356409397Z.json",
+    "bench/results/stage5c_security_manifest_20261207T163419795298Z.json",
+    "bench/results/stage5c_security_manifest_20261207T163737867835Z.json",
+    "bench/results/stage5c_security_manifest_20261207T164113409772Z.json",
+    "bench/results/stage5c_security_manifest_20261207T164230458429Z.json",
+    "bench/results/stage5c_security_tests.txt",
+    "bench/results/stage5c_stress_live_20261207T163419795298Z.jsonl",
+    "bench/results/stage5c_stress_live_20261207T163737867835Z.jsonl",
+    "bench/results/stage5c_stress_live_20261207T164230458429Z.jsonl",
+    "bench/results/stage5c_stress_manifest_20261207T161245Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T162920Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T163356409397Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T163419795298Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T163737867835Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T164113409772Z.json",
+    "bench/results/stage5c_stress_manifest_20261207T164230458429Z.json",
+    "bench/results/stage5c_stress_offline_20261207T162920Z.jsonl",
+    "bench/results/stage5c_stress_offline_20261207T163356409397Z.jsonl",
+    "bench/results/stage5c_stress_offline_20261207T163419795298Z.jsonl",
+    "bench/results/stage5c_stress_offline_20261207T163737867835Z.jsonl",
+    "bench/results/stage5c_stress_offline_20261207T164113409772Z.jsonl",
+    "bench/results/stage5c_stress_offline_20261207T164230458429Z.jsonl",
+    "bench/results/stage5c_summary_20261207T162920Z.json",
+    "bench/results/stage5c_summary_20261207T163356409397Z.json",
+    "bench/results/stage5c_summary_20261207T163419795298Z.json",
+    "bench/results/stage5c_summary_20261207T163737867835Z.json",
+    "bench/results/stage5c_summary_20261207T164113409772Z.json",
+    "bench/results/stage5c_summary_20261207T164230458429Z.json",
+    "bench/runner/run_stage5c_audit_probes.py",
+    "bench/runner/run_stage5c_stress_and_security.py",
+    "docs/LEDGER.md",
+    "docs/STAGE_5C_REPORT.md",
+    "docs/THREAT_MODEL.md",
+    "docs/adr/0024-stage5c-security-boundaries-and-evidence.md",
+    "scripts/recompute_stage5c.py",
+    "scripts/verify_evidence.py",
+    "src/switchboard/cli.py",
+    "src/switchboard/executors/retrieval.py",
+    "src/switchboard/policy/__init__.py",
+    "src/switchboard/policy/gateway.py",
+    "src/switchboard/runtime/pipeline.py",
+    "src/switchboard/runtime/w1_workflow.py",
+    "src/switchboard/storage/sqlite.py",
+    "src/switchboard/validators/context_packer.py",
+    "src/switchboard/validators/json_parser.py",
+    "tests/router/test_cost_model.py",
+    "tests/security/test_stage5c_adversarial.py"
+  ],
+  "ci_failure_log": "bench/results/stage5c_ci_actual_log.txt",
+  "ci_job_id": 146718591364,
+  "ci_root_cause": "Historical evidence assertion expected CRLF bytes; hosted Linux checked out LF.",
+  "ci_run_id": 47845076042,
+  "commit_or_push_performed": false,
+  "created_utc": "2026-12-07T16:53:03.644273+00:00",
+  "diagnostic_runs_not_pooled": [
+    {
+      "primary": false,
+      "security_rows": 26,
+      "stress_live": 0,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T162920Z.json"
+    },
+    {
+      "primary": false,
+      "security_rows": 26,
+      "stress_live": 0,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T163356409397Z.json"
+    },
+    {
+      "primary": false,
+      "security_rows": 32,
+      "stress_live": 6,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T163419795298Z.json"
+    },
+    {
+      "primary": false,
+      "security_rows": 32,
+      "stress_live": 6,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T163737867835Z.json"
+    },
+    {
+      "primary": false,
+      "security_rows": 26,
+      "stress_live": 0,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T164113409772Z.json"
+    },
+    {
+      "primary": true,
+      "security_rows": 32,
+      "stress_live": 6,
+      "stress_offline": 49,
+      "summary": "bench/results/stage5c_summary_20261207T164230458429Z.json"
+    }
+  ],
+  "git_status_before_manifest": "M .github/workflows/ci.yml\n M .gitignore\n M docs/LEDGER.md\n M scripts/verify_evidence.py\n M src/switchboard/cli.py\n M src/switchboard/executors/retrieval.py\n M src/switchboard/runtime/pipeline.py\n M src/switchboard/runtime/w1_workflow.py\n M src/switchboard/storage/sqlite.py\n M src/switchboard/validators/context_packer.py\n M src/switchboard/validators/json_parser.py\n M tests/router/test_cost_model.py\n?? .gitattributes\n?? bench/results/stage5c_audit_20261207T163543013271Z.jsonl\n?? bench/results/stage5c_audit_20261207T163543013271Z.manifest.json\n?? bench/results/stage5c_audit_20261207T164132002520Z.jsonl\n?? bench/results/stage5c_audit_20261207T164132002520Z.manifest.json\n?? bench/results/stage5c_ci_actual_log.txt\n?? bench/results/stage5c_ci_annotations_recovery.json\n?? bench/results/stage5c_ci_jobs_recovery.json\n?? bench/results/stage5c_ci_log_access_denied.json\n?? bench/results/stage5c_ci_run_logs_recovery.zip\n?? bench/results/stage5c_ci_runs_recovery.json\n?? bench/results/stage5c_ci_test_log_recovery.txt\n?? bench/results/stage5c_gates_20261207T164549325755Z.json\n?? bench/results/stage5c_gates_20261207T165124421131Z.json\n?? bench/results/stage5c_pytest_recovery.txt\n?? bench/results/stage5c_recomputed_20261207T164230458429Z.json\n?? bench/results/stage5c_recomputed_provisional.json\n?? bench/results/stage5c_recovery_final_offline.txt\n?? bench/results/stage5c_recovery_live_attempt1.txt\n?? bench/results/stage5c_recovery_live_attempt2.txt\n?? bench/results/stage5c_recovery_live_attempt3.txt\n?? bench/results/stage5c_security_eval_20261207T162920Z.jsonl\n?? bench/results/stage5c_security_eval_20261207T163356409397Z.jsonl\n?? bench/results/stage5c_security_eval_20261207T163419795298Z.jsonl\n?? bench/results/stage5c_security_eval_20261207T163737867835Z.jsonl\n?? bench/results/stage5c_security_eval_20261207T164113409772Z.jsonl\n?? bench/results/stage5c_security_eval_20261207T164230458429Z.jsonl\n?? bench/results/stage5c_security_manifest_20261207T161245Z.json\n?? bench/results/stage5c_security_manifest_20261207T162920Z.json\n?? bench/results/stage5c_security_manifest_20261207T163356409397Z.json\n?? bench/results/stage5c_security_manifest_20261207T163419795298Z.json\n?? bench/results/stage5c_security_manifest_20261207T163737867835Z.json\n?? bench/results/stage5c_security_manifest_20261207T164113409772Z.json\n?? bench/results/stage5c_security_manifest_20261207T164230458429Z.json\n?? bench/results/stage5c_security_tests.txt\n?? bench/results/stage5c_stress_live_20261207T163419795298Z.jsonl\n?? bench/results/stage5c_stress_live_20261207T163737867835Z.jsonl\n?? bench/results/stage5c_stress_live_20261207T164230458429Z.jsonl\n?? bench/results/stage5c_stress_manifest_20261207T161245Z.json\n?? bench/results/stage5c_stress_manifest_20261207T162920Z.json\n?? bench/results/stage5c_stress_manifest_20261207T163356409397Z.json\n?? bench/results/stage5c_stress_manifest_20261207T163419795298Z.json\n?? bench/results/stage5c_stress_manifest_20261207T163737867835Z.json\n?? bench/results/stage5c_stress_manifest_20261207T164113409772Z.json\n?? bench/results/stage5c_stress_manifest_20261207T164230458429Z.json\n?? bench/results/stage5c_stress_offline_20261207T162920Z.jsonl\n?? bench/results/stage5c_stress_offline_20261207T163356409397Z.jsonl\n?? bench/results/stage5c_stress_offline_20261207T163419795298Z.jsonl\n?? bench/results/stage5c_stress_offline_20261207T163737867835Z.jsonl\n?? bench/results/stage5c_stress_offline_20261207T164113409772Z.jsonl\n?? bench/results/stage5c_stress_offline_20261207T164230458429Z.jsonl\n?? bench/results/stage5c_summary_20261207T162920Z.json\n?? bench/results/stage5c_summary_20261207T163356409397Z.json\n?? bench/results/stage5c_summary_20261207T163419795298Z.json\n?? bench/results/stage5c_summary_20261207T163737867835Z.json\n?? bench/results/stage5c_summary_20261207T164113409772Z.json\n?? bench/results/stage5c_summary_20261207T164230458429Z.json\n?? bench/runner/run_stage5c_audit_probes.py\n?? bench/runner/run_stage5c_stress_and_security.py\n?? docs/STAGE_5C_REPORT.md\n?? docs/THREAT_MODEL.md\n?? docs/adr/0024-stage5c-security-boundaries-and-evidence.md\n?? scripts/recompute_stage5c.py\n?? src/switchboard/policy/__init__.py\n?? src/switchboard/policy/gateway.py\n?? tests/security/test_stage5c_adversarial.py",
+  "head": "4afd5305bdf992da6b50bdb41366f0511a0f7a1a",
+  "hosted_patch_verification": "Pending: work remains uncommitted and unpushed as requested.",
+  "local_runtime_db_directory": ".tmp/stage5c_20261207T164230458429Z",
+  "original_exit_code": 1,
+  "original_exit_root_cause": "Unverified: original traceback was not recovered.",
+  "original_interrupted_manifests": {
+    "bench/results/stage5c_security_manifest_20261207T161245Z.json": {
+      "bytes": 5091,
+      "sha256": "74a20f8dd52c1205bb9b5758156aabacaf53f35bacbcc9bc05f3b5a646badb63"
+    },
+    "bench/results/stage5c_stress_manifest_20261207T161245Z.json": {
+      "bytes": 1185,
+      "sha256": "03c226a9e5b3fe66ed3c373afcbe395f97beaccab74d4e85b849627740d8c48e"
+    }
+  },
+  "primary_audit": "bench/results/stage5c_audit_20261207T164132002520Z.jsonl",
+  "primary_recomputed": "bench/results/stage5c_recomputed_20261207T164230458429Z.json",
+  "primary_summary": "bench/results/stage5c_summary_20261207T164230458429Z.json",
+  "quality_gate_evidence": "bench/results/stage5c_gates_20261207T165124421131Z.json",
+  "quality_gate_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remote_master_verified_sha": "4afd5305bdf992da6b50bdb41366f0511a0f7a1a",
+  "remote_url": "https://github.com/pratik-tarmale/switchboard.git",
+  "runtime": {
+    "packages": {
+      "httpx": "0.29.0",
+      "mypy": "2.4.1",
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.16 (main, Dec  1 2026, 16:01:46) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "sampling_limits": [
+    "Resource peaks are sampled lower bounds.",
+    "System GPU/RAM include other applications.",
+    "Brief offline test overlap affects live timing isolation.",
+    "No long-duration leak or persistent worker growth inference."
+  ],
+  "self_hash_note": "This manifest lists itself but does not self-hash.",
+  "source_snapshot_note": "Source hashes describe the final review working tree; diagnostic runs used the versions documented in the report.",
+  "stage6_started": false,
+  "upstream": "origin/master",
+  "upstream_sha": "4afd5305bdf992da6b50bdb41366f0511a0f7a1a",
+  "user_timezone": "Asia/Calcutta",
+  "uv_lock_sha256": "1792645a8a888ed62c61f19a1800398fd99a1f59694a0979fdcafd4f32096ad9"
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "command": [
+      "C:/Users/tarma/.local/bin/uv.exe",
+      "sync",
+      "--locked",
+      "--offline",
+      "--cache-dir",
+      "C:\\switchboard\\.uv-cache"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.0920308000058867,
+    "stdout": "",
+    "stderr": "Resolved 24 packages in 15ms\nChecked 24 packages in 5ms\n"
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.11881990000256337,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "--no-cache",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.10948319999442901,
+    "stdout": "121 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir",
+      "C:\\switchboard\\.tmp\\mypy-20261207T164549325755Z",
+      "src"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 2.351631300000008,
+    "stdout": "Success: no issues found in 39 source files\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "-rs",
+      "--basetemp",
+      "C:\\switchboard\\.tmp\\pytest-20261207T164549325755Z"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 18.921973899996374,
+    "stdout": "...........sss.......................................................... [ 25%]\n........................................................................ [ 51%]\n........................................................................ [ 76%]\n.................................................................        [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\n278 passed, 3 skipped in 18.36s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "scripts/verify_evidence.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 2.2523211000079755,
+    "stdout": "PASS: 18 SHA-256 entries; 39 HEAD blobs; 219 files scanned, no credential-pattern matches\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-c",
+      "core.safecrlf=false",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.03614710000692867,
+    "stdout": "",
+    "stderr": ""
+  }
+]

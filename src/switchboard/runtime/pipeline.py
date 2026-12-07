@@ -32,6 +32,7 @@ from switchboard.planner import (
     build_w1_workflow,
     build_w2_workflow,
 )
+from switchboard.policy import evaluate_query_policy
 from switchboard.router.contracts import StepRouter
 from switchboard.runtime._telemetry import collect_step_telemetry
 from switchboard.runtime.state_machine import (
@@ -226,8 +227,23 @@ class SwitchboardWorkflowRunner:
         checkpoint_store: SQLiteCheckpointStore | None = None,
         resume: bool = False,
         on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None = None,
+        enforce_policy_gateway: bool = True,
     ) -> WorkflowExecutionState:
         """Execute ``W1`` or ``W2`` sequentially under fixed tier or routing strategy."""
+        effective_policy_allowed = policy_allowed
+        effective_refusal_reason = refusal_reason
+        effective_query = query
+        if enforce_policy_gateway:
+            decision = evaluate_query_policy(
+                query,
+                caller_policy_allowed=policy_allowed,
+                caller_refusal_reason=refusal_reason,
+            )
+            effective_policy_allowed = decision.allowed
+            if not decision.allowed:
+                effective_refusal_reason = decision.reason
+                sanitized_q = "".join(ch for ch in query[:4096] if ord(ch) >= 32 or ch in "\t\n\r")
+                effective_query = sanitized_q.strip()[:4096] or "[REFUSED_EMPTY_QUERY]"
         effective_strategy = (
             routing_strategy
             if routing_strategy is not None
@@ -236,11 +252,11 @@ class SwitchboardWorkflowRunner:
         wf_input = WorkflowInput(
             run_id=run_id,
             workflow_kind=self._profile.workflow_kind,
-            query=query,
+            query=effective_query,
             routing_strategy=effective_strategy,
             fixed_model_tier=fixed_model_tier,
-            policy_allowed=policy_allowed,
-            refusal_reason=refusal_reason,
+            policy_allowed=effective_policy_allowed,
+            refusal_reason=effective_refusal_reason,
             max_total_steps=(
                 self._profile.default_max_steps if max_total_steps is None else max_total_steps
             ),
@@ -446,6 +462,7 @@ def execute_workflow(
     checkpoint_store: SQLiteCheckpointStore | None = None,
     resume: bool = False,
     on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None = None,
+    enforce_policy_gateway: bool = True,
 ) -> tuple[WorkflowExecutionState, dict[str, Any]]:
     """Unified single entry point to run and summarize either W1 or W2."""
     runner = SwitchboardWorkflowRunner(
@@ -474,6 +491,7 @@ def execute_workflow(
         checkpoint_store=checkpoint_store,
         resume=resume,
         on_checkpoint_saved=on_checkpoint_saved,
+        enforce_policy_gateway=enforce_policy_gateway,
     )
     summary = summarize_workflow_run(
         state,

@@ -262,7 +262,9 @@ class SQLiteCheckpointStore:
         *,
         synchronous_mode: Literal["FULL", "NORMAL"] = "FULL",
     ) -> None:
-        self._db_path = Path(db_path)
+        # All workers must derive the same lock filename for a symlink/relative
+        # alias of a database, as well as the same in-process claim key.
+        self._db_path = Path(db_path).resolve()
         self._synchronous_mode: Literal["FULL", "NORMAL"] = synchronous_mode
         self._db_path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize_schema()
