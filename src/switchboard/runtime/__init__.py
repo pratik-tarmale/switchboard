@@ -1,5 +1,11 @@
 """Sequential workflow state machine and unified Stage 2 pipeline runners."""
 
+from switchboard.runtime.fault_injection import (
+    FaultInjectingExecutor,
+    FaultKind,
+    FaultSpec,
+    build_checkpoint_fault_hook,
+)
 from switchboard.runtime.pipeline import (
     WORKFLOW_PROFILES,
     SwitchboardWorkflowRunner,
@@ -31,6 +37,9 @@ from switchboard.runtime.w1_workflow import (
 from switchboard.runtime.w2_workflow import W2ToolRunner
 
 __all__ = [
+    "FaultInjectingExecutor",
+    "FaultKind",
+    "FaultSpec",
     "PromptBuilder",
     "SequentialWorkflowRuntime",
     "StepValidationResult",
@@ -45,6 +54,7 @@ __all__ = [
     "W2WorkflowRunner",
     "WORKFLOW_PROFILES",
     "WorkflowProfile",
+    "build_checkpoint_fault_hook",
     "build_w1_prompt_builder",
     "build_w2_prompt_builder",
     "build_workflow_prompt_builder",

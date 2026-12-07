@@ -32,6 +32,12 @@ from switchboard.router import (
     load_quality_calibrations,
     stage0_p1_timings,
 )
+from switchboard.runtime.fault_injection import (
+    FaultInjectingExecutor,
+    FaultKind,
+    FaultSpec,
+    build_checkpoint_fault_hook,
+)
 from switchboard.runtime.pipeline import execute_workflow
 from switchboard.storage import CheckpointError, SQLiteCheckpointStore
 
@@ -172,6 +178,28 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Resume a workflow checkpoint from --checkpoint-db without repeating completed steps.",
     )
+    run_cmd.add_argument(
+        "--fault-inject",
+        default=FaultKind.NONE.value,
+        choices=[fk.value for fk in FaultKind],
+        help="Opt-in deterministic fault injection mode (default: none).",
+    )
+    run_cmd.add_argument(
+        "--fault-step",
+        default=None,
+        help="Target step_id for opt-in fault injection.",
+    )
+    run_cmd.add_argument(
+        "--fault-attempt",
+        type=int,
+        default=1,
+        help="Target attempt number (1..3) for opt-in fault injection (default: 1).",
+    )
+    run_cmd.add_argument(
+        "--emit-checkpoint-events",
+        action="store_true",
+        help="Emit stderr checkpoint commit markers for external subprocess testing.",
+    )
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
     run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
@@ -253,6 +281,18 @@ def main(
 
     if args.resume and not args.checkpoint_db:
         parser.error("--resume requires --checkpoint-db.")
+    fault_kind = FaultKind(args.fault_inject)
+    if fault_kind == FaultKind.KILL_AFTER_COMMIT and not args.checkpoint_db:
+        parser.error("--fault-inject kill_after_commit requires --checkpoint-db.")
+    try:
+        fault_spec = FaultSpec(
+            fault_kind=fault_kind,
+            target_step_id=args.fault_step,
+            target_attempt_number=args.fault_attempt,
+        )
+    except ValidationError as exc:
+        parser.error(f"Invalid fault injection configuration: {exc}")
+
     checkpoint_store: SQLiteCheckpointStore | None = None
     if args.checkpoint_db is not None:
         try:
@@ -260,13 +300,24 @@ def main(
         except CheckpointError as exc:
             parser.error(f"Invalid --checkpoint-db: {exc}")
 
+    wrapped_executor: InferenceExecutor = (
+        FaultInjectingExecutor(executor, fault_spec)
+        if fault_spec.fault_kind
+        in (FaultKind.MALFORMED_JSON, FaultKind.MODEL_UNAVAILABLE, FaultKind.TIMEOUT)
+        else executor
+    )
+    fault_hook = build_checkpoint_fault_hook(
+        fault_spec,
+        emit_stderr_events=bool(args.emit_checkpoint_events),
+    )
+
     try:
         state, summary = execute_workflow(
             workflow_kind=WorkflowKind(args.workflow),
             run_id=args.run_id,
             query=args.query,
             config=config,
-            llm_executor=executor,
+            llm_executor=wrapped_executor,
             retriever=retriever,
             fixed_model_tier=fixed_tier,
             routing_strategy=routing_strategy,
@@ -282,6 +333,7 @@ def main(
             expected_amount=args.expected_amount,
             checkpoint_store=checkpoint_store,
             resume=bool(args.resume),
+            on_checkpoint_saved=fault_hook,
         )
     except CheckpointError as exc:
         parser.error(f"Checkpoint recovery error: {exc}")

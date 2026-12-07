@@ -50,3 +50,4 @@ chroma_db/
 *.db-shm
 *.sqlite
 *.sqlite3
+*.run.lock

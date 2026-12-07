@@ -1,0 +1,293 @@
+{
+  "aggregates": {
+    "live_ollama:fault1_malformed_json_escalation": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 8061.317,
+      "mean_wall_ms": 8061.317,
+      "output_matches_count": 1,
+      "recovered_count": 0,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault1_malformed_json_escalation",
+      "total_eval_tokens": 388,
+      "total_prompt_tokens": 2298
+    },
+    "live_ollama:fault2_checkpoint_resume": {
+      "avoided_inference_calls_total": 2,
+      "avoided_tokens_estimate_total": 1180,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 2475.319,
+      "mean_wall_ms": 2934.747,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_checkpoint_resume",
+      "total_eval_tokens": 314,
+      "total_prompt_tokens": 2166
+    },
+    "live_ollama:fault2_restart_from_scratch": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 2924.421,
+      "mean_wall_ms": 3999.934,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 4,
+      "runs": 2,
+      "scenario_group": "fault2_restart_from_scratch",
+      "total_eval_tokens": 476,
+      "total_prompt_tokens": 3188
+    },
+    "live_ollama:fault2_uninterrupted_no_ckpt": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 1,
+      "mean_recovery_wall_ms": 5564.392,
+      "mean_wall_ms": 5564.392,
+      "output_matches_count": 2,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_uninterrupted_no_ckpt",
+      "total_eval_tokens": 188,
+      "total_prompt_tokens": 1164
+    },
+    "live_ollama:fault2_uninterrupted_with_ckpt": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [
+        -7807.349,
+        2969.492
+      ],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 3145.464,
+      "mean_wall_ms": 3145.464,
+      "output_matches_count": 1,
+      "recovered_count": 2,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_uninterrupted_with_ckpt",
+      "total_eval_tokens": 318,
+      "total_prompt_tokens": 2166
+    },
+    "live_ollama:fault3_model_unavailable": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 1,
+      "mean_recovery_wall_ms": 18.274,
+      "mean_wall_ms": 18.274,
+      "output_matches_count": 0,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault3_model_unavailable",
+      "total_eval_tokens": 0,
+      "total_prompt_tokens": 0
+    },
+    "live_ollama:fault3_timeout": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "live_ollama",
+      "failed_expected_count": 1,
+      "mean_recovery_wall_ms": 28.599,
+      "mean_wall_ms": 28.599,
+      "output_matches_count": 0,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault3_timeout",
+      "total_eval_tokens": 0,
+      "total_prompt_tokens": 0
+    },
+    "offline_mock:fault1_malformed_json_escalation": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 54.083,
+      "mean_wall_ms": 54.083,
+      "output_matches_count": 1,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault1_malformed_json_escalation",
+      "total_eval_tokens": 192,
+      "total_prompt_tokens": 384
+    },
+    "offline_mock:fault2_checkpoint_resume": {
+      "avoided_inference_calls_total": 2,
+      "avoided_tokens_estimate_total": 384,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 488.398,
+      "mean_wall_ms": 35.117,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_checkpoint_resume",
+      "total_eval_tokens": 256,
+      "total_prompt_tokens": 512
+    },
+    "offline_mock:fault2_restart_from_scratch": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 1.923,
+      "mean_wall_ms": 15.561,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 4,
+      "runs": 2,
+      "scenario_group": "fault2_restart_from_scratch",
+      "total_eval_tokens": 384,
+      "total_prompt_tokens": 768
+    },
+    "offline_mock:fault2_uninterrupted_no_ckpt": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 2.58,
+      "mean_wall_ms": 2.58,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_uninterrupted_no_ckpt",
+      "total_eval_tokens": 256,
+      "total_prompt_tokens": 512
+    },
+    "offline_mock:fault2_uninterrupted_with_ckpt": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [
+        39.701,
+        28.454
+      ],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 0,
+      "mean_recovery_wall_ms": 36.657,
+      "mean_wall_ms": 36.657,
+      "output_matches_count": 2,
+      "recovered_count": 2,
+      "repeated_steps_total": 0,
+      "runs": 2,
+      "scenario_group": "fault2_uninterrupted_with_ckpt",
+      "total_eval_tokens": 256,
+      "total_prompt_tokens": 512
+    },
+    "offline_mock:fault3_model_unavailable": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 1,
+      "mean_recovery_wall_ms": 14.835,
+      "mean_wall_ms": 14.835,
+      "output_matches_count": 0,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault3_model_unavailable",
+      "total_eval_tokens": 0,
+      "total_prompt_tokens": 0
+    },
+    "offline_mock:fault3_timeout": {
+      "avoided_inference_calls_total": 0,
+      "avoided_tokens_estimate_total": 0,
+      "checkpoint_overhead_ms_values": [],
+      "exec_mode": "offline_mock",
+      "failed_expected_count": 1,
+      "mean_recovery_wall_ms": 13.155,
+      "mean_wall_ms": 13.155,
+      "output_matches_count": 0,
+      "recovered_count": 1,
+      "repeated_steps_total": 0,
+      "runs": 1,
+      "scenario_group": "fault3_timeout",
+      "total_eval_tokens": 0,
+      "total_prompt_tokens": 0
+    }
+  },
+  "created_utc": "2026-12-07T13:43:40Z",
+  "live_jsonl": "bench/results/stage5b_live_faults_20261207T134245Z.jsonl",
+  "offline_jsonl": "bench/results/stage5b_offline_faults_20261207T134245Z.jsonl",
+  "post_run_approved_residents": [],
+  "postflight": {
+    "final_cleanup": {
+      "after_resident": [],
+      "before_resident": [
+        "qwen2.5:7b-instruct-q4_K_M",
+        "qwen2.5:1.5b-instruct-q4_K_M"
+      ],
+      "cleanup_ms": 445.946,
+      "unloaded_approved": [
+        "qwen2.5:1.5b-instruct-q4_K_M",
+        "qwen2.5:7b-instruct-q4_K_M"
+      ],
+      "unrelated_preserved": []
+    },
+    "gpu_vram": {
+      "error": null,
+      "free_mib": 7669,
+      "probe_wall_ns": 44461400,
+      "total_mib": 8188,
+      "used_mib": 288
+    },
+    "host_ram": {
+      "avail_bytes": 3902672896,
+      "error": null,
+      "memory_load_pct": 76,
+      "probe_wall_ns": 34300,
+      "total_bytes": 16890322944
+    }
+  },
+  "preflight": {
+    "gpu_vram": {
+      "error": null,
+      "free_mib": 7724,
+      "probe_wall_ns": 67183300,
+      "total_mib": 8188,
+      "used_mib": 233
+    },
+    "host_ram": {
+      "avail_bytes": 3649314816,
+      "error": null,
+      "memory_load_pct": 78,
+      "probe_wall_ns": 89800,
+      "total_bytes": 16890322944
+    },
+    "initial_cleanup": {
+      "after_resident": [],
+      "before_resident": [],
+      "cleanup_ms": 16.952,
+      "unloaded_approved": [],
+      "unrelated_preserved": []
+    }
+  },
+  "stage": "5B",
+  "total_live_records": 11,
+  "total_offline_records": 11
+}
