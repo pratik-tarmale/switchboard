@@ -219,6 +219,8 @@ class SwitchboardWorkflowRunner:
         max_total_steps: int | None = None,
         max_total_attempts: int | None = None,
         max_escalations: int | None = None,
+        max_total_latency_ms: float | None = None,
+        reserved_latency_ms: float | None = None,
     ) -> WorkflowExecutionState:
         """Execute ``W1`` or ``W2`` sequentially under fixed tier or routing strategy."""
         effective_strategy = (
@@ -243,6 +245,10 @@ class SwitchboardWorkflowRunner:
                 else max_total_attempts
             ),
             max_escalations=(MAX_WORKFLOW_STEPS if max_escalations is None else max_escalations),
+            max_total_latency_ms=(
+                120_000.0 if max_total_latency_ms is None else max_total_latency_ms
+            ),
+            reserved_latency_ms=(0.0 if reserved_latency_ms is None else reserved_latency_ms),
         )
         return self._runtime.run(self._workflow, wf_input)
 
@@ -268,6 +274,12 @@ def summarize_workflow_run(
         for step_id in state.execution_order
         for attempt in state.step_states[step_id].attempts
         if attempt.routing_decision is not None
+    ]
+    cost_selections = [
+        attempt.cost_summary
+        for step_id in state.execution_order
+        for attempt in state.step_states[step_id].attempts
+        if attempt.cost_summary is not None
     ]
     total_resource_guard_ns = 0
     total_eviction_ns = 0
@@ -320,6 +332,7 @@ def summarize_workflow_run(
         "eviction_count": eviction_count,
         "cold_load_count": cold_load_count,
         "routing_decisions": routing_decisions,
+        "cost_selections": cost_selections,
         "total_escalations": state.total_escalations,
         "total_attempts": sum(len(rec.attempts) for rec in state.step_states.values()),
         "total_steps_executed": state.total_steps_executed,
@@ -402,6 +415,8 @@ def execute_workflow(
     max_total_steps: int | None = None,
     max_total_attempts: int | None = None,
     max_escalations: int | None = None,
+    max_total_latency_ms: float | None = None,
+    reserved_latency_ms: float | None = None,
     top_k: int = DEFAULT_TOP_K,
     context_packer: ContextPacker | None = None,
     num_predict: int = 192,
@@ -430,6 +445,8 @@ def execute_workflow(
         max_total_steps=max_total_steps,
         max_total_attempts=max_total_attempts,
         max_escalations=max_escalations,
+        max_total_latency_ms=max_total_latency_ms,
+        reserved_latency_ms=reserved_latency_ms,
     )
     summary = summarize_workflow_run(
         state,

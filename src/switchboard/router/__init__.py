@@ -1,8 +1,9 @@
-"""Switchboard v3 Stage 3A routing contracts and Strategies A, B, and C."""
+"""Switchboard v3 routing contracts, cost model, features, and Strategies A-E."""
 
 from switchboard.router.contracts import (
     ESCALATION_ELIGIBLE_CATEGORIES,
     REQUIRED_LLM_STEP_KINDS,
+    RoutingBudget,
     RoutingContext,
     RoutingDecision,
     RoutingStrategyId,
@@ -10,28 +11,71 @@ from switchboard.router.contracts import (
     StaticRuleSpec,
     StepRouter,
 )
+from switchboard.router.cost_model import (
+    AdaptiveCostModel,
+    CostPolicy,
+    CostSelection,
+    LatencyBreakdown,
+    ProbabilityEstimate,
+    QualityCalibration,
+    RequestCostEstimate,
+    TierCostEstimate,
+    TimingCalibration,
+    stage0_p1_timings,
+)
+from switchboard.router.features import (
+    DEFAULT_SCHEMA_FIELD_COUNTS,
+    RoutingFeatures,
+    StepComplexity,
+    extract_routing_features,
+    extract_step_routing_features,
+    schema_field_count_for_step,
+)
 from switchboard.router.strategies import (
     DEFAULT_STATIC_STEP_RULES,
+    AdaptiveRoutingEvaluation,
+    AdaptiveStepRouter,
     CascadeRouter,
     FixedLargeRouter,
     FixedSmallRouter,
     StaticRuleRouter,
     build_router,
+    observe_approved_residency,
 )
 
 __all__ = [
+    "AdaptiveCostModel",
+    "AdaptiveRoutingEvaluation",
+    "AdaptiveStepRouter",
     "CascadeRouter",
+    "CostPolicy",
+    "CostSelection",
+    "DEFAULT_SCHEMA_FIELD_COUNTS",
     "DEFAULT_STATIC_STEP_RULES",
     "ESCALATION_ELIGIBLE_CATEGORIES",
     "FixedLargeRouter",
     "FixedSmallRouter",
+    "LatencyBreakdown",
+    "ProbabilityEstimate",
+    "QualityCalibration",
     "REQUIRED_LLM_STEP_KINDS",
+    "RequestCostEstimate",
+    "RoutingBudget",
     "RoutingContext",
     "RoutingDecision",
+    "RoutingFeatures",
     "RoutingStrategyId",
     "StaticRuleRouter",
     "StaticRuleSpec",
     "StaticRoutingRuleSet",
+    "StepComplexity",
     "StepRouter",
+    "TierCostEstimate",
+    "TimingCalibration",
     "build_router",
+    "extract_routing_features",
+    "extract_step_routing_features",
+    "observe_approved_residency",
+    "schema_field_count_for_step",
+    "stage0_p1_timings",
 ]

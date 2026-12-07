@@ -9,6 +9,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal, TextIO
 
+from pydantic import ValidationError
+
 from switchboard.config import (
     SwitchboardConfig,
     build_p1a_single_residency_config,
@@ -19,7 +21,13 @@ from switchboard.executors import OllamaExecutor, build_dev_corpus
 from switchboard.executors.base import InferenceExecutor
 from switchboard.executors.mock import MockExecutor, MockResponseSpec
 from switchboard.executors.retrieval import DeterministicBM25Retriever
-from switchboard.planner import WorkflowKind
+from switchboard.planner import MAX_WORKFLOW_STEPS, WorkflowKind
+from switchboard.router import (
+    AdaptiveCostModel,
+    AdaptiveStepRouter,
+    QualityCalibration,
+    stage0_p1_timings,
+)
 from switchboard.runtime.pipeline import execute_workflow
 
 _MOCK_DEV_RESPONSES: dict[str, MockResponseSpec] = {
@@ -93,8 +101,11 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument(
         "--strategy",
         default=None,
-        choices=["A", "B", "C", "D"],
-        help="Optional routing strategy (A=all-small, B=all-large, C=static, D=cascade).",
+        choices=["A", "B", "C", "D", "E"],
+        help=(
+            "Optional routing strategy "
+            "(A=all-small, B=all-large, C=static, D=cascade, E=adaptive residency-aware)."
+        ),
     )
     run_cmd.add_argument("--regime", default="P1-A", choices=["P1-A", "P1-B"])
     run_cmd.add_argument("--run-id", default="cli-run-1")
@@ -114,6 +125,17 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument("--max-steps", type=int, default=None)
     run_cmd.add_argument("--max-attempts", type=int, default=None)
     run_cmd.add_argument("--max-escalations", type=int, default=None)
+    run_cmd.add_argument(
+        "--max-latency-ms",
+        type=float,
+        default=None,
+        help="Maximum cumulative workflow latency budget in milliseconds.",
+    )
+    run_cmd.add_argument(
+        "--calibration-json",
+        default=None,
+        help="Optional JSON file containing QualityCalibration records for Strategy E.",
+    )
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
     run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
@@ -138,12 +160,33 @@ def main(
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.strategy is not None and args.tier is not None:
         parser.error("--strategy and --tier are mutually exclusive; specify one.")
+    if args.calibration_json is not None and args.strategy != "E":
+        parser.error("--calibration-json is only valid with --strategy E.")
 
     config = _build_config(args.regime)
     retriever = DeterministicBM25Retriever(build_dev_corpus())
     response_format: Literal["json"] | None = "json" if args.response_format == "json" else None
     routing_strategy = RoutingStrategyId(args.strategy) if args.strategy is not None else None
     fixed_tier = ModelTier(args.tier or "small") if routing_strategy is None else None
+    router: AdaptiveStepRouter | None = None
+    if args.calibration_json is not None:
+        try:
+            raw_cal = json.loads(Path(args.calibration_json).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            parser.error(f"Failed to read --calibration-json: {exc}")
+        if not isinstance(raw_cal, list):
+            parser.error("--calibration-json must contain a JSON array of calibration records.")
+        try:
+            calibrations = tuple(QualityCalibration.model_validate(item) for item in raw_cal)
+        except ValidationError as exc:
+            parser.error(f"Invalid record in --calibration-json: {exc}")
+        cost_model = AdaptiveCostModel(timings=stage0_p1_timings(), quality=calibrations)
+        router = AdaptiveStepRouter(
+            cost_model=cost_model,
+            max_escalations=(
+                MAX_WORKFLOW_STEPS if args.max_escalations is None else args.max_escalations
+            ),
+        )
 
     owned_ollama: OllamaExecutor | None = None
     executor: InferenceExecutor
@@ -165,11 +208,13 @@ def main(
             retriever=retriever,
             fixed_model_tier=fixed_tier,
             routing_strategy=routing_strategy,
+            router=router,
             policy_allowed=not args.deny_policy,
             refusal_reason=args.refusal_reason,
             max_total_steps=args.max_steps,
             max_total_attempts=args.max_attempts,
             max_escalations=args.max_escalations,
+            max_total_latency_ms=args.max_latency_ms,
             response_format=response_format,
             expected_amount=args.expected_amount,
         )

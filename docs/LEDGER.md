@@ -542,3 +542,27 @@
 - **Evidence and secrets:** `scripts/verify_evidence.py`: **18 original SHA-256 entries unchanged, 20 HEAD evidence/spec blobs unchanged, 112 files scanned with zero credential-pattern matches**. `git diff --check` exit 0. No historical result artifacts modified. Secret scanning covers explicit credential patterns, not every possible secret format.
 - **Supplemental Stage 3C audit:** Read-only `.venv/Scripts/python.exe -c` independently summed attempt-level telemetry over all 32 historical rows: **256 assertions passed** for attempts, prompt/eval tokens, evictions, cold loads, routing nanoseconds, resource and eviction overhead. Maximum differences from per-attempt rounding: **0.001 ms** for resource and eviction sums. Initial scratch audit raised `KeyError: 'attempts'` on an unexecuted step; using `step.get('attempts', [])` fixed the audit. This audit error is distinct from the original unlogged live runner attempt.
 - **Assumptions/limitations:** Quality calibration is intentionally empty by default; no invented rates or four-task tuning. Unknown quality returns `[0,1]` and cannot meet the default provisional 0.8 threshold. Resource checks use an explicitly assumed 100 ms/check because Stage 0 has no guard timings; `None` makes costs unavailable. Measured medians/output caps are predictions, not guaranteed deadlines or end-to-end benchmark numbers. Conditional escalation calibration must be distinct from unconditional LARGE accuracy; composed intervals are not joint CIs. Request costs are conditional full-plan costs with conservative fallback paths, not early-termination expectations. CPU-only P2, broader dev calibration, E/F adapters and final preregistration remain deferred. Original failed live runner command/cause remain unknown.
+
+---
+
+## Stage 4B Entries
+
+### Entry S4B-00 — Stage 4A Independent Audit, Path Fix & Separate Commit (`5fbdabc`)
+- **Date:** `2026-12-07` (IST)
+- **Commit:** `5fbdabc` on `master` (unpushed, atop `aadcda46a65510325a28d33efa6d7874cd8756a5`; `5 files changed, 1099 insertions(+)`)
+- **Audit Result:**
+  - Verified `router/features.py` & `router/cost_model.py` cost breakdowns, Wilson lower/upper uncertainty handling, conservative unknown residency (`None` -> `P1-A` switch/unload/dual-check overhead), conditional escalation calibration separation, cumulative budget protection, and zero label/ground-truth leakage (`extra="forbid"`).
+  - Fixed one working-directory portability defect in `tests/router/test_cost_model.py`: resolved `bench/results/stage0_summary.json` relative to repo root (`Path(__file__).resolve().parents[2]`) instead of `cwd`.
+  - Executed all 5 offline quality gates (`uv sync --locked --offline`: 24 packages; `ruff check`: clean; `ruff format --check`: 87 files; `mypy src`: 32 source files; `pytest`: **192 passed, 3 skipped in 0.60s**) and `scripts/verify_evidence.py` (`PASS: 18 SHA-256 entries; 20 HEAD blobs; 112 files scanned, zero credential matches`) before committing Stage 4A separately at `5fbdabc`.
+
+### Entry S4B-01 — Strategy E (`RoutingStrategyId.E`, `AdaptiveStepRouter`) Adaptive Residency-Aware Routing
+- **Date:** `2026-12-07` (IST)
+- **Commit:** Prepared atop `5fbdabc` for separate Stage 4B closure commit (no push).
+- **Changes:**
+  - Added `RoutingStrategyId.E`, per-run latency budgets (`max_total_latency_ms`, `reserved_latency_ms`), and `StepAttemptRecord.cost_summary` (`contracts.py`, `planner/contracts.py`, `router/contracts.py`).
+  - Added `DEFAULT_SCHEMA_FIELD_COUNTS`, `schema_field_count_for_step`, and `extract_step_routing_features(...)` in `router/features.py` plus shared `estimate_tokens(...)` in `runtime/_tokens.py` (reused cleanly by `ContextPacker` and runtime without circular imports).
+  - Implemented `observe_approved_residency(...)`, `AdaptiveRoutingEvaluation`, and `AdaptiveStepRouter` in `router/strategies.py` (and `build_router(..., cost_model=...)`), wired into `runtime/state_machine.py`, `runtime/_telemetry.py`, `runtime/pipeline.py`, and `cli.py` (`--strategy E`, `--max-latency-ms`, `--calibration-json`).
+  - Stage 4B audit fixes: extracted `_extract_preview_metadata(...)` clamping preview prompt tokens safely inside `HARDWARE_VALIDATED_MAX_CTX - output_cap - 64`, and added `probe_ns` residency-probe wall time into `RoutingDecision.routing_wall_ns` / `total_routing_wall_ns`.
+  - Added `docs/adr/0018-strategy-e-adaptive-residency-routing.md` and deterministic offline regression suite `tests/router/test_strategy_e_adaptive.py` (`+11` tests covering `P1-A`/`P1-B` residency switching, quality Wilson CI thresholds, conservative unknown residency & missing-calibration `ABSTAIN`, Attempt 1 & Attempt 2 budget halts, bounded escalation & non-escalatability, tamper detection, parity, CLI flags, prompt clamping, and `probe_ns` telemetry).
+- **Gates:** All 5 quality gates passed (`uv sync --locked --offline`: 24 packages; `ruff check`: clean; `ruff format --check`: 90 files formatted; `mypy src`: 33 source files; `pytest`: **203 passed, 3 skipped**) alongside `scripts/verify_evidence.py` (`PASS: 18 SHA-256 entries; 20 HEAD blobs; 115 files scanned, no credential-pattern matches`).
+- **Boundaries:** Prompts, retrieval, validators, generation settings, and `ResourceGuard` checks remain identical across `A–E`. Strategy `F`, learned routing, SQLite checkpointing, live Ollama runs, and held-out benchmark runs remain unimplemented and deferred.

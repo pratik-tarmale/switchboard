@@ -8,7 +8,7 @@ from collections import deque
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import Field, StrictBool, StrictInt, field_validator, model_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, field_validator, model_validator
 
 from switchboard.contracts import (
     ExecutionError,
@@ -320,6 +320,8 @@ class WorkflowInput(StrictContractModel):
         le=MAX_TOTAL_WORKFLOW_ATTEMPTS,
     )
     max_escalations: StrictInt = Field(default=MAX_WORKFLOW_STEPS, ge=0, le=MAX_WORKFLOW_STEPS)
+    max_total_latency_ms: StrictFloat = Field(default=120_000.0, gt=0.0, le=3_600_000.0)
+    reserved_latency_ms: StrictFloat = Field(default=0.0, ge=0.0, le=3_600_000.0)
 
     @model_validator(mode="after")
     def _validate_policy_and_routing(self) -> WorkflowInput:
@@ -338,7 +340,7 @@ class WorkflowInput(StrictContractModel):
                 raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
             object.__setattr__(self, "fixed_model_tier", ModelTier.LARGE)
         elif (
-            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D)
+            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D, RoutingStrategyId.E)
             and self.fixed_model_tier is not None
         ):
             raise ValueError(
@@ -418,6 +420,7 @@ class StepAttemptRecord(StrictContractModel):
     executor_kind: Literal["llm", "tool"]
     model_tag: str | None = None
     routing_decision: RoutingDecision | None = None
+    cost_summary: dict[str, Any] | None = None
     inference_result: InferenceResult | None = None
     output: StepOutputPayload | None = None
     validator_passed: StrictBool | None = None
@@ -432,7 +435,16 @@ class StepAttemptRecord(StrictContractModel):
         for cur, nxt in zip(self.state_history, self.state_history[1:], strict=False):
             validate_step_transition(cur, nxt)
         if self.executor_kind == "llm":
-            if self.model_tag is None:
+            routing_halted = (
+                self.model_tag is None
+                and self.final_state == StepLifecycleState.FAILED
+                and self.inference_result is None
+                and self.output is None
+                and self.routing_decision is None
+                and self.cost_summary is not None
+                and self.cost_summary.get("selected_tier") is None
+            )
+            if self.model_tag is None and not routing_halted:
                 raise ValueError("llm step attempt must record model_tag")
             if (
                 self.routing_decision is not None
@@ -449,6 +461,8 @@ class StepAttemptRecord(StrictContractModel):
                 raise ValueError("tool step attempt cannot record model_tag")
             if self.routing_decision is not None:
                 raise ValueError("tool step attempt cannot record routing_decision")
+            if self.cost_summary is not None:
+                raise ValueError("tool step attempt cannot record cost_summary")
             if self.inference_result is not None:
                 raise ValueError("tool step attempt cannot record inference_result")
         if self.final_state == StepLifecycleState.SUCCEEDED:
@@ -586,7 +600,7 @@ class WorkflowExecutionState(StrictContractModel):
             if self.fixed_model_tier != ModelTier.LARGE:
                 raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
         elif (
-            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D)
+            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D, RoutingStrategyId.E)
             and self.fixed_model_tier is not None
         ):
             raise ValueError(
@@ -596,17 +610,16 @@ class WorkflowExecutionState(StrictContractModel):
 
         recorded_routing_ns = 0
         observed_escalations = 0
+        allow_escalation = self.routing_strategy in (RoutingStrategyId.D, RoutingStrategyId.E)
         for rec in self.step_states.values():
             step_esc_count = sum(
                 1
                 for att in rec.attempts
                 if att.final_state == StepLifecycleState.ESCALATION_PENDING
             )
-            if self.routing_strategy != RoutingStrategyId.D and (
-                len(rec.attempts) > 1 or step_esc_count > 0
-            ):
+            if not allow_escalation and (len(rec.attempts) > 1 or step_esc_count > 0):
                 raise ValueError(
-                    "multiple attempts or ESCALATION_PENDING are allowed only under Strategy D"
+                    "multiple attempts or ESCALATION_PENDING are allowed only under Strategies D/E"
                 )
             if step_esc_count > 1 or len(rec.attempts) > 2:
                 raise ValueError(
@@ -624,9 +637,15 @@ class WorkflowExecutionState(StrictContractModel):
                     or first.routing_decision.selected_tier != ModelTier.SMALL
                 ):
                     raise ValueError(f"step '{rec.step_id}' initial cascade attempt must use SMALL")
-                if (
-                    second.routing_decision is None
-                    or second.routing_decision.selected_tier != ModelTier.LARGE
+                if second.routing_decision is not None:
+                    if second.routing_decision.selected_tier != ModelTier.LARGE:
+                        raise ValueError(f"step '{rec.step_id}' escalated attempt must use LARGE")
+                elif not (
+                    self.routing_strategy == RoutingStrategyId.E
+                    and second.final_state == StepLifecycleState.FAILED
+                    and second.model_tag is None
+                    and second.cost_summary is not None
+                    and second.cost_summary.get("selected_tier") is None
                 ):
                     raise ValueError(f"step '{rec.step_id}' escalated attempt must use LARGE")
             observed_escalations += step_esc_count
@@ -644,9 +663,17 @@ class WorkflowExecutionState(StrictContractModel):
                         )
                     recorded_routing_ns += attempt.routing_decision.routing_wall_ns
                 elif attempt.executor_kind == "llm" and self.routing_strategy is not None:
-                    raise ValueError(
-                        "LLM step attempt must record routing_decision when routing_strategy is set"
+                    is_e_halt = (
+                        self.routing_strategy == RoutingStrategyId.E
+                        and attempt.model_tag is None
+                        and attempt.cost_summary is not None
+                        and attempt.cost_summary.get("selected_tier") is None
                     )
+                    if not is_e_halt:
+                        raise ValueError(
+                            "LLM step attempt must record routing_decision when "
+                            "routing_strategy is set"
+                        )
         if self.total_escalations != observed_escalations:
             raise ValueError(
                 f"total_escalations ({self.total_escalations}) must match observed escalations "

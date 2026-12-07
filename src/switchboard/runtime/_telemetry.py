@@ -36,6 +36,7 @@ def collect_step_telemetry(
                     if attempt.routing_decision is not None
                     else None
                 ),
+                "cost_selection": attempt.cost_summary,
                 "duration_ms": round(attempt.duration_ns / 1_000_000, 3),
                 "validator_passed": attempt.validator_passed,
                 "validator_message": attempt.validator_message,
@@ -90,6 +91,7 @@ def collect_step_telemetry(
             "executor_kind": last_entry["executor_kind"],
             "model_tag": last_entry["model_tag"],
             "routing": last_entry["routing"],
+            "cost_selection": last_entry["cost_selection"],
             "duration_ms": round(total_step_duration_ns / 1_000_000, 3),
             "validator_passed": last_entry["validator_passed"],
             "validator_message": last_entry["validator_message"],

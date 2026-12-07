@@ -6,10 +6,10 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Protocol, runtime_checkable
 
-from pydantic import Field, StrictInt, field_validator, model_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, field_validator, model_validator
 
-from switchboard.config import SwitchboardConfig
-from switchboard.contracts import ModelTier, RoutingStrategyId, StrictContractModel
+from switchboard.config import HARDWARE_VALIDATED_MAX_CTX, SwitchboardConfig
+from switchboard.contracts import ModelTier, ResidencyRegime, RoutingStrategyId, StrictContractModel
 from switchboard.planner.contracts import (
     MAX_STEP_ATTEMPTS,
     RoutingDecision,
@@ -37,21 +37,41 @@ ESCALATION_ELIGIBLE_CATEGORIES: frozenset[str] = frozenset(
 )
 
 
+class RoutingBudget(StrictContractModel):
+    """Available budget includes this step; reserves protect later deterministic work."""
+
+    remaining_attempts: StrictInt = Field(ge=0, le=42)
+    remaining_escalations: StrictInt = Field(ge=0, le=6)
+    remaining_latency_ms: StrictFloat = Field(ge=0, le=3_600_000)
+    reserved_attempts: StrictInt = Field(default=0, ge=0, le=6)
+    reserved_latency_ms: StrictFloat = Field(default=0.0, ge=0, le=3_600_000)
+
+
 class RoutingContext(StrictContractModel):
-    """Trusted step metadata exposed to Stage 3A-3B routers (no labels or document text)."""
+    """Trusted step metadata exposed to Stage 3A-4B routers (no labels or document text)."""
 
     run_id: str = Field(min_length=1, max_length=64)
     workflow_kind: WorkflowKind
     step_id: str = Field(min_length=1, max_length=32)
     step_kind: StepKind
     attempt_number: StrictInt = Field(default=1, ge=1, le=MAX_STEP_ATTEMPTS)
-    prompt_token_estimate: StrictInt | None = Field(default=None, ge=0, le=32768)
+    prompt_token_estimate: StrictInt | None = Field(
+        default=None, ge=1, le=HARDWARE_VALIDATED_MAX_CTX
+    )
     escalated_from_tier: ModelTier | None = None
     previous_validation_failure_category: str | None = Field(
         default=None,
         min_length=1,
         max_length=64,
     )
+    output_token_cap: StrictInt | None = Field(default=None, ge=1, le=256)
+    evidence_count: StrictInt | None = Field(default=None, ge=0, le=32)
+    schema_field_count: StrictInt | None = Field(default=None, ge=1, le=64)
+    regime: ResidencyRegime | None = None
+    resident_tiers: tuple[ModelTier, ...] | None = None
+    residency_observed: StrictBool = False
+    budget: RoutingBudget | None = None
+    escalation_allowed: StrictBool | None = None
 
     @field_validator("step_kind")
     @classmethod
@@ -78,6 +98,13 @@ class RoutingContext(StrictContractModel):
                 f"category '{self.previous_validation_failure_category}' is not eligible for "
                 "cascade escalation"
             )
+        if not self.residency_observed and self.resident_tiers is not None:
+            raise ValueError("resident_tiers cannot be supplied when residency_observed=False")
+        if self.resident_tiers is not None:
+            if len(set(self.resident_tiers)) != len(self.resident_tiers):
+                raise ValueError("duplicate resident tiers")
+            if self.regime == ResidencyRegime.SINGLE_MODEL and len(self.resident_tiers) > 1:
+                raise ValueError("single-slot observation cannot contain two tiers")
         return self
 
 
@@ -139,6 +166,7 @@ class StepRouter(Protocol):
 __all__ = [
     "ESCALATION_ELIGIBLE_CATEGORIES",
     "REQUIRED_LLM_STEP_KINDS",
+    "RoutingBudget",
     "RoutingContext",
     "RoutingDecision",
     "RoutingStrategyId",

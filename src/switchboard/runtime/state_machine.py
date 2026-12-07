@@ -9,7 +9,7 @@ from typing import Any, Literal, Protocol
 
 from pydantic import Field, StrictBool
 
-from switchboard.config import SwitchboardConfig
+from switchboard.config import HARDWARE_VALIDATED_MAX_CTX, SwitchboardConfig
 from switchboard.contracts import (
     ExecutionError,
     ExecutionErrorKind,
@@ -43,10 +43,17 @@ from switchboard.planner.contracts import (
 )
 from switchboard.router.contracts import (
     ESCALATION_ELIGIBLE_CATEGORIES,
+    RoutingBudget,
     RoutingContext,
     StepRouter,
 )
-from switchboard.router.strategies import build_router
+from switchboard.router.features import schema_field_count_for_step
+from switchboard.router.strategies import (
+    AdaptiveStepRouter,
+    build_router,
+    observe_approved_residency,
+)
+from switchboard.runtime._tokens import estimate_tokens
 
 
 class StepValidationResult(StrictContractModel):
@@ -112,6 +119,15 @@ def default_prompt_builder(
             keep_alive="5m",
         ),
     )
+
+
+def _count_upstream_hits(upstream_outputs: dict[str, Any]) -> int:
+    for payload in upstream_outputs.values():
+        if isinstance(payload, dict) and payload.get("step_kind") == "retrieval":
+            data = payload.get("data")
+            if isinstance(data, dict) and isinstance(data.get("hits"), list):
+                return min(32, len(data["hits"]))
+    return 0
 
 
 def _resolve_failure_category(validation: StepValidationResult | None) -> str | None:
@@ -198,6 +214,32 @@ class SequentialWorkflowRuntime:
         self._prompt_builder = prompt_builder or default_prompt_builder
         self._router = router
 
+    def _extract_preview_metadata(
+        self,
+        step: WorkflowStepSpec,
+        step_input: StepInputPayload,
+    ) -> tuple[int | None, int | None, int]:
+        """Extract clamped prompt tokens, output cap, and packed evidence count."""
+        preview_prompt_tokens: int | None = None
+        preview_output_cap: int | None = None
+        evidence_count = _count_upstream_hits(step_input.upstream_outputs)
+        try:
+            preview_req = self._prompt_builder(step, step_input, self._config.small_model)
+        except Exception:
+            preview_req = None
+        if preview_req is not None:
+            preview_output_cap = min(256, preview_req.config.num_predict)
+            max_prompt_budget = max(1, HARDWARE_VALIDATED_MAX_CTX - preview_output_cap - 64)
+            preview_prompt_tokens = min(
+                max_prompt_budget,
+                preview_req.config.num_ctx,
+                estimate_tokens(preview_req.prompt),
+            )
+            packed_count = preview_req.prompt.count("[UNTRUSTED_EVIDENCE ")
+            if packed_count > 0:
+                evidence_count = min(32, packed_count)
+        return preview_prompt_tokens, preview_output_cap, evidence_count
+
     def _build_completed_state(
         self,
         *,
@@ -246,9 +288,9 @@ class SequentialWorkflowRuntime:
                     f"workflow_input.routing_strategy '{workflow_input.routing_strategy.value}'."
                 )
         elif workflow_input.routing_strategy is not None:
-            if workflow_input.routing_strategy == RoutingStrategyId.D:
+            if workflow_input.routing_strategy in (RoutingStrategyId.D, RoutingStrategyId.E):
                 active_router = build_router(
-                    RoutingStrategyId.D,
+                    workflow_input.routing_strategy,
                     max_escalations=workflow_input.max_escalations,
                 )
             else:
@@ -427,13 +469,69 @@ class SequentialWorkflowRuntime:
                 execution_error: ExecutionError | None = None
                 runtime_failure_message: str | None = None
                 routing_decision: RoutingDecision | None = None
+                cost_summary: dict[str, Any] | None = None
+                routing_halt_outcome: TaskTerminalOutcome | None = None
+                routing_halt_reason: str | None = None
                 executor_kind: Literal["llm", "tool"] = (
                     "llm" if is_llm_step_kind(step.kind) else "tool"
                 )
                 model_tag: str | None = None
 
                 if is_llm_step_kind(step.kind):
-                    if active_router is not None:
+                    if isinstance(active_router, AdaptiveStepRouter):
+                        preview_prompt_tokens, preview_output_cap, evidence_count = (
+                            self._extract_preview_metadata(step, step_input)
+                        )
+
+                        resident_tiers, residency_observed, probe_ns = observe_approved_residency(
+                            self._llm_executor, self._config
+                        )
+                        elapsed_ms = (perf_counter_ns() - run_start_ns) / 1_000_000
+                        remaining_latency_ms = max(
+                            0.0, workflow_input.max_total_latency_ms - elapsed_ms
+                        )
+                        step_budget_obj = RoutingBudget(
+                            remaining_attempts=max(0, attempt_budget - total_attempts_used),
+                            remaining_escalations=max(0, escalation_budget - total_escalations),
+                            remaining_latency_ms=remaining_latency_ms,
+                            reserved_attempts=remaining_steps_after,
+                            reserved_latency_ms=workflow_input.reserved_latency_ms,
+                        )
+                        routing_ctx = RoutingContext(
+                            run_id=workflow_input.run_id,
+                            workflow_kind=workflow.workflow_kind,
+                            step_id=step.step_id,
+                            step_kind=step.kind,
+                            attempt_number=attempt_number,
+                            prompt_token_estimate=preview_prompt_tokens,
+                            escalated_from_tier=escalated_from_tier,
+                            previous_validation_failure_category=prev_failure_category,
+                            output_token_cap=preview_output_cap,
+                            evidence_count=evidence_count,
+                            schema_field_count=schema_field_count_for_step(step.kind),
+                            regime=self._config.residency_regime,
+                            resident_tiers=resident_tiers,
+                            residency_observed=residency_observed,
+                            budget=step_budget_obj,
+                            escalation_allowed=active_router.allows_cascade_escalation,
+                        )
+                        eval_res = active_router.evaluate_step(routing_ctx, self._config)
+                        cost_summary = eval_res.cost_selection.model_dump(mode="json")
+                        if eval_res.decision is None:
+                            routing_halt_outcome = (
+                                eval_res.halt_outcome or TaskTerminalOutcome.FAILED
+                            )
+                            routing_halt_reason = (
+                                eval_res.halt_reason
+                                or "Strategy E halted without selecting a tier."
+                            )
+                        else:
+                            routing_decision = eval_res.decision.model_copy(
+                                update={
+                                    "routing_wall_ns": eval_res.decision.routing_wall_ns + probe_ns
+                                }
+                            )
+                    elif active_router is not None:
                         routing_ctx = RoutingContext(
                             run_id=workflow_input.run_id,
                             workflow_kind=workflow.workflow_kind,
@@ -444,6 +542,51 @@ class SequentialWorkflowRuntime:
                             previous_validation_failure_category=prev_failure_category,
                         )
                         routing_decision = active_router.select_model(routing_ctx, self._config)
+
+                    if routing_halt_outcome is not None:
+                        total_attempts_used += 1
+                        halt_state = _advance_history(history, StepLifecycleState.FAILED)
+                        assert routing_halt_reason is not None
+                        halt_attempt = StepAttemptRecord(
+                            attempt_number=attempt_number,
+                            state_history=tuple(history),
+                            final_state=halt_state,
+                            executor_kind=executor_kind,
+                            model_tag=None,
+                            routing_decision=None,
+                            cost_summary=cost_summary,
+                            inference_result=None,
+                            output=None,
+                            validator_passed=False,
+                            validator_message=routing_halt_reason,
+                            error=None,
+                            duration_ns=max(1, perf_counter_ns() - step_start_ns),
+                        )
+                        step_attempts.append(halt_attempt)
+                        step_records[step_id] = StepExecutionRecord(
+                            step_id=step.step_id,
+                            step_kind=step.kind,
+                            state=halt_state,
+                            attempts=tuple(step_attempts),
+                            final_output=None,
+                        )
+                        execution_order.append(step_id)
+                        return self._build_completed_state(
+                            workflow=workflow,
+                            workflow_input=workflow_input,
+                            plan_hash=plan_hash,
+                            outcome=routing_halt_outcome,
+                            reason=routing_halt_reason,
+                            step_records=step_records,
+                            execution_order=execution_order,
+                            run_start_ns=run_start_ns,
+                            routing_strategy=routing_strategy,
+                            effective_fixed_tier=effective_fixed_tier,
+                            total_routing_wall_ns=total_routing_wall_ns,
+                            total_escalations=total_escalations,
+                        )
+
+                    if routing_decision is not None:
                         expected_model = self._config.model_for_tier(routing_decision.selected_tier)
                         if (
                             routing_decision.strategy_id != routing_strategy
@@ -567,7 +710,7 @@ class SequentialWorkflowRuntime:
                     )
                     router_can_escalate = (
                         active_router is not None
-                        and active_router.strategy_id == RoutingStrategyId.D
+                        and active_router.strategy_id in (RoutingStrategyId.D, RoutingStrategyId.E)
                         and active_router.allows_cascade_escalation
                     )
                     base_escalation_eligible = (
@@ -607,6 +750,7 @@ class SequentialWorkflowRuntime:
                             executor_kind=executor_kind,
                             model_tag=model_tag,
                             routing_decision=routing_decision,
+                            cost_summary=cost_summary,
                             inference_result=inference_result,
                             output=output,
                             validator_passed=validation.valid,
@@ -660,6 +804,7 @@ class SequentialWorkflowRuntime:
                         executor_kind=executor_kind,
                         model_tag=model_tag,
                         routing_decision=routing_decision,
+                        cost_summary=cost_summary,
                         inference_result=inference_result,
                         output=output,
                         validator_passed=validator_ok,
@@ -700,6 +845,7 @@ class SequentialWorkflowRuntime:
                     executor_kind=executor_kind,
                     model_tag=model_tag,
                     routing_decision=routing_decision,
+                    cost_summary=cost_summary,
                     inference_result=inference_result,
                     output=output,
                     validator_passed=True,

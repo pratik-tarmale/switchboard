@@ -16,26 +16,13 @@ from switchboard.contracts import (
 )
 from switchboard.executors.retrieval import RetrievalHit, RetrievalResult
 from switchboard.planner.contracts import StepInputPayload, WorkflowStepSpec
+from switchboard.runtime._tokens import estimate_tokens
 from switchboard.runtime.state_machine import PromptBuilder
 
 RESERVED_GENERATION_TOKENS = 256
 RESERVED_TEMPLATE_TOKENS = 64
 _CLOSING_EVIDENCE_TAG = "[/UNTRUSTED_EVIDENCE]"
 _ESCAPED_CLOSING_TAG = "[/_UNTRUSTED_EVIDENCE]"
-
-
-def estimate_tokens(text: str) -> int:
-    """Conservative deterministic token count estimator (zero external tokenizers)."""
-    if not text:
-        return 0
-    utf8_bound = (len(text.encode("utf-8")) + 2) // 3
-    symbol_dense_bound = (
-        (len(text.encode("utf-8")) + 1) // 2
-        if any(ch in "{}[]:,\"'0123456789" for ch in text)
-        else utf8_bound
-    )
-    word_bound = len(text.split())
-    return max(1, utf8_bound, symbol_dense_bound, word_bound)
 
 
 def _sanitize_untrusted_delimiters(text: str) -> str:
