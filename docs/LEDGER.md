@@ -517,3 +517,28 @@
 - **Commands:** `uv run pytest -q -rs` baseline; `uv run python -m bench.runner.audit_stage3c`; `uv sync --locked`; `uv run ruff check .`; `uv run ruff format --check .`; `uv run mypy src`; `uv run pytest -q -rs`; `uv run python scripts/verify_evidence.py`.
 - **Result:** Baseline 156 passed/3 skipped. Audit verified 32 matched runs and original aggregates. Separate corrected scoring artifact changes four Decimal false negatives only. Final gates all exit 0: 24 packages checked, 83 files formatted, 30 source files typechecked, 166 passed/3 skipped in 0.56s. Integrity: 18 SHA-256 entries and 16 HEAD blobs unchanged. Credential-pattern scan: 109 files, zero matches.
 - **Caveats:** Initial failed runner attempt has no preserved log/command/traceback; cause, timestamp and partial call count unknown (see Stage 3 report). No claim of full semantic correctness. First sandboxed uv call failed on cache access; approved cache access used thereafter. Temporary pypdf extraction read the eight-page spec without changing project dependencies or lockfile. Historical stage reports retain their original pre-commit status descriptions; actual git history supersedes those stale statuses.
+
+---
+
+## Stage 4A Entries
+
+### Entry S4A-00 - Shared adaptive routing cost primitives (uncommitted review)
+- **Date:** `2026-12-07` (IST; handover began with client date 2026-12-06).
+- **Commit:** Base `aadcda46a65510325a28d33efa6d7874cd8756a5`, separate Stage 3C closure commit. Stage 4A intentionally uncommitted.
+- **Environment:** Windows PowerShell, Python 3.12 locked `.venv`, local offline tests; no Ollama/GPU inference or held-out tasks. No dependency/lockfile changes.
+- **Commands:**
+  ```powershell
+  uv run ruff format src/switchboard/router tests/router/test_cost_model.py
+  uv sync --locked
+  uv run ruff check .
+  uv run ruff format --check .
+  uv run mypy src
+  uv run pytest -q -rs
+  uv run python scripts/verify_evidence.py
+  git diff --check
+  ```
+- **Result:** All five gates exit 0. Sync resolved/checked 24 packages; Ruff checks passed; 87 files already formatted; mypy passed 32 source files; pytest **192 passed, 3 skipped in 0.85s**. The three skipped tests are explicitly opt-in live Ollama/W1/W2 integrations. Twenty-six new synthetic offline cost regressions added above the Stage 3C total of 166.
+- **Changes:** `router/features.py` provides strict bounded label-blind metadata, structural complexity, residency and remaining budgets. `router/cost_model.py` provides pinned Stage 0 P1 timing inputs; prefill/decode/load/switch/resource breakdowns; scoped dev-count success estimates with Wilson uncertainty; conditional eligible fallback costs/quality; conservative unknowns; quality/budget selection; shared fixed-tier request estimation with residency and budget propagation. See ADR-0017 for formulas, assumptions and interface boundaries. No complete E/F strategies or runtime wiring, checkpointing or held-out evaluation added.
+- **Evidence and secrets:** `scripts/verify_evidence.py`: **18 original SHA-256 entries unchanged, 20 HEAD evidence/spec blobs unchanged, 112 files scanned with zero credential-pattern matches**. `git diff --check` exit 0. No historical result artifacts modified. Secret scanning covers explicit credential patterns, not every possible secret format.
+- **Supplemental Stage 3C audit:** Read-only `.venv/Scripts/python.exe -c` independently summed attempt-level telemetry over all 32 historical rows: **256 assertions passed** for attempts, prompt/eval tokens, evictions, cold loads, routing nanoseconds, resource and eviction overhead. Maximum differences from per-attempt rounding: **0.001 ms** for resource and eviction sums. Initial scratch audit raised `KeyError: 'attempts'` on an unexecuted step; using `step.get('attempts', [])` fixed the audit. This audit error is distinct from the original unlogged live runner attempt.
+- **Assumptions/limitations:** Quality calibration is intentionally empty by default; no invented rates or four-task tuning. Unknown quality returns `[0,1]` and cannot meet the default provisional 0.8 threshold. Resource checks use an explicitly assumed 100 ms/check because Stage 0 has no guard timings; `None` makes costs unavailable. Measured medians/output caps are predictions, not guaranteed deadlines or end-to-end benchmark numbers. Conditional escalation calibration must be distinct from unconditional LARGE accuracy; composed intervals are not joint CIs. Request costs are conditional full-plan costs with conservative fallback paths, not early-termination expectations. CPU-only P2, broader dev calibration, E/F adapters and final preregistration remain deferred. Original failed live runner command/cause remain unknown.
