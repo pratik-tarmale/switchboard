@@ -260,21 +260,29 @@ def summarize_workflow_run(
     expected_amount: str | None = None,
 ) -> dict[str, Any]:
     """Summarize telemetry, outcomes, routing decisions, and workflow outputs for W1 or W2."""
-    if state.fixed_model_tier is not None:
-        model_tier_label: str = state.fixed_model_tier.value
-        model_tag: str | None = config.model_for_tier(state.fixed_model_tier).tag
-    else:
-        model_tier_label = "mixed"
-        model_tag = None
-    steps_summary, total_prompt_tokens, total_eval_tokens, validation_failures = (
-        collect_step_telemetry(state)
-    )
     routing_decisions = [
         attempt.routing_decision.model_dump(mode="json")
         for step_id in state.execution_order
         for attempt in state.step_states[step_id].attempts
         if attempt.routing_decision is not None
     ]
+    if state.fixed_model_tier is not None:
+        model_tier_label: str = state.fixed_model_tier.value
+        model_tag: str | None = config.model_for_tier(state.fixed_model_tier).tag
+    elif state.routing_strategy == RoutingStrategyId.F:
+        if routing_decisions:
+            chosen_tier = ModelTier(routing_decisions[0]["selected_tier"])
+            model_tier_label = chosen_tier.value
+            model_tag = config.model_for_tier(chosen_tier).tag
+        else:
+            model_tier_label = "unselected"
+            model_tag = None
+    else:
+        model_tier_label = "mixed"
+        model_tag = None
+    steps_summary, total_prompt_tokens, total_eval_tokens, validation_failures = (
+        collect_step_telemetry(state)
+    )
     cost_selections = [
         attempt.cost_summary
         for step_id in state.execution_order

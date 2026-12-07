@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from time import perf_counter_ns
 
 from switchboard.config import SwitchboardConfig
@@ -17,12 +18,18 @@ from switchboard.executors.base import InferenceExecutor
 from switchboard.planner.contracts import MAX_WORKFLOW_STEPS, RoutingDecision, StepKind
 from switchboard.router.contracts import (
     ESCALATION_ELIGIBLE_CATEGORIES,
+    RoutingBudget,
     RoutingContext,
     StaticRoutingRuleSet,
     StaticRuleSpec,
     StepRouter,
 )
-from switchboard.router.cost_model import AdaptiveCostModel, CostSelection, stage0_p1_timings
+from switchboard.router.cost_model import (
+    AdaptiveCostModel,
+    CostSelection,
+    RequestCostEstimate,
+    stage0_p1_timings,
+)
 from switchboard.router.features import extract_step_routing_features
 
 DEFAULT_STATIC_STEP_RULES = StaticRoutingRuleSet(
@@ -250,6 +257,27 @@ class CascadeRouter:
         )
 
 
+def _classify_adaptive_halt(
+    *,
+    strategy_label: str,
+    scope_desc: str,
+    missing_latency: bool,
+    any_quality_ok: bool,
+    reason: str,
+) -> tuple[TaskTerminalOutcome, str]:
+    if missing_latency or any_quality_ok:
+        return (
+            TaskTerminalOutcome.FAILED,
+            f"{strategy_label} halted for {scope_desc}: "
+            f"budget or timing calibration insufficient ({reason})",
+        )
+    return (
+        TaskTerminalOutcome.ABSTAIN,
+        f"{strategy_label} conservative abstention for {scope_desc}: "
+        f"insufficient calibrated quality evidence ({reason})",
+    )
+
+
 class AdaptiveRoutingEvaluation(StrictContractModel):
     """Structured Strategy E routing outcome preserving cost breakdowns on select or halt."""
 
@@ -351,18 +379,13 @@ class AdaptiveStepRouter:
             if selection.selected_tier is None:
                 missing_latency = any(e.expected_latency_ms is None for e in selection.estimates)
                 any_quality_ok = any(e.quality_eligible for e in selection.estimates)
-                if missing_latency or any_quality_ok:
-                    halt_outcome = TaskTerminalOutcome.FAILED
-                    halt_reason = (
-                        f"Strategy E halted for step '{context.step_id}': "
-                        f"budget or timing calibration insufficient ({selection.reason})"
-                    )
-                else:
-                    halt_outcome = TaskTerminalOutcome.ABSTAIN
-                    halt_reason = (
-                        f"Strategy E conservative abstention for step '{context.step_id}': "
-                        f"insufficient calibrated quality evidence ({selection.reason})"
-                    )
+                halt_outcome, halt_reason = _classify_adaptive_halt(
+                    strategy_label="Strategy E",
+                    scope_desc=f"step '{context.step_id}'",
+                    missing_latency=missing_latency,
+                    any_quality_ok=any_quality_ok,
+                    reason=selection.reason,
+                )
                 return AdaptiveRoutingEvaluation(
                     decision=None,
                     cost_selection=selection,
@@ -480,6 +503,184 @@ class AdaptiveStepRouter:
         return evaluation.decision
 
 
+class RequestCostSelection(StrictContractModel):
+    """Aggregate request-level model selection and per-tier cumulative plan estimates."""
+
+    selected_tier: ModelTier | None
+    estimates: tuple[RequestCostEstimate, ...]
+    reason: str
+
+
+class AdaptiveRequestEvaluation(StrictContractModel):
+    """Structured Strategy F request-level outcome preserving plan estimates on select or halt."""
+
+    selected_tier: ModelTier | None
+    decision: RoutingDecision | None
+    cost_selection: RequestCostSelection
+    halt_outcome: TaskTerminalOutcome | None = None
+    halt_reason: str | None = None
+    routing_wall_ns: int
+
+
+class AdaptiveRequestRouter:
+    """Strategy F: residency-aware, quality-thresholded, single-tier request router (D1)."""
+
+    def __init__(
+        self,
+        *,
+        cost_model: AdaptiveCostModel | None = None,
+        default_output_token_cap: int = 192,
+    ) -> None:
+        if isinstance(default_output_token_cap, bool) or not 1 <= default_output_token_cap <= 256:
+            raise ValueError("default_output_token_cap must be an integer in [1, 256]")
+        self._cost_model = cost_model or AdaptiveCostModel(timings=stage0_p1_timings(), quality=())
+        self._default_output_token_cap = default_output_token_cap
+
+    @property
+    def strategy_id(self) -> RoutingStrategyId:
+        return RoutingStrategyId.F
+
+    @property
+    def allows_cascade_escalation(self) -> bool:
+        return False
+
+    @property
+    def cost_model(self) -> AdaptiveCostModel:
+        return self._cost_model
+
+    def evaluate_request(
+        self,
+        contexts: Sequence[RoutingContext],
+        config: SwitchboardConfig,
+    ) -> AdaptiveRequestEvaluation:
+        """Evaluate all mandatory LLM steps jointly and choose one tier for the request."""
+        start_ns = perf_counter_ns()
+        if not 1 <= len(contexts) <= MAX_WORKFLOW_STEPS:
+            raise ValueError(f"Strategy F requires 1..{MAX_WORKFLOW_STEPS} LLM step contexts")
+        if any(ctx.attempt_number != 1 for ctx in contexts):
+            raise ValueError("Strategy F request evaluation permits attempt_number=1 only")
+
+        default_budget = RoutingBudget(
+            remaining_attempts=len(contexts),
+            remaining_escalations=0,
+            remaining_latency_ms=120_000.0,
+        )
+        features = tuple(
+            extract_step_routing_features(
+                ctx,
+                default_regime=config.residency_regime,
+                default_output_token_cap=self._default_output_token_cap,
+                default_budget=default_budget,
+                default_escalation_allowed=False,
+            )
+            for ctx in contexts
+        )
+        estimates = tuple(self._cost_model.estimate_request(features, tier) for tier in ModelTier)
+        eligible = [
+            e
+            for e in estimates
+            if e.quality_eligible and e.budget_eligible and e.expected_latency_ms is not None
+        ]
+        chosen = min(
+            eligible,
+            key=lambda e: (
+                e.expected_latency_ms if e.expected_latency_ms is not None else float("inf"),
+                0 if e.tier == ModelTier.SMALL else 1,
+            ),
+            default=None,
+        )
+        selection = RequestCostSelection(
+            selected_tier=chosen.tier if chosen else None,
+            estimates=estimates,
+            reason=(
+                "Minimum aggregate workflow latency among quality/budget eligible fixed-tier plans."
+                if chosen
+                else "No single-tier workflow plan has sufficient quality evidence and budget."
+            ),
+        )
+        first_ctx = contexts[0]
+        if chosen is None:
+            missing_latency = any(e.expected_latency_ms is None for e in estimates)
+            any_quality_ok = any(e.quality_eligible for e in estimates)
+            halt_outcome, halt_reason = _classify_adaptive_halt(
+                strategy_label="Strategy F",
+                scope_desc=f"workflow '{first_ctx.workflow_kind.value}'",
+                missing_latency=missing_latency,
+                any_quality_ok=any_quality_ok,
+                reason=selection.reason,
+            )
+            return AdaptiveRequestEvaluation(
+                selected_tier=None,
+                decision=None,
+                cost_selection=selection,
+                halt_outcome=halt_outcome,
+                halt_reason=halt_reason,
+                routing_wall_ns=max(1, perf_counter_ns() - start_ns),
+            )
+
+        res_tiers = features[0].resident_tiers
+        res_desc = (
+            "unknown" if res_tiers is None else ",".join(t.value for t in res_tiers) or "empty"
+        )
+        reason = (
+            f"Strategy F chose {chosen.tier.value} for {len(features)} steps: "
+            f"exp={chosen.expected_latency_ms:.1f}ms, "
+            f"budget={chosen.budget_latency_ms:.1f}ms, "
+            f"q_lb={chosen.success_lower:.3f}, "
+            f"res={res_desc}."
+        )[:256]
+        decision = _record_decision(
+            start_ns=start_ns,
+            strategy_id=RoutingStrategyId.F,
+            context=first_ctx,
+            config=config,
+            tier=chosen.tier,
+            rule_id=f"strategy_f_request_{chosen.tier.value}",
+            reason=reason,
+        )
+        return AdaptiveRequestEvaluation(
+            selected_tier=chosen.tier,
+            decision=decision,
+            cost_selection=selection,
+            routing_wall_ns=decision.routing_wall_ns,
+        )
+
+    def select_cached_step(
+        self,
+        context: RoutingContext,
+        config: SwitchboardConfig,
+        *,
+        tier: ModelTier,
+    ) -> RoutingDecision:
+        """Record deterministic reuse of the request-selected tier for downstream LLM steps."""
+        start_ns = perf_counter_ns()
+        if context.attempt_number != 1:
+            raise ValueError("Strategy F forbids multi-attempt escalation")
+        return _record_decision(
+            start_ns=start_ns,
+            strategy_id=RoutingStrategyId.F,
+            context=context,
+            config=config,
+            tier=tier,
+            rule_id=f"strategy_f_request_reuse_{tier.value}",
+            reason=(
+                f"Strategy F reusing request-selected {tier.value} tier for "
+                f"step '{context.step_id}'."
+            )[:256],
+        )
+
+    def select_model(
+        self,
+        context: RoutingContext,
+        config: SwitchboardConfig,
+    ) -> RoutingDecision:
+        """Evaluate a single-step request plan or raise ValueError if no tier qualifies."""
+        evaluation = self.evaluate_request((context,), config)
+        if evaluation.decision is None:
+            raise ValueError(evaluation.halt_reason or "Strategy F declined all candidate tiers")
+        return evaluation.decision
+
+
 def build_router(
     strategy_id: RoutingStrategyId,
     *,
@@ -487,7 +688,7 @@ def build_router(
     max_escalations: int | None = None,
     cost_model: AdaptiveCostModel | None = None,
 ) -> StepRouter:
-    """Instantiate a routing strategy (A, B, C, D, or E) with strict configuration validation."""
+    """Instantiate a routing strategy (A, B, C, D, E, or F) with strict validation."""
     if strategy_id != RoutingStrategyId.C and static_rules is not None:
         raise ValueError(f"Strategy {strategy_id.value} cannot accept static_rules")
     if (
@@ -495,7 +696,7 @@ def build_router(
         and max_escalations is not None
     ):
         raise ValueError(f"Strategy {strategy_id.value} cannot accept max_escalations")
-    if strategy_id != RoutingStrategyId.E and cost_model is not None:
+    if strategy_id not in (RoutingStrategyId.E, RoutingStrategyId.F) and cost_model is not None:
         raise ValueError(f"Strategy {strategy_id.value} cannot accept cost_model")
     if strategy_id == RoutingStrategyId.A:
         return FixedSmallRouter()
@@ -512,16 +713,21 @@ def build_router(
             cost_model=cost_model,
             max_escalations=MAX_WORKFLOW_STEPS if max_escalations is None else max_escalations,
         )
+    if strategy_id == RoutingStrategyId.F:
+        return AdaptiveRequestRouter(cost_model=cost_model)
     raise ValueError(f"Unsupported routing strategy: {strategy_id!r}")
 
 
 __all__ = [
+    "AdaptiveRequestEvaluation",
+    "AdaptiveRequestRouter",
     "AdaptiveRoutingEvaluation",
     "AdaptiveStepRouter",
     "CascadeRouter",
     "DEFAULT_STATIC_STEP_RULES",
     "FixedLargeRouter",
     "FixedSmallRouter",
+    "RequestCostSelection",
     "StaticRuleRouter",
     "build_router",
     "observe_approved_residency",

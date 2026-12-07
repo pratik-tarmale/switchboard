@@ -49,6 +49,7 @@ from switchboard.router.contracts import (
 )
 from switchboard.router.features import schema_field_count_for_step
 from switchboard.router.strategies import (
+    AdaptiveRequestRouter,
     AdaptiveStepRouter,
     build_router,
     observe_approved_residency,
@@ -394,6 +395,7 @@ class SequentialWorkflowRuntime:
         succeeded_steps: set[str] = set()
         total_attempts_used = 0
         total_escalations = 0
+        cached_request_tier: ModelTier | None = None
         router_max_esc = getattr(active_router, "max_escalations", MAX_WORKFLOW_STEPS)
         escalation_budget = min(workflow_input.max_escalations, router_max_esc)
 
@@ -513,7 +515,9 @@ class SequentialWorkflowRuntime:
                             resident_tiers=resident_tiers,
                             residency_observed=residency_observed,
                             budget=step_budget_obj,
-                            escalation_allowed=active_router.allows_cascade_escalation,
+                            escalation_allowed=(
+                                active_router.allows_cascade_escalation and escalation_budget > 0
+                            ),
                         )
                         eval_res = active_router.evaluate_step(routing_ctx, self._config)
                         cost_summary = eval_res.cost_selection.model_dump(mode="json")
@@ -531,6 +535,121 @@ class SequentialWorkflowRuntime:
                                     "routing_wall_ns": eval_res.decision.routing_wall_ns + probe_ns
                                 }
                             )
+                    elif isinstance(active_router, AdaptiveRequestRouter):
+                        preview_prompt_tokens, preview_output_cap, evidence_count = (
+                            self._extract_preview_metadata(step, step_input)
+                        )
+                        elapsed_ms = (perf_counter_ns() - run_start_ns) / 1_000_000
+                        remaining_latency_ms = max(
+                            0.0, workflow_input.max_total_latency_ms - elapsed_ms
+                        )
+                        if cached_request_tier is None:
+                            resident_tiers, residency_observed, probe_ns = (
+                                observe_approved_residency(self._llm_executor, self._config)
+                            )
+                            future_steps = [
+                                workflow.step_by_id(fut_id) for fut_id in topo_order[step_idx + 1 :]
+                            ]
+                            remaining_non_llm = sum(
+                                1 for fs in future_steps if not is_llm_step_kind(fs.kind)
+                            )
+                            req_budget = RoutingBudget(
+                                remaining_attempts=max(0, attempt_budget - total_attempts_used),
+                                remaining_escalations=0,
+                                remaining_latency_ms=remaining_latency_ms,
+                                reserved_attempts=remaining_non_llm,
+                                reserved_latency_ms=workflow_input.reserved_latency_ms,
+                            )
+                            req_contexts = [
+                                RoutingContext(
+                                    run_id=workflow_input.run_id,
+                                    workflow_kind=workflow.workflow_kind,
+                                    step_id=step.step_id,
+                                    step_kind=step.kind,
+                                    attempt_number=1,
+                                    prompt_token_estimate=preview_prompt_tokens,
+                                    output_token_cap=preview_output_cap,
+                                    evidence_count=evidence_count,
+                                    schema_field_count=schema_field_count_for_step(step.kind),
+                                    regime=self._config.residency_regime,
+                                    resident_tiers=resident_tiers,
+                                    residency_observed=residency_observed,
+                                    budget=req_budget,
+                                    escalation_allowed=False,
+                                )
+                            ]
+                            for fs in future_steps:
+                                if is_llm_step_kind(fs.kind):
+                                    req_contexts.append(
+                                        RoutingContext(
+                                            run_id=workflow_input.run_id,
+                                            workflow_kind=workflow.workflow_kind,
+                                            step_id=fs.step_id,
+                                            step_kind=fs.kind,
+                                            attempt_number=1,
+                                            prompt_token_estimate=None,
+                                            output_token_cap=preview_output_cap,
+                                            evidence_count=evidence_count,
+                                            schema_field_count=schema_field_count_for_step(fs.kind),
+                                            regime=self._config.residency_regime,
+                                            resident_tiers=resident_tiers,
+                                            residency_observed=residency_observed,
+                                            budget=req_budget,
+                                            escalation_allowed=False,
+                                        )
+                                    )
+                            eval_req = active_router.evaluate_request(
+                                tuple(req_contexts), self._config
+                            )
+                            cost_summary = eval_req.cost_selection.model_dump(mode="json")
+                            if eval_req.decision is None or eval_req.selected_tier is None:
+                                routing_halt_outcome = (
+                                    eval_req.halt_outcome or TaskTerminalOutcome.FAILED
+                                )
+                                routing_halt_reason = (
+                                    eval_req.halt_reason
+                                    or "Strategy F halted without selecting a tier."
+                                )
+                            else:
+                                cached_request_tier = eval_req.selected_tier
+                                routing_decision = eval_req.decision.model_copy(
+                                    update={
+                                        "routing_wall_ns": (
+                                            eval_req.decision.routing_wall_ns + probe_ns
+                                        )
+                                    }
+                                )
+                        else:
+                            if (
+                                attempt_budget - total_attempts_used - remaining_steps_after < 1
+                                or remaining_latency_ms <= workflow_input.reserved_latency_ms
+                            ):
+                                routing_halt_outcome = TaskTerminalOutcome.FAILED
+                                routing_halt_reason = (
+                                    f"Strategy F halted for step '{step.step_id}': "
+                                    "cumulative latency or attempt budget exhausted."
+                                )
+                                cost_summary = {
+                                    "selected_tier": None,
+                                    "estimates": [],
+                                    "reason": routing_halt_reason,
+                                }
+                            else:
+                                reuse_ctx = RoutingContext(
+                                    run_id=workflow_input.run_id,
+                                    workflow_kind=workflow.workflow_kind,
+                                    step_id=step.step_id,
+                                    step_kind=step.kind,
+                                    attempt_number=1,
+                                    prompt_token_estimate=preview_prompt_tokens,
+                                    output_token_cap=preview_output_cap,
+                                    evidence_count=evidence_count,
+                                    schema_field_count=schema_field_count_for_step(step.kind),
+                                    regime=self._config.residency_regime,
+                                )
+                                routing_decision = active_router.select_cached_step(
+                                    reuse_ctx, self._config, tier=cached_request_tier
+                                )
                     elif active_router is not None:
                         routing_ctx = RoutingContext(
                             run_id=workflow_input.run_id,

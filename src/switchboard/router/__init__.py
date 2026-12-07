@@ -1,4 +1,4 @@
-"""Switchboard v3 routing contracts, cost model, features, and Strategies A-E."""
+"""Switchboard v3 routing contracts, cost model, features, and Strategies A-F."""
 
 from switchboard.router.contracts import (
     ESCALATION_ELIGIBLE_CATEGORIES,
@@ -33,11 +33,14 @@ from switchboard.router.features import (
 )
 from switchboard.router.strategies import (
     DEFAULT_STATIC_STEP_RULES,
+    AdaptiveRequestEvaluation,
+    AdaptiveRequestRouter,
     AdaptiveRoutingEvaluation,
     AdaptiveStepRouter,
     CascadeRouter,
     FixedLargeRouter,
     FixedSmallRouter,
+    RequestCostSelection,
     StaticRuleRouter,
     build_router,
     observe_approved_residency,
@@ -45,6 +48,8 @@ from switchboard.router.strategies import (
 
 __all__ = [
     "AdaptiveCostModel",
+    "AdaptiveRequestEvaluation",
+    "AdaptiveRequestRouter",
     "AdaptiveRoutingEvaluation",
     "AdaptiveStepRouter",
     "CascadeRouter",
@@ -60,6 +65,7 @@ __all__ = [
     "QualityCalibration",
     "REQUIRED_LLM_STEP_KINDS",
     "RequestCostEstimate",
+    "RequestCostSelection",
     "RoutingBudget",
     "RoutingContext",
     "RoutingDecision",

@@ -465,8 +465,9 @@ def test_strategy_isolation_telemetry_roundtrip_and_tamper_detection() -> None:
 
 def test_invalid_routing_configurations_and_unsupported_strategies_rejected() -> None:
     assert RoutingStrategyId("E") == RoutingStrategyId.E
+    assert RoutingStrategyId("F") == RoutingStrategyId.F
     with pytest.raises(ValueError):
-        RoutingStrategyId("F")
+        RoutingStrategyId("G")
     with pytest.raises(ValueError):
         RoutingStrategyId("X")
 

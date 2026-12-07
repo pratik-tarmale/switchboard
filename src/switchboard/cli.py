@@ -24,6 +24,7 @@ from switchboard.executors.retrieval import DeterministicBM25Retriever
 from switchboard.planner import MAX_WORKFLOW_STEPS, WorkflowKind
 from switchboard.router import (
     AdaptiveCostModel,
+    AdaptiveRequestRouter,
     AdaptiveStepRouter,
     QualityCalibration,
     stage0_p1_timings,
@@ -101,10 +102,10 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument(
         "--strategy",
         default=None,
-        choices=["A", "B", "C", "D", "E"],
+        choices=["A", "B", "C", "D", "E", "F"],
         help=(
-            "Optional routing strategy "
-            "(A=all-small, B=all-large, C=static, D=cascade, E=adaptive residency-aware)."
+            "Optional routing strategy (A=all-small, B=all-large, C=static, "
+            "D=cascade, E=adaptive step-level, F=adaptive request-level)."
         ),
     )
     run_cmd.add_argument("--regime", default="P1-A", choices=["P1-A", "P1-B"])
@@ -134,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument(
         "--calibration-json",
         default=None,
-        help="Optional JSON file containing QualityCalibration records for Strategy E.",
+        help="Optional JSON file containing QualityCalibration records for Strategies E/F.",
     )
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
@@ -160,15 +161,15 @@ def main(
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.strategy is not None and args.tier is not None:
         parser.error("--strategy and --tier are mutually exclusive; specify one.")
-    if args.calibration_json is not None and args.strategy != "E":
-        parser.error("--calibration-json is only valid with --strategy E.")
+    if args.calibration_json is not None and args.strategy not in ("E", "F"):
+        parser.error("--calibration-json is only valid with --strategy E or --strategy F.")
 
     config = _build_config(args.regime)
     retriever = DeterministicBM25Retriever(build_dev_corpus())
     response_format: Literal["json"] | None = "json" if args.response_format == "json" else None
     routing_strategy = RoutingStrategyId(args.strategy) if args.strategy is not None else None
     fixed_tier = ModelTier(args.tier or "small") if routing_strategy is None else None
-    router: AdaptiveStepRouter | None = None
+    router: AdaptiveStepRouter | AdaptiveRequestRouter | None = None
     if args.calibration_json is not None:
         try:
             raw_cal = json.loads(Path(args.calibration_json).read_text(encoding="utf-8"))
@@ -181,12 +182,15 @@ def main(
         except ValidationError as exc:
             parser.error(f"Invalid record in --calibration-json: {exc}")
         cost_model = AdaptiveCostModel(timings=stage0_p1_timings(), quality=calibrations)
-        router = AdaptiveStepRouter(
-            cost_model=cost_model,
-            max_escalations=(
-                MAX_WORKFLOW_STEPS if args.max_escalations is None else args.max_escalations
-            ),
-        )
+        if args.strategy == "E":
+            router = AdaptiveStepRouter(
+                cost_model=cost_model,
+                max_escalations=(
+                    MAX_WORKFLOW_STEPS if args.max_escalations is None else args.max_escalations
+                ),
+            )
+        else:
+            router = AdaptiveRequestRouter(cost_model=cost_model)
 
     owned_ollama: OllamaExecutor | None = None
     executor: InferenceExecutor

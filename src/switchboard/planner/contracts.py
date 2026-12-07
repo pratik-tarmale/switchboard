@@ -340,11 +340,22 @@ class WorkflowInput(StrictContractModel):
                 raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
             object.__setattr__(self, "fixed_model_tier", ModelTier.LARGE)
         elif (
-            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D, RoutingStrategyId.E)
+            self.routing_strategy
+            in (
+                RoutingStrategyId.C,
+                RoutingStrategyId.D,
+                RoutingStrategyId.E,
+                RoutingStrategyId.F,
+            )
             and self.fixed_model_tier is not None
         ):
+            mode_label = (
+                "request-level adaptive"
+                if self.routing_strategy == RoutingStrategyId.F
+                else "step-level"
+            )
             raise ValueError(
-                f"Strategy {self.routing_strategy.value} uses step-level routing; "
+                f"Strategy {self.routing_strategy.value} uses {mode_label} routing; "
                 "fixed_model_tier must be None"
             )
         return self
@@ -600,11 +611,22 @@ class WorkflowExecutionState(StrictContractModel):
             if self.fixed_model_tier != ModelTier.LARGE:
                 raise ValueError("Strategy B requires fixed_model_tier=ModelTier.LARGE")
         elif (
-            self.routing_strategy in (RoutingStrategyId.C, RoutingStrategyId.D, RoutingStrategyId.E)
+            self.routing_strategy
+            in (
+                RoutingStrategyId.C,
+                RoutingStrategyId.D,
+                RoutingStrategyId.E,
+                RoutingStrategyId.F,
+            )
             and self.fixed_model_tier is not None
         ):
+            mode_label = (
+                "request-level adaptive"
+                if self.routing_strategy == RoutingStrategyId.F
+                else "step-level"
+            )
             raise ValueError(
-                f"Strategy {self.routing_strategy.value} uses step-level routing; "
+                f"Strategy {self.routing_strategy.value} uses {mode_label} routing; "
                 "fixed_model_tier must be None"
             )
 
@@ -663,13 +685,13 @@ class WorkflowExecutionState(StrictContractModel):
                         )
                     recorded_routing_ns += attempt.routing_decision.routing_wall_ns
                 elif attempt.executor_kind == "llm" and self.routing_strategy is not None:
-                    is_e_halt = (
-                        self.routing_strategy == RoutingStrategyId.E
+                    is_adaptive_halt = (
+                        self.routing_strategy in (RoutingStrategyId.E, RoutingStrategyId.F)
                         and attempt.model_tag is None
                         and attempt.cost_summary is not None
                         and attempt.cost_summary.get("selected_tier") is None
                     )
-                    if not is_e_halt:
+                    if not is_adaptive_halt:
                         raise ValueError(
                             "LLM step attempt must record routing_decision when "
                             "routing_strategy is set"

@@ -49,13 +49,14 @@ class ModelTier(StrEnum):
 
 
 class RoutingStrategyId(StrEnum):
-    """Supported routing strategy identifiers (Stages 3A-4B: A, B, C, D, and E)."""
+    """Supported routing strategy identifiers (Stages 3A-4C: A, B, C, D, E, and F)."""
 
     A = "A"
     B = "B"
     C = "C"
     D = "D"
     E = "E"
+    F = "F"
 
 
 class ResidencyRegime(StrEnum):
