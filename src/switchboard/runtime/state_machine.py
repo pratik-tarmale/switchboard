@@ -580,6 +580,17 @@ class SequentialWorkflowRuntime:
                             ]
                             for fs in future_steps:
                                 if is_llm_step_kind(fs.kind):
+                                    # Causal downstream prompt bound: Step 1 packed prompt +
+                                    # bounded Step 1 completion + compact calculator/template.
+                                    out_cap = preview_output_cap or 192
+                                    max_ctx_prompt = max(
+                                        1, HARDWARE_VALIDATED_MAX_CTX - out_cap - 64
+                                    )
+                                    future_prompt_est = (
+                                        min(max_ctx_prompt, preview_prompt_tokens + out_cap + 64)
+                                        if preview_prompt_tokens is not None
+                                        else None
+                                    )
                                     req_contexts.append(
                                         RoutingContext(
                                             run_id=workflow_input.run_id,
@@ -587,7 +598,7 @@ class SequentialWorkflowRuntime:
                                             step_id=fs.step_id,
                                             step_kind=fs.kind,
                                             attempt_number=1,
-                                            prompt_token_estimate=None,
+                                            prompt_token_estimate=future_prompt_est,
                                             output_token_cap=preview_output_cap,
                                             evidence_count=evidence_count,
                                             schema_field_count=schema_field_count_for_step(fs.kind),

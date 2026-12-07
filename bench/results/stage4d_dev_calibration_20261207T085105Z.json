@@ -1,0 +1,560 @@
+{
+  "schema_version": "switchboard.dev_calibration.v1",
+  "created_utc": "2026-12-07T08:55:47Z",
+  "corpus_id": "dev_calibration_36_families_v1",
+  "corpus_hash": "a181955c156e3d505b34a73c6b5a3ad0c8a80594c1d2f629bdcbcab5e142df5d",
+  "split": "dev",
+  "split_methodology": "Spec Section 7 / D6: disjoint dev document families only (40/60 split discipline; zero held-out tasks or bench-v1 families).",
+  "source_episodes_path": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl",
+  "episode_count": 171,
+  "distinct_task_count": 36,
+  "distinct_doc_families": [
+    "acoustics_workshop",
+    "aquatics_lanes",
+    "arch_fieldwork",
+    "battery_bays",
+    "bike_cages",
+    "chem_lockers",
+    "chemistry_bench",
+    "cleanroom_fab",
+    "conservatory_music",
+    "doctoral_seminar",
+    "drafting_studio",
+    "drone_airfield",
+    "evening_certificate",
+    "exchange_term",
+    "exec_modular",
+    "food_pantry",
+    "foundry_metallurgy",
+    "grad_carrels",
+    "greenhouse_bays",
+    "honors_audit",
+    "kiln_firing",
+    "language_headsets",
+    "language_immersion",
+    "makerspace_3d",
+    "marine_station",
+    "media_mics",
+    "microfilm_vault",
+    "nursing_practicum",
+    "observatory_bookings",
+    "photonics_lab",
+    "poster_print",
+    "robotics_studio",
+    "shuttle_pass",
+    "summer_engineering",
+    "thesis_archive",
+    "wetlab_bio"
+  ],
+  "quality_threshold_policy": 0.8,
+  "resource_guard_assumed_ms": 100.0,
+  "distinction_note": "Measured inputs: Stage 0 P1 median prefill/decode/load/unload rates and independent dev-task success counts (Wilson 95% intervals). Policy assumptions: 100.0ms per ResourceGuard check (200.0ms on single-slot switch), decode output-cap assumption, and provisional 0.8 quality lower-bound threshold (never relaxed).",
+  "timing_calibrations": [
+    {
+      "tier": "small",
+      "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "prefill_tokens_per_s": 10767.0,
+      "decode_tokens_per_s": 186.65,
+      "cold_load_ms": 1956.02,
+      "switch_load_ms": 2719.88,
+      "warm_load_ms": 17.13,
+      "unload_ms": 42.9,
+      "source": "bench/results/stage0_summary.json (R1/R2/R3); STAGE_0_REPORT.md unload max"
+    },
+    {
+      "tier": "large",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "prefill_tokens_per_s": 2708.29,
+      "decode_tokens_per_s": 52.94,
+      "cold_load_ms": 4498.45,
+      "switch_load_ms": 4707.97,
+      "warm_load_ms": 19.56,
+      "unload_ms": 42.9,
+      "source": "bench/results/stage0_summary.json (R1/R2/R3); STAGE_0_REPORT.md unload max"
+    }
+  ],
+  "quality_calibrations": [
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 14,
+      "eligible_failures": 4,
+      "max_prompt_tokens": 1139,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 17,
+      "successes": 13,
+      "eligible_failures": 4,
+      "max_prompt_tokens": 1171,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=13, split=dev, cond=True]"
+    },
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 1,
+      "eligible_failures": 17,
+      "max_prompt_tokens": 1171,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=1, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 18,
+      "eligible_failures": 0,
+      "max_prompt_tokens": 1058,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 2,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=18, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 4,
+      "successes": 4,
+      "eligible_failures": 0,
+      "max_prompt_tokens": 1048,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 2,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=4, k=4, split=dev, cond=True]"
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 14,
+      "eligible_failures": 4,
+      "max_prompt_tokens": 1058,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 2,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 9,
+      "eligible_failures": 1,
+      "max_prompt_tokens": 839,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=9, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 14,
+      "successes": 13,
+      "eligible_failures": 1,
+      "max_prompt_tokens": 839,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=14, k=13, split=dev, cond=True]"
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 4,
+      "eligible_failures": 14,
+      "max_prompt_tokens": 839,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=4, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 9,
+      "successes": 7,
+      "eligible_failures": 1,
+      "max_prompt_tokens": 959,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=9, k=7, split=dev, cond=False]"
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 2,
+      "successes": 1,
+      "eligible_failures": 1,
+      "max_prompt_tokens": 959,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=2, k=1, split=dev, cond=True]"
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 17,
+      "successes": 15,
+      "eligible_failures": 2,
+      "max_prompt_tokens": 974,
+      "max_output_tokens": 192,
+      "max_evidence_count": 2,
+      "max_schema_fields": 3,
+      "development_source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=15, split=dev, cond=False]"
+    }
+  ],
+  "uncertainty_summaries": [
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 14,
+      "eligible_failures": 4,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.7777777777777778,
+        "lower": 0.5478541568378739,
+        "upper": 0.9099907189139831,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.2222222222222222,
+        "lower": 0.09000928108601694,
+        "upper": 0.45214584316212625,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 17,
+      "successes": 13,
+      "eligible_failures": 4,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.7647058823529411,
+        "lower": 0.5273820188043501,
+        "upper": 0.9044495567791988,
+        "task_count": 17,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=13, split=dev, cond=True]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.23529411764705882,
+        "lower": 0.09555044322080117,
+        "upper": 0.4726179811956498,
+        "task_count": 17,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=13, split=dev, cond=True]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_draft",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 1,
+      "eligible_failures": 17,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.05555555555555555,
+        "lower": 0.009875190978303097,
+        "upper": 0.25757300781872594,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=1, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.9444444444444444,
+        "lower": 0.7424269921812741,
+        "upper": 0.990124809021697,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=1, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 18,
+      "eligible_failures": 0,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 1.0,
+        "lower": 0.8241207763533425,
+        "upper": 1.0,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=18, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.17587922364665765,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=18, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": true,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 4,
+      "successes": 4,
+      "eligible_failures": 0,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 1.0,
+        "lower": 0.5101091635454027,
+        "upper": 1.0,
+        "task_count": 4,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=4, k=4, split=dev, cond=True]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.4898908364545973,
+        "task_count": 4,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=4, k=4, split=dev, cond=True]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_extract",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 14,
+      "eligible_failures": 4,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.7777777777777778,
+        "lower": 0.5478541568378739,
+        "upper": 0.9099907189139831,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.2222222222222222,
+        "lower": 0.09000928108601694,
+        "upper": 0.45214584316212625,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=14, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 9,
+      "eligible_failures": 1,
+      "other_failures": 8,
+      "success_estimate": {
+        "mean": 0.5,
+        "lower": 0.29031021505169974,
+        "upper": 0.7096897849483003,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=9, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.05555555555555555,
+        "lower": 0.009875190978303097,
+        "upper": 0.25757300781872594,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=9, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 14,
+      "successes": 13,
+      "eligible_failures": 1,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.9285714285714286,
+        "lower": 0.6853129557584889,
+        "upper": 0.9872777847521093,
+        "task_count": 14,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=14, k=13, split=dev, cond=True]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.07142857142857142,
+        "lower": 0.012722215247890939,
+        "upper": 0.31468704424151117,
+        "task_count": 14,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=14, k=13, split=dev, cond=True]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_qa",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 18,
+      "successes": 4,
+      "eligible_failures": 14,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.2222222222222222,
+        "lower": 0.09000928108601694,
+        "upper": 0.45214584316212625,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=4, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.7777777777777778,
+        "lower": 0.5478541568378739,
+        "upper": 0.9099907189139831,
+        "task_count": 18,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=18, k=4, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": false,
+      "task_count": 9,
+      "successes": 7,
+      "eligible_failures": 1,
+      "other_failures": 1,
+      "success_estimate": {
+        "mean": 0.7777777777777778,
+        "lower": 0.45258896910698887,
+        "upper": 0.9367748928821533,
+        "task_count": 9,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=9, k=7, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.1111111111111111,
+        "lower": 0.019890887638544907,
+        "upper": 0.434999705576656,
+        "task_count": 9,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=9, k=7, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "large",
+      "after_small_failure": true,
+      "task_count": 2,
+      "successes": 1,
+      "eligible_failures": 1,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.5,
+        "lower": 0.09453120573423074,
+        "upper": 0.9054687942657693,
+        "task_count": 2,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=2, k=1, split=dev, cond=True]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.5,
+        "lower": 0.09453120573423074,
+        "upper": 0.9054687942657693,
+        "task_count": 2,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=2, k=1, split=dev, cond=True]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    },
+    {
+      "step_kind": "llm_summary",
+      "complexity": "complex",
+      "tier": "small",
+      "after_small_failure": false,
+      "task_count": 17,
+      "successes": 15,
+      "eligible_failures": 2,
+      "other_failures": 0,
+      "success_estimate": {
+        "mean": 0.8823529411764706,
+        "lower": 0.6566364940511412,
+        "upper": 0.9671202262362074,
+        "task_count": 17,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=15, split=dev, cond=False]"
+      },
+      "eligible_failure_estimate": {
+        "mean": 0.11764705882352941,
+        "lower": 0.03287977376379267,
+        "upper": 0.3433635059488588,
+        "task_count": 17,
+        "source": "bench/results/stage4d_dev_calibration_episodes_20261207T085105Z.jsonl [corpus=dev_calibration_36_families_v1, n=17, k=15, split=dev, cond=False]"
+      },
+      "meets_quality_threshold": false,
+      "quality_threshold": 0.8
+    }
+  ]
+}

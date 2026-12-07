@@ -1,5 +1,13 @@
 """Switchboard v3 routing contracts, cost model, features, and Strategies A-F."""
 
+from switchboard.router.calibration import (
+    CalibrationUncertaintySummary,
+    DatasetSplit,
+    DevCalibrationArtifact,
+    DevCalibrationEpisode,
+    build_dev_calibration_artifact,
+    load_quality_calibrations,
+)
 from switchboard.router.contracts import (
     ESCALATION_ELIGIBLE_CATEGORIES,
     REQUIRED_LLM_STEP_KINDS,
@@ -52,11 +60,15 @@ __all__ = [
     "AdaptiveRequestRouter",
     "AdaptiveRoutingEvaluation",
     "AdaptiveStepRouter",
+    "CalibrationUncertaintySummary",
     "CascadeRouter",
     "CostPolicy",
     "CostSelection",
     "DEFAULT_SCHEMA_FIELD_COUNTS",
     "DEFAULT_STATIC_STEP_RULES",
+    "DatasetSplit",
+    "DevCalibrationArtifact",
+    "DevCalibrationEpisode",
     "ESCALATION_ELIGIBLE_CATEGORIES",
     "FixedLargeRouter",
     "FixedSmallRouter",
@@ -78,9 +90,11 @@ __all__ = [
     "StepRouter",
     "TierCostEstimate",
     "TimingCalibration",
+    "build_dev_calibration_artifact",
     "build_router",
     "extract_routing_features",
     "extract_step_routing_features",
+    "load_quality_calibrations",
     "observe_approved_residency",
     "schema_field_count_for_step",
     "stage0_p1_timings",

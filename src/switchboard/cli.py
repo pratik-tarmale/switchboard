@@ -26,7 +26,7 @@ from switchboard.router import (
     AdaptiveCostModel,
     AdaptiveRequestRouter,
     AdaptiveStepRouter,
-    QualityCalibration,
+    load_quality_calibrations,
     stage0_p1_timings,
 )
 from switchboard.runtime.pipeline import execute_workflow
@@ -172,15 +172,9 @@ def main(
     router: AdaptiveStepRouter | AdaptiveRequestRouter | None = None
     if args.calibration_json is not None:
         try:
-            raw_cal = json.loads(Path(args.calibration_json).read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            parser.error(f"Failed to read --calibration-json: {exc}")
-        if not isinstance(raw_cal, list):
-            parser.error("--calibration-json must contain a JSON array of calibration records.")
-        try:
-            calibrations = tuple(QualityCalibration.model_validate(item) for item in raw_cal)
-        except ValidationError as exc:
-            parser.error(f"Invalid record in --calibration-json: {exc}")
+            calibrations = load_quality_calibrations(args.calibration_json)
+        except (OSError, json.JSONDecodeError, ValueError, ValidationError) as exc:
+            parser.error(f"Failed to load valid dev-only --calibration-json: {exc}")
         cost_model = AdaptiveCostModel(timings=stage0_p1_timings(), quality=calibrations)
         if args.strategy == "E":
             router = AdaptiveStepRouter(
