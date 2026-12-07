@@ -1,0 +1,253 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 146818302070,
+      "run_id": 47873299962,
+      "workflow_name": "Switchboard CI",
+      "head_branch": "master",
+      "run_url": "https://api.github.com/repos/pratik-tarmale/switchboard/actions/runs/47873299962",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWKPAiM8AAAAiLw2Adg",
+      "head_sha": "3cec5c8f586e8c10b102d1f67b66abd5d31b7327",
+      "url": "https://api.github.com/repos/pratik-tarmale/switchboard/actions/jobs/146818302070",
+      "html_url": "https://github.com/pratik-tarmale/switchboard/actions/runs/47873299962/job/146818302070",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T16:59:59Z",
+      "started_at": "2026-12-07T17:00:02Z",
+      "completed_at": "2026-12-07T17:01:02Z",
+      "name": "quality-gates (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T17:00:03Z",
+          "completed_at": "2026-12-07T17:00:03Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T17:00:03Z",
+          "completed_at": "2026-12-07T17:00:08Z"
+        },
+        {
+          "name": "Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T17:00:08Z",
+          "completed_at": "2026-12-07T17:00:12Z"
+        },
+        {
+          "name": "Sync locked environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T17:00:12Z",
+          "completed_at": "2026-12-07T17:00:14Z"
+        },
+        {
+          "name": "Ruff lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T17:00:14Z",
+          "completed_at": "2026-12-07T17:00:15Z"
+        },
+        {
+          "name": "Ruff format check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T17:00:15Z",
+          "completed_at": "2026-12-07T17:00:15Z"
+        },
+        {
+          "name": "Mypy strict check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T17:00:15Z",
+          "completed_at": "2026-12-07T17:00:20Z"
+        },
+        {
+          "name": "Offline unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T17:00:20Z",
+          "completed_at": "2026-12-07T17:00:49Z"
+        },
+        {
+          "name": "Verify preserved evidence and scan credential patterns",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T17:00:49Z",
+          "completed_at": "2026-12-07T17:00:55Z"
+        },
+        {
+          "name": "Post Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T17:00:55Z",
+          "completed_at": "2026-12-07T17:00:56Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-07T17:00:56Z",
+          "completed_at": "2026-12-07T17:00:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-07T17:00:58Z",
+          "completed_at": "2026-12-07T17:00:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pratik-tarmale/switchboard/check-runs/146818302070",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000000002,
+      "runner_name": "GitHub Actions 1000000002",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 146818302832,
+      "run_id": 47873299962,
+      "workflow_name": "Switchboard CI",
+      "head_branch": "master",
+      "run_url": "https://api.github.com/repos/pratik-tarmale/switchboard/actions/runs/47873299962",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWKPAiM8AAAAiLw2DcA",
+      "head_sha": "3cec5c8f586e8c10b102d1f67b66abd5d31b7327",
+      "url": "https://api.github.com/repos/pratik-tarmale/switchboard/actions/jobs/146818302832",
+      "html_url": "https://github.com/pratik-tarmale/switchboard/actions/runs/47873299962/job/146818302832",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T16:59:59Z",
+      "started_at": "2026-12-07T17:00:02Z",
+      "completed_at": "2026-12-07T17:00:24Z",
+      "name": "quality-gates (ubuntu-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T17:00:03Z",
+          "completed_at": "2026-12-07T17:00:03Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T17:00:03Z",
+          "completed_at": "2026-12-07T17:00:05Z"
+        },
+        {
+          "name": "Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T17:00:05Z",
+          "completed_at": "2026-12-07T17:00:06Z"
+        },
+        {
+          "name": "Sync locked environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T17:00:06Z",
+          "completed_at": "2026-12-07T17:00:08Z"
+        },
+        {
+          "name": "Ruff lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T17:00:08Z",
+          "completed_at": "2026-12-07T17:00:08Z"
+        },
+        {
+          "name": "Ruff format check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T17:00:08Z",
+          "completed_at": "2026-12-07T17:00:08Z"
+        },
+        {
+          "name": "Mypy strict check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T17:00:08Z",
+          "completed_at": "2026-12-07T17:00:09Z"
+        },
+        {
+          "name": "Offline unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T17:00:09Z",
+          "completed_at": "2026-12-07T17:00:18Z"
+        },
+        {
+          "name": "Verify preserved evidence and scan credential patterns",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T17:00:18Z",
+          "completed_at": "2026-12-07T17:00:19Z"
+        },
+        {
+          "name": "Post Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T17:00:19Z",
+          "completed_at": "2026-12-07T17:00:20Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-07T17:00:20Z",
+          "completed_at": "2026-12-07T17:00:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-07T17:00:20Z",
+          "completed_at": "2026-12-07T17:00:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pratik-tarmale/switchboard/check-runs/146818302832",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000003,
+      "runner_name": "GitHub Actions 1000000003",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

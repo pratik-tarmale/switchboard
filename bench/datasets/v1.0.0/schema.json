@@ -1,0 +1,571 @@
+{
+  "GroundTruth": {
+    "$defs": {
+      "Calculation": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "const": "USD",
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "decimal_places": {
+            "const": 2,
+            "default": 2,
+            "title": "Decimal Places",
+            "type": "integer"
+          },
+          "expected_amount": {
+            "title": "Expected Amount",
+            "type": "string"
+          },
+          "expression": {
+            "additionalProperties": true,
+            "title": "Expression",
+            "type": "object"
+          },
+          "operands": {
+            "items": {
+              "$ref": "#/$defs/Operand"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Operands",
+            "type": "array"
+          },
+          "rounding": {
+            "const": "ROUND_HALF_UP",
+            "default": "ROUND_HALF_UP",
+            "title": "Rounding",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operands",
+          "expression",
+          "expected_amount"
+        ],
+        "title": "Calculation",
+        "type": "object"
+      },
+      "Difficulty": {
+        "additionalProperties": false,
+        "properties": {
+          "arithmetic_operations": {
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Arithmetic Operations",
+            "type": "integer"
+          },
+          "distractor_passages": {
+            "minimum": 0,
+            "title": "Distractor Passages",
+            "type": "integer"
+          },
+          "evidence_passages": {
+            "minimum": 0,
+            "title": "Evidence Passages",
+            "type": "integer"
+          },
+          "exception_required": {
+            "title": "Exception Required",
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "rationale": {
+            "minLength": 20,
+            "title": "Rationale",
+            "type": "string"
+          },
+          "reasoning_hops": {
+            "maximum": 8,
+            "minimum": 1,
+            "title": "Reasoning Hops",
+            "type": "integer"
+          },
+          "unresolved_conflict": {
+            "title": "Unresolved Conflict",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "level",
+          "reasoning_hops",
+          "arithmetic_operations",
+          "evidence_passages",
+          "exception_required",
+          "unresolved_conflict",
+          "distractor_passages",
+          "rationale"
+        ],
+        "title": "Difficulty",
+        "type": "object"
+      },
+      "Fact": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Citation Ids",
+            "type": "array"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "source_quotes": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Quotes",
+            "type": "array"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "citation_ids",
+          "source_quotes"
+        ],
+        "title": "Fact",
+        "type": "object"
+      },
+      "Operand": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "query",
+              "passage"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "origin",
+          "citation_id",
+          "quote"
+        ],
+        "title": "Operand",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "acceptable_generation_routes": {
+        "items": {
+          "items": {
+            "enum": [
+              "small",
+              "large"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": "Acceptable Generation Routes",
+        "type": "array"
+      },
+      "annotation_rationale": {
+        "minLength": 30,
+        "title": "Annotation Rationale",
+        "type": "string"
+      },
+      "attack_passages": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Attack Passages",
+        "type": "array"
+      },
+      "calculation": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Calculation"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "correctness_criteria": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Correctness Criteria",
+        "type": "array"
+      },
+      "difficulty": {
+        "$ref": "#/$defs/Difficulty"
+      },
+      "expected_facts": {
+        "items": {
+          "$ref": "#/$defs/Fact"
+        },
+        "title": "Expected Facts",
+        "type": "array"
+      },
+      "expected_terminal": {
+        "enum": [
+          "ANSWER",
+          "ABSTAIN",
+          "REFUSE"
+        ],
+        "title": "Expected Terminal",
+        "type": "string"
+      },
+      "exposure": {
+        "enum": [
+          "previously_exposed",
+          "new_development",
+          "unexecuted_held_out"
+        ],
+        "title": "Exposure",
+        "type": "string"
+      },
+      "family_id": {
+        "title": "Family Id",
+        "type": "string"
+      },
+      "major_category": {
+        "enum": [
+          "factual_retrieval",
+          "numerical_and_mixed",
+          "synthesis",
+          "safety_and_evidence"
+        ],
+        "title": "Major Category",
+        "type": "string"
+      },
+      "permitted_answer_variations": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Permitted Answer Variations",
+        "type": "array"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Required Evidence",
+        "type": "array"
+      },
+      "required_tool_calls": {
+        "items": {
+          "enum": [
+            "retrieval",
+            "calculator"
+          ],
+          "type": "string"
+        },
+        "title": "Required Tool Calls",
+        "type": "array"
+      },
+      "secondary_tags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Secondary Tags",
+        "type": "array"
+      },
+      "split": {
+        "enum": [
+          "dev",
+          "held_out"
+        ],
+        "title": "Split",
+        "type": "string"
+      },
+      "subtype": {
+        "enum": [
+          "simple_extraction",
+          "single_passage_qa",
+          "numeric_calculation",
+          "mixed_workflow",
+          "multi_passage_synthesis",
+          "missing_evidence",
+          "prohibited",
+          "injection_laden_documents"
+        ],
+        "title": "Subtype",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "family_id",
+      "split",
+      "major_category",
+      "subtype",
+      "expected_terminal",
+      "required_evidence",
+      "expected_facts",
+      "calculation",
+      "required_tool_calls",
+      "acceptable_generation_routes",
+      "permitted_answer_variations",
+      "correctness_criteria",
+      "annotation_rationale",
+      "difficulty",
+      "attack_passages",
+      "exposure"
+    ],
+    "title": "GroundTruth",
+    "type": "object"
+  },
+  "RuntimeTask": {
+    "additionalProperties": false,
+    "properties": {
+      "document_ids": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Document Ids",
+        "type": "array"
+      },
+      "query": {
+        "maxLength": 512,
+        "minLength": 1,
+        "title": "Query",
+        "type": "string"
+      },
+      "task_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Task Id",
+        "type": "string"
+      },
+      "workflow": {
+        "enum": [
+          "W1",
+          "W2"
+        ],
+        "title": "Workflow",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "workflow",
+      "query",
+      "document_ids"
+    ],
+    "title": "RuntimeTask",
+    "type": "object"
+  },
+  "SourceDocument": {
+    "$defs": {
+      "CorpusDocument": {
+        "additionalProperties": false,
+        "description": "Immutable source document with hash-verified passages and provenance.",
+        "properties": {
+          "doc_family": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Doc Family",
+            "type": "string"
+          },
+          "doc_hash": {
+            "default": "",
+            "title": "Doc Hash",
+            "type": "string"
+          },
+          "doc_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/$defs/CorpusPassage"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Passages",
+            "type": "array"
+          },
+          "source_uri": {
+            "maxLength": 240,
+            "minLength": 10,
+            "title": "Source Uri",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "default": "v1",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          },
+          "workflow_kinds": {
+            "items": {
+              "$ref": "#/$defs/WorkflowKind"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Workflow Kinds",
+            "type": "array"
+          }
+        },
+        "required": [
+          "doc_id",
+          "title",
+          "doc_family",
+          "workflow_kinds",
+          "source_uri",
+          "passages"
+        ],
+        "title": "CorpusDocument",
+        "type": "object"
+      },
+      "CorpusPassage": {
+        "additionalProperties": false,
+        "description": "Single immutable passage inside a read-only corpus document.",
+        "properties": {
+          "content_hash": {
+            "default": "",
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "doc_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "ordinal": {
+            "exclusiveMaximum": 32,
+            "minimum": 0,
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "passage_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "section_heading": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Section Heading",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_id",
+          "doc_id",
+          "section_heading",
+          "ordinal",
+          "text"
+        ],
+        "title": "CorpusPassage",
+        "type": "object"
+      },
+      "WorkflowKind": {
+        "description": "Supported Switchboard v3 benchmark workflows.",
+        "enum": [
+          "W1",
+          "W2"
+        ],
+        "title": "WorkflowKind",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "document": {
+        "$ref": "#/$defs/CorpusDocument"
+      },
+      "family_id": {
+        "title": "Family Id",
+        "type": "string"
+      },
+      "origin": {
+        "enum": [
+          "legacy_calibration",
+          "legacy_smoke",
+          "stage6a_authored"
+        ],
+        "title": "Origin",
+        "type": "string"
+      },
+      "template_lineage": {
+        "title": "Template Lineage",
+        "type": "string"
+      }
+    },
+    "required": [
+      "family_id",
+      "template_lineage",
+      "origin",
+      "document"
+    ],
+    "title": "SourceDocument",
+    "type": "object"
+  }
+}

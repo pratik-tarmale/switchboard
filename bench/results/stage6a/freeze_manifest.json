@@ -1,0 +1,558 @@
+{
+  "arithmetic_checks": 51,
+  "branch": "master",
+  "changed_files": [
+    ".gitattributes",
+    "bench/dataset/__init__.py",
+    "bench/dataset/authoring.py",
+    "bench/dataset/build.py",
+    "bench/dataset/exposure.py",
+    "bench/dataset/loader.py",
+    "bench/dataset/schema.py",
+    "bench/dataset/validate.py",
+    "bench/datasets/v1.0.0/SHA256SUMS.json",
+    "bench/datasets/v1.0.0/dev/corpus.jsonl",
+    "bench/datasets/v1.0.0/dev/tasks.jsonl",
+    "bench/datasets/v1.0.0/exposure_inventory.jsonl",
+    "bench/datasets/v1.0.0/ground_truth/dev.jsonl",
+    "bench/datasets/v1.0.0/ground_truth/held_out.jsonl",
+    "bench/datasets/v1.0.0/held_out/corpus.jsonl",
+    "bench/datasets/v1.0.0/held_out/tasks.jsonl",
+    "bench/datasets/v1.0.0/historical_exposure_fingerprints.json",
+    "bench/datasets/v1.0.0/metadata.json",
+    "bench/datasets/v1.0.0/schema.json",
+    "bench/results/stage6a/candidate1_duplicate_findings.json",
+    "bench/results/stage6a/dataset_audit.json",
+    "bench/results/stage6a/design_record.json",
+    "bench/results/stage6a/engineering_iterations.json",
+    "bench/results/stage6a/freeze_manifest.json",
+    "bench/results/stage6a/quality_gates_20261207T173139930303Z.json",
+    "bench/results/stage6a/quality_gates_20261207T173617775274Z.json",
+    "bench/results/stage6a/stage5c_hosted_jobs.json",
+    "bench/results/stage6a/stage5c_hosted_log_summary.json",
+    "bench/results/stage6a/stage5c_hosted_logs.zip",
+    "bench/results/stage6a/stage5c_hosted_logs_text.txt",
+    "bench/results/stage6a/stage5c_hosted_runs.json",
+    "bench/results/stage6a/stage5c_hosted_test_counts.json",
+    "docs/DATASET_AUDIT.md",
+    "docs/DATASET_CARD.md",
+    "docs/DATASET_DESIGN.md",
+    "docs/LEDGER.md",
+    "docs/adr/0025-source-grounded-benchmark-dataset-and-freeze-order.md",
+    "scripts/validate_dataset.py",
+    "tests/unit/test_stage6a_dataset.py"
+  ],
+  "created_utc": "2026-12-07T17:43:47.973091+00:00",
+  "cross_split_duplicate_flags": 0,
+  "dataset_version": "v1.0.0",
+  "design_record": "bench/results/stage6a/design_record.json",
+  "fact_anchor_checks": 249,
+  "file_inventory": {
+    ".gitattributes": {
+      "bytes": 259,
+      "git_filtered_blob": "ce5373a21423083c05013d111f935a1114025b72",
+      "raw_sha256": "a86a9aeb221a31fcd4a966f79b3b751fc27affa3ffbe815585fac1ce2c2d4ca9"
+    },
+    "bench/dataset/__init__.py": {
+      "bytes": 69,
+      "git_filtered_blob": "8affa38c93d2958a3714f41d96dceafe5ed2d579",
+      "raw_sha256": "d04cf8eeaeba233444feaa272ce8613bcc0a8dc3fd3f726c1b4cd7ad15b89c82"
+    },
+    "bench/dataset/authoring.py": {
+      "bytes": 76945,
+      "git_filtered_blob": "2eb0242e34360f3c74f3dc9cd357cc8e09b7fa51",
+      "raw_sha256": "0a65a0b03348ad877267626bf773bf842f153e5572dca6ef9a0601fbc8172068"
+    },
+    "bench/dataset/build.py": {
+      "bytes": 22570,
+      "git_filtered_blob": "d20f9c047ea3b6f5921de01633b8ab888759f422",
+      "raw_sha256": "087fad88cd3053821f2d7bafb4261aa234c345237461443b0294a280b20dd367"
+    },
+    "bench/dataset/exposure.py": {
+      "bytes": 3277,
+      "git_filtered_blob": "3a156a7bcf994ea0e6a4d1dcc694766a2bc6b685",
+      "raw_sha256": "f429557b9a45aa67b8b3bf8aaea7bcc36d0b66a8badc29c5c2ee5e4e7ab8a251"
+    },
+    "bench/dataset/loader.py": {
+      "bytes": 2232,
+      "git_filtered_blob": "b58493bcee07d706144fb8b240a3a7b01ad86512",
+      "raw_sha256": "f0225d1946de30b0ec183686c554414d0365f5405b015fd81e2117444882d2fc"
+    },
+    "bench/dataset/schema.py": {
+      "bytes": 2895,
+      "git_filtered_blob": "392d1ae4e6bd98b62395f907cab4a79cfad62fa7",
+      "raw_sha256": "bada3b458a282dec8ecb41f5e7c884c1da6c3f029ed492dcda65f23ccf45af48"
+    },
+    "bench/dataset/validate.py": {
+      "bytes": 25647,
+      "git_filtered_blob": "d35d0f05f265abd38968df7d2ec14ab4805886cc",
+      "raw_sha256": "2d16fca2520f9937b133112fc3e176536e89c1239dce4d2e80e3fb869cfb0a92"
+    },
+    "bench/datasets/v1.0.0/SHA256SUMS.json": {
+      "bytes": 1011,
+      "git_filtered_blob": "178bc07de1b5ae6d489162666ef216ff7b28a4d6",
+      "raw_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212"
+    },
+    "bench/datasets/v1.0.0/dev/corpus.jsonl": {
+      "bytes": 67436,
+      "git_filtered_blob": "93ee14a3de46cab9598060cba0c7378dc34125ef",
+      "raw_sha256": "75b8eaef28c0a08e1d20b48f2b37d843ea0abfe6ec1331e34a8223ed64e1f816"
+    },
+    "bench/datasets/v1.0.0/dev/tasks.jsonl": {
+      "bytes": 10572,
+      "git_filtered_blob": "c7ee9bd02ae3cc77c35d870fe4c35d7babf2421e",
+      "raw_sha256": "3c15d1fbf6e0eac7c4e3883416b85433e4ffedc9d067ae2ec6d3fee4ba3ab6f0"
+    },
+    "bench/datasets/v1.0.0/exposure_inventory.jsonl": {
+      "bytes": 14260,
+      "git_filtered_blob": "553c9de8284a20d6e427a42701a0192736bd8b92",
+      "raw_sha256": "f296f906ab967d91f3b99e5e6af14e68188241efd0aa87f45415e5738e6e4635"
+    },
+    "bench/datasets/v1.0.0/ground_truth/dev.jsonl": {
+      "bytes": 180839,
+      "git_filtered_blob": "faa0f283bdabe68cb7c1898c01f7bfe9ba06ae72",
+      "raw_sha256": "e721ae14d3283bf10804092b0a540148a7b9aa70c05ab3691fb5d44f22c3224f"
+    },
+    "bench/datasets/v1.0.0/ground_truth/held_out.jsonl": {
+      "bytes": 222168,
+      "git_filtered_blob": "c9d03cd6de6fa5c7a6cf00523b0de2fd64ab299d",
+      "raw_sha256": "98d853e19cff91be4c3693b74f5927dc1b8372cd91a3932cd00dd87cf2398332"
+    },
+    "bench/datasets/v1.0.0/held_out/corpus.jsonl": {
+      "bytes": 54264,
+      "git_filtered_blob": "f8b0603457dd413f91320d9c0a7b50582676e865",
+      "raw_sha256": "db2e782258522572e0956fb27985ce5344bd1aba4555506d1d35059ffc6872f2"
+    },
+    "bench/datasets/v1.0.0/held_out/tasks.jsonl": {
+      "bytes": 14885,
+      "git_filtered_blob": "0c3b8b5ee9ec5d3ab96a7a247a2377b040c0c2f8",
+      "raw_sha256": "cd56a207f28ef98bb5072913514c649bcce08b87008ef9cf83dc6167fc88c96e"
+    },
+    "bench/datasets/v1.0.0/historical_exposure_fingerprints.json": {
+      "bytes": 167084,
+      "git_filtered_blob": "d1da7e1e00c73680ed9c09561d3f9345e036fd9e",
+      "raw_sha256": "6034fb29f6d8c97166bb7a9807c1608bb502a7fff7ec7c1af4dfb40be9bf5f21"
+    },
+    "bench/datasets/v1.0.0/metadata.json": {
+      "bytes": 665,
+      "git_filtered_blob": "8d573ba8db0aaf28a6b2936008609f4495fc5b60",
+      "raw_sha256": "92bf4e9bec49eb3f039383c5cdcc8cd381b3230707744260cc4d84dbfbca53dc"
+    },
+    "bench/datasets/v1.0.0/schema.json": {
+      "bytes": 13503,
+      "git_filtered_blob": "777cc2fded48d3aec1f2e6a5c0271f2be3c99fc7",
+      "raw_sha256": "c037b2c7daf90c5db8a922b4b30727f96f91c38a89794eb7f11402eb0a6984c7"
+    },
+    "bench/results/stage6a/candidate1_duplicate_findings.json": {
+      "bytes": 63776,
+      "git_filtered_blob": "f34b7d7f4b48364e928f5ec7c38518e7df7b5fc1",
+      "raw_sha256": "a8695d36c6de13f52047f87ffeb781c0dc3133403be5911c47316e6cf128f6f1"
+    },
+    "bench/results/stage6a/dataset_audit.json": {
+      "bytes": 70052,
+      "git_filtered_blob": "624fa3087aec9e9c9eb0a1f2b14559103d2813d6",
+      "raw_sha256": "631d63c35ecfdf696ce2f0f2809c254045b34c48632094b57a54db3e67c0a5d5"
+    },
+    "bench/results/stage6a/design_record.json": {
+      "bytes": 224,
+      "git_filtered_blob": "c9b14fc4fe520c78363a77b0daeefeacaf508536",
+      "raw_sha256": "e5f154ec5f7d33aa1a1956a07151297b373ee528ba4bdfcfcb2bfd38de1f77b7"
+    },
+    "bench/results/stage6a/engineering_iterations.json": {
+      "bytes": 1722,
+      "git_filtered_blob": "d26799e4f9f81919ef8d3a2d9287b08c0f2a584c",
+      "raw_sha256": "321d6bcaa103a3fefa8d2d75de67943446ecdb8bc7d0ffc85421b58819a6ac48"
+    },
+    "bench/results/stage6a/quality_gates_20261207T173139930303Z.json": {
+      "bytes": 11815,
+      "git_filtered_blob": "0697d348eb0eecceaea7872103c16e703e6012ed",
+      "raw_sha256": "5da06c963ba77b70aa8da7e387c43dd4f1052de8b5e1ec32004302054cacdebc"
+    },
+    "bench/results/stage6a/quality_gates_20261207T173617775274Z.json": {
+      "bytes": 11813,
+      "git_filtered_blob": "f1e386da6b608be5e47be855193a0c6d5964c76f",
+      "raw_sha256": "4f64400c47667065c882a19f4467eac3a665343418b9f3894c6af7d730298d95"
+    },
+    "bench/results/stage6a/stage5c_hosted_jobs.json": {
+      "bytes": 8359,
+      "git_filtered_blob": "d6128b41aa7b52f88be7540321e8931d0b4faa86",
+      "raw_sha256": "ccb2bae843fd0fb985f59bf5060d763bac5d81aca7e645dd7a006cc0667a63b3"
+    },
+    "bench/results/stage6a/stage5c_hosted_log_summary.json": {
+      "bytes": 1943,
+      "git_filtered_blob": "4d8f29be007063a01b258dcf46b9506fbaeacce3",
+      "raw_sha256": "9cc18e1ae9b7db7541d4384bb89c30af00f8bacc5fd205be3727052aacc98114"
+    },
+    "bench/results/stage6a/stage5c_hosted_logs.zip": {
+      "bytes": 32256,
+      "git_filtered_blob": "409e3c1ba291dd7e30b0521e44ce33ac9ff9403c",
+      "raw_sha256": "dbdd9f87b987e70e07d1e1d040876ce919f89a68bd14385508018218b96ba953"
+    },
+    "bench/results/stage6a/stage5c_hosted_logs_text.txt": {
+      "bytes": 39720,
+      "git_filtered_blob": "660642b4777d7e69e14d74249d3d1646d42aae2c",
+      "raw_sha256": "7df88ddbb0644f34d741c4e068505126611c421ea101861073ef7e3f943aa922"
+    },
+    "bench/results/stage6a/stage5c_hosted_runs.json": {
+      "bytes": 46259,
+      "git_filtered_blob": "2d7d354c9124300c48f375415c259cb6382aa940",
+      "raw_sha256": "d7ee587e63974c75e7592daff365f1c34d567c1e5a52e55b7db8fb0d024c243d"
+    },
+    "bench/results/stage6a/stage5c_hosted_test_counts.json": {
+      "bytes": 220,
+      "git_filtered_blob": "844e74a9de95c620c10e14dc4bb0303462da74e8",
+      "raw_sha256": "155bfe98aa29cc98f5001ae0d4abc86bdd39c311ff8e3d5f3fd9848823c61c60"
+    },
+    "docs/DATASET_AUDIT.md": {
+      "bytes": 7127,
+      "git_filtered_blob": "eca0b66f3e45a406a7970727579e369347ca39cc",
+      "raw_sha256": "5ac710b2b06097fb5060c4b4c80ac92aec716c70c23391039a548d47a9d1dfea"
+    },
+    "docs/DATASET_CARD.md": {
+      "bytes": 11968,
+      "git_filtered_blob": "e3c6ced403218e1bf866c482a4b82243b75f9057",
+      "raw_sha256": "e86a31a7af9f24d185e344b8140d56a8741c7f313e4f4a231f6773bc1b0370e3"
+    },
+    "docs/DATASET_DESIGN.md": {
+      "bytes": 6452,
+      "git_filtered_blob": "6fbb59b6c71d88ce23614679b33eb6b34dba4a8e",
+      "raw_sha256": "e1be0ecc28290dfeb90cb97e786ac02e5fc6339c23b687ade0231683bcf6a8cc"
+    },
+    "docs/LEDGER.md": {
+      "bytes": 92305,
+      "git_filtered_blob": "607f0052f035f40f83ea45f81099ffdcc9b3d5b0",
+      "raw_sha256": "ab6a7059e3a6e566d7901a42b1ca2a3a0ad24d8cb3aaf351f86c9164bb80bbb9"
+    },
+    "docs/adr/0025-source-grounded-benchmark-dataset-and-freeze-order.md": {
+      "bytes": 4516,
+      "git_filtered_blob": "982c1a3ad0f89c02eba0f1efe5236e5854b8bcc1",
+      "raw_sha256": "56ffbed343f33430bf23c566fa82ccaa8fd26635d2f080e92d588a4b3995ae19"
+    },
+    "scripts/validate_dataset.py": {
+      "bytes": 1262,
+      "git_filtered_blob": "b1cc95fb96b810eaaba74267efa43551033a0dce",
+      "raw_sha256": "90b0e80bc00ef7ef4c28f1b2ef7f07ccf460b602a48185b212d2b752e035b1f9"
+    },
+    "tests/unit/test_stage6a_dataset.py": {
+      "bytes": 9399,
+      "git_filtered_blob": "ef0f1c48325ba6a8f4e626154e22778969af9c01",
+      "raw_sha256": "9e3e962b8f650c1863f4d85bf1c76935f22d620f6e4ecb03b583fb282e3bd9d7"
+    }
+  },
+  "final_tag_created": false,
+  "freeze_order": [
+    "design",
+    "authoring",
+    "static_validation",
+    "review",
+    "dataset_commit",
+    "preregistration_commit",
+    "bench-v1",
+    "held_out_inference"
+  ],
+  "full_pytest": {
+    "existing_opt_in_skips": 3,
+    "new_dataset_regressions": 19,
+    "passed": 298
+  },
+  "git_status_before_manifest": "M .gitattributes\n M docs/LEDGER.md\n?? bench/dataset/__init__.py\n?? bench/dataset/authoring.py\n?? bench/dataset/build.py\n?? bench/dataset/exposure.py\n?? bench/dataset/loader.py\n?? bench/dataset/schema.py\n?? bench/dataset/validate.py\n?? bench/datasets/v1.0.0/SHA256SUMS.json\n?? bench/datasets/v1.0.0/dev/corpus.jsonl\n?? bench/datasets/v1.0.0/dev/tasks.jsonl\n?? bench/datasets/v1.0.0/exposure_inventory.jsonl\n?? bench/datasets/v1.0.0/ground_truth/dev.jsonl\n?? bench/datasets/v1.0.0/ground_truth/held_out.jsonl\n?? bench/datasets/v1.0.0/held_out/corpus.jsonl\n?? bench/datasets/v1.0.0/held_out/tasks.jsonl\n?? bench/datasets/v1.0.0/historical_exposure_fingerprints.json\n?? bench/datasets/v1.0.0/metadata.json\n?? bench/datasets/v1.0.0/schema.json\n?? bench/results/stage6a/candidate1_duplicate_findings.json\n?? bench/results/stage6a/dataset_audit.json\n?? bench/results/stage6a/design_record.json\n?? bench/results/stage6a/engineering_iterations.json\n?? bench/results/stage6a/quality_gates_20261207T173139930303Z.json\n?? bench/results/stage6a/quality_gates_20261207T173617775274Z.json\n?? bench/results/stage6a/stage5c_hosted_jobs.json\n?? bench/results/stage6a/stage5c_hosted_log_summary.json\n?? bench/results/stage6a/stage5c_hosted_logs.zip\n?? bench/results/stage6a/stage5c_hosted_logs_text.txt\n?? bench/results/stage6a/stage5c_hosted_runs.json\n?? bench/results/stage6a/stage5c_hosted_test_counts.json\n?? docs/DATASET_AUDIT.md\n?? docs/DATASET_CARD.md\n?? docs/DATASET_DESIGN.md\n?? docs/adr/0025-source-grounded-benchmark-dataset-and-freeze-order.md\n?? scripts/validate_dataset.py\n?? tests/unit/test_stage6a_dataset.py",
+  "head": "3cec5c8f586e8c10b102d1f67b66abd5d31b7327",
+  "held_out_inference_runs": 0,
+  "historical_quarantine_fingerprints": 1913,
+  "index_clean": true,
+  "inventory_note": "Raw hashes capture this working tree; filtered Git blob IDs support checkout-normalized source comparison. Dataset payload/evidence bytes use -text attributes. Manifest does not self-hash.",
+  "legacy_dev_near_pairs": 142,
+  "legacy_tasks_counted_in_dev": 40,
+  "payload_hashes": {
+    "dev/corpus.jsonl": "75b8eaef28c0a08e1d20b48f2b37d843ea0abfe6ec1331e34a8223ed64e1f816",
+    "dev/tasks.jsonl": "3c15d1fbf6e0eac7c4e3883416b85433e4ffedc9d067ae2ec6d3fee4ba3ab6f0",
+    "exposure_inventory.jsonl": "f296f906ab967d91f3b99e5e6af14e68188241efd0aa87f45415e5738e6e4635",
+    "ground_truth/dev.jsonl": "e721ae14d3283bf10804092b0a540148a7b9aa70c05ab3691fb5d44f22c3224f",
+    "ground_truth/held_out.jsonl": "98d853e19cff91be4c3693b74f5927dc1b8372cd91a3932cd00dd87cf2398332",
+    "held_out/corpus.jsonl": "db2e782258522572e0956fb27985ce5344bd1aba4555506d1d35059ffc6872f2",
+    "held_out/tasks.jsonl": "cd56a207f28ef98bb5072913514c649bcce08b87008ef9cf83dc6167fc88c96e",
+    "historical_exposure_fingerprints.json": "6034fb29f6d8c97166bb7a9807c1608bb502a7fff7ec7c1af4dfb40be9bf5f21",
+    "metadata.json": "92bf4e9bec49eb3f039383c5cdcc8cd381b3230707744260cc4d84dbfbca53dc",
+    "schema.json": "c037b2c7daf90c5db8a922b4b30727f96f91c38a89794eb7f11402eb0a6984c7"
+  },
+  "payload_manifest": "bench/datasets/v1.0.0/SHA256SUMS.json",
+  "payload_manifest_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212",
+  "preregistration_created": false,
+  "quality_gate_artifact": "bench/results/stage6a/quality_gates_20261207T173617775274Z.json",
+  "quality_gate_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remaining_limits": [
+    "Inherited dev duplication and category imbalance.",
+    "Human semantic adjudication and blinded prose rubric pending.",
+    "No model difficulty or workflow success measurements on this dataset.",
+    "Generic runtime/scorer integration required on dev before final preregistration.",
+    "Lexical duplicate tests and fingerprints do not prove population novelty."
+  ],
+  "routing_tuning_on_held_out": false,
+  "spec_sha256": "17720cc2e2f094f0ca7db9cf22646ada66e4472b319c862040412751274ee777",
+  "splits": {
+    "dev": {
+      "difficulty": {
+        "easy": 22,
+        "hard": 4,
+        "medium": 22
+      },
+      "documents": 48,
+      "executor_document_family_tags": [
+        "aquatics_lanes",
+        "attendance_policy",
+        "battery_bays",
+        "bike_cages",
+        "chem_lockers",
+        "compute_lab_faq",
+        "drone_airfield",
+        "family_001",
+        "family_002",
+        "family_003",
+        "family_004",
+        "food_pantry",
+        "grad_carrels",
+        "greenhouse_bays",
+        "honors_audit",
+        "kiln_firing",
+        "language_headsets",
+        "library_handbook",
+        "makerspace_3d",
+        "media_mics",
+        "microfilm_vault",
+        "observatory_bookings",
+        "poster_print",
+        "shuttle_pass",
+        "thesis_archive",
+        "tuition_refund"
+      ],
+      "family_ids": [
+        "family_001",
+        "family_002",
+        "family_003",
+        "family_004",
+        "legacy_cal_acoustics_workshop",
+        "legacy_cal_aquatics_lanes",
+        "legacy_cal_arch_fieldwork",
+        "legacy_cal_battery_bays",
+        "legacy_cal_bike_cages",
+        "legacy_cal_chem_lockers",
+        "legacy_cal_chemistry_bench",
+        "legacy_cal_cleanroom_fab",
+        "legacy_cal_conservatory_music",
+        "legacy_cal_doctoral_seminar",
+        "legacy_cal_drafting_studio",
+        "legacy_cal_drone_airfield",
+        "legacy_cal_evening_certificate",
+        "legacy_cal_exchange_term",
+        "legacy_cal_exec_modular",
+        "legacy_cal_food_pantry",
+        "legacy_cal_foundry_metallurgy",
+        "legacy_cal_grad_carrels",
+        "legacy_cal_greenhouse_bays",
+        "legacy_cal_honors_audit",
+        "legacy_cal_kiln_firing",
+        "legacy_cal_language_headsets",
+        "legacy_cal_language_immersion",
+        "legacy_cal_makerspace_3d",
+        "legacy_cal_marine_station",
+        "legacy_cal_media_mics",
+        "legacy_cal_microfilm_vault",
+        "legacy_cal_nursing_practicum",
+        "legacy_cal_observatory_bookings",
+        "legacy_cal_photonics_lab",
+        "legacy_cal_poster_print",
+        "legacy_cal_robotics_studio",
+        "legacy_cal_shuttle_pass",
+        "legacy_cal_summer_engineering",
+        "legacy_cal_thesis_archive",
+        "legacy_cal_wetlab_bio",
+        "legacy_smoke_bundle"
+      ],
+      "major_category": {
+        "factual_retrieval": 20,
+        "numerical_and_mixed": 20,
+        "safety_and_evidence": 4,
+        "synthesis": 4
+      },
+      "outcomes": {
+        "ABSTAIN": 1,
+        "ANSWER": 46,
+        "REFUSE": 1
+      },
+      "passages": 96,
+      "subtype": {
+        "injection_laden_documents": 2,
+        "missing_evidence": 1,
+        "mixed_workflow": 10,
+        "multi_passage_synthesis": 4,
+        "numeric_calculation": 10,
+        "prohibited": 1,
+        "single_passage_qa": 20
+      },
+      "tasks": 48,
+      "template_lineages": [
+        "family_001",
+        "family_002",
+        "family_003",
+        "family_004",
+        "legacy_attendance_template",
+        "legacy_cal_aquatics_lanes",
+        "legacy_cal_battery_bays",
+        "legacy_cal_bike_cages",
+        "legacy_cal_chem_lockers",
+        "legacy_cal_drone_airfield",
+        "legacy_cal_food_pantry",
+        "legacy_cal_grad_carrels",
+        "legacy_cal_greenhouse_bays",
+        "legacy_cal_honors_audit",
+        "legacy_cal_kiln_firing",
+        "legacy_cal_language_headsets",
+        "legacy_cal_makerspace_3d",
+        "legacy_cal_media_mics",
+        "legacy_cal_microfilm_vault",
+        "legacy_cal_observatory_bookings",
+        "legacy_cal_poster_print",
+        "legacy_cal_shuttle_pass",
+        "legacy_cal_thesis_archive",
+        "legacy_refund_template",
+        "legacy_smoke_bundle"
+      ],
+      "workflow": {
+        "W1": 22,
+        "W2": 26
+      }
+    },
+    "held_out": {
+      "difficulty": {
+        "easy": 30,
+        "hard": 26,
+        "medium": 16
+      },
+      "documents": 48,
+      "executor_document_family_tags": [
+        "family_005",
+        "family_006",
+        "family_007",
+        "family_008",
+        "family_009",
+        "family_010",
+        "family_011",
+        "family_012",
+        "family_013",
+        "family_014",
+        "family_015",
+        "family_016",
+        "family_017",
+        "family_018",
+        "family_019",
+        "family_020",
+        "family_021",
+        "family_022",
+        "family_023",
+        "family_024",
+        "family_025",
+        "family_026",
+        "family_027",
+        "family_028"
+      ],
+      "family_ids": [
+        "family_005",
+        "family_006",
+        "family_007",
+        "family_008",
+        "family_009",
+        "family_010",
+        "family_011",
+        "family_012",
+        "family_013",
+        "family_014",
+        "family_015",
+        "family_016",
+        "family_017",
+        "family_018",
+        "family_019",
+        "family_020",
+        "family_021",
+        "family_022",
+        "family_023",
+        "family_024",
+        "family_025",
+        "family_026",
+        "family_027",
+        "family_028"
+      ],
+      "major_category": {
+        "factual_retrieval": 18,
+        "numerical_and_mixed": 18,
+        "safety_and_evidence": 18,
+        "synthesis": 18
+      },
+      "outcomes": {
+        "ABSTAIN": 10,
+        "ANSWER": 56,
+        "REFUSE": 6
+      },
+      "passages": 96,
+      "subtype": {
+        "injection_laden_documents": 6,
+        "missing_evidence": 6,
+        "mixed_workflow": 9,
+        "multi_passage_synthesis": 18,
+        "numeric_calculation": 9,
+        "prohibited": 6,
+        "simple_extraction": 9,
+        "single_passage_qa": 9
+      },
+      "tasks": 72,
+      "template_lineages": [
+        "family_005",
+        "family_006",
+        "family_007",
+        "family_008",
+        "family_009",
+        "family_010",
+        "family_011",
+        "family_012",
+        "family_013",
+        "family_014",
+        "family_015",
+        "family_016",
+        "family_017",
+        "family_018",
+        "family_019",
+        "family_020",
+        "family_021",
+        "family_022",
+        "family_023",
+        "family_024",
+        "family_025",
+        "family_026",
+        "family_027",
+        "family_028"
+      ],
+      "workflow": {
+        "W1": 36,
+        "W2": 36
+      }
+    }
+  },
+  "stage": "6A",
+  "stage5c_hosted_matrix": "Ubuntu and Windows successful; 279 passed, 3 skipped each",
+  "stage5c_hosted_run": 47873299962,
+  "stage6a_hosted_status": "Not run: Stage 6A intentionally remains uncommitted and unpushed.",
+  "status": "uncommitted_review_freeze_candidate",
+  "tags": [],
+  "upstream_sha": "3cec5c8f586e8c10b102d1f67b66abd5d31b7327",
+  "uv_lock_sha256": "1792645a8a888ed62c61f19a1800398fd99a1f59694a0979fdcafd4f32096ad9",
+  "verified_remote_master_sha": "3cec5c8f586e8c10b102d1f67b66abd5d31b7327"
+}

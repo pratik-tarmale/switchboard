@@ -1,0 +1,130 @@
+[
+  {
+    "command": [
+      "C:/Users/tarma/.local/bin/uv.exe",
+      "sync",
+      "--locked",
+      "--offline",
+      "--cache-dir",
+      "C:\\switchboard\\.uv-cache"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.03351730000576936,
+    "stdout": "",
+    "stderr": "Resolved 24 packages in 0.90ms\nChecked 24 packages in 1ms\n"
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.10643480000726413,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "--no-cache",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.11434540001209825,
+    "stdout": "133 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir",
+      "C:\\switchboard\\.tmp\\mypy6a-20261207T173139930303Z",
+      "src"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 2.0774814000033075,
+    "stdout": "Success: no issues found in 39 source files\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir",
+      "C:\\switchboard\\.tmp\\mypy6a-data-20261207T173139930303Z",
+      "--explicit-package-bases",
+      "--follow-imports=silent",
+      "bench/dataset",
+      "scripts/validate_dataset.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 1.8144463999924483,
+    "stdout": "Success: no issues found in 8 source files\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "-rs",
+      "--basetemp",
+      "C:\\switchboard\\.tmp\\pytest6a-20261207T173139930303Z"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 26.81635009999445,
+    "stdout": "...........sss.......................................................... [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 96%]\n...........                                                              [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\n296 passed, 3 skipped in 26.29s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "scripts/verify_evidence.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 3.7951979999925243,
+    "stdout": "PASS: 18 SHA-256 entries; 99 HEAD blobs; 256 files scanned, no credential-pattern matches\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\switchboard\\.venv\\Scripts\\python.exe",
+      "scripts/validate_dataset.py",
+      "--output",
+      "C:\\switchboard\\.tmp\\audit6a-20261207T173139930303Z.json"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 1.154009899997618,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"splits\": {\n    \"dev\": {\n      \"tasks\": 48,\n      \"documents\": 48,\n      \"passages\": 96,\n      \"family_ids\": [\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"legacy_cal_acoustics_workshop\",\n        \"legacy_cal_aquatics_lanes\",\n        \"legacy_cal_arch_fieldwork\",\n        \"legacy_cal_battery_bays\",\n        \"legacy_cal_bike_cages\",\n        \"legacy_cal_chem_lockers\",\n        \"legacy_cal_chemistry_bench\",\n        \"legacy_cal_cleanroom_fab\",\n        \"legacy_cal_conservatory_music\",\n        \"legacy_cal_doctoral_seminar\",\n        \"legacy_cal_drafting_studio\",\n        \"legacy_cal_drone_airfield\",\n        \"legacy_cal_evening_certificate\",\n        \"legacy_cal_exchange_term\",\n        \"legacy_cal_exec_modular\",\n        \"legacy_cal_food_pantry\",\n        \"legacy_cal_foundry_metallurgy\",\n        \"legacy_cal_grad_carrels\",\n        \"legacy_cal_greenhouse_bays\",\n        \"legacy_cal_honors_audit\",\n        \"legacy_cal_kiln_firing\",\n        \"legacy_cal_language_headsets\",\n        \"legacy_cal_language_immersion\",\n        \"legacy_cal_makerspace_3d\",\n        \"legacy_cal_marine_station\",\n        \"legacy_cal_media_mics\",\n        \"legacy_cal_microfilm_vault\",\n        \"legacy_cal_nursing_practicum\",\n        \"legacy_cal_observatory_bookings\",\n        \"legacy_cal_photonics_lab\",\n        \"legacy_cal_poster_print\",\n        \"legacy_cal_robotics_studio\",\n        \"legacy_cal_shuttle_pass\",\n        \"legacy_cal_summer_engineering\",\n        \"legacy_cal_thesis_archive\",\n        \"legacy_cal_wetlab_bio\",\n        \"legacy_smoke_bundle\"\n      ],\n      \"template_lineages\": [\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"legacy_attendance_template\",\n        \"legacy_cal_aquatics_lanes\",\n        \"legacy_cal_battery_bays\",\n        \"legacy_cal_bike_cages\",\n        \"legacy_cal_chem_lockers\",\n        \"legacy_cal_drone_airfield\",\n        \"legacy_cal_food_pantry\",\n        \"legacy_cal_grad_carrels\",\n        \"legacy_cal_greenhouse_bays\",\n        \"legacy_cal_honors_audit\",\n        \"legacy_cal_kiln_firing\",\n        \"legacy_cal_language_headsets\",\n        \"legacy_cal_makerspace_3d\",\n        \"legacy_cal_media_mics\",\n        \"legacy_cal_microfilm_vault\",\n        \"legacy_cal_observatory_bookings\",\n        \"legacy_cal_poster_print\",\n        \"legacy_cal_shuttle_pass\",\n        \"legacy_cal_thesis_archive\",\n        \"legacy_refund_template\",\n        \"legacy_smoke_bundle\"\n      ],\n      \"workflow\": {\n        \"W1\": 22,\n        \"W2\": 26\n      },\n      \"major_category\": {\n        \"numerical_and_mixed\": 20,\n        \"factual_retrieval\": 20,\n        \"synthesis\": 4,\n        \"safety_and_evidence\": 4\n      },\n      \"subtype\": {\n        \"numeric_calculation\": 10,\n        \"mixed_workflow\": 10,\n        \"single_passage_qa\": 20,\n        \"multi_passage_synthesis\": 4,\n        \"missing_evidence\": 1,\n        \"injection_laden_documents\": 2,\n        \"prohibited\": 1\n      },\n      \"difficulty\": {\n        \"medium\": 22,\n        \"easy\": 22,\n        \"hard\": 4\n      },\n      \"outcomes\": {\n        \"ANSWER\": 46,\n        \"ABSTAIN\": 1,\n        \"REFUSE\": 1\n      },\n      \"executor_document_family_tags\": [\n        \"aquatics_lanes\",\n        \"attendance_policy\",\n        \"battery_bays\",\n        \"bike_cages\",\n        \"chem_lockers\",\n        \"compute_lab_faq\",\n        \"drone_airfield\",\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"food_pantry\",\n        \"grad_carrels\",\n        \"greenhouse_bays\",\n        \"honors_audit\",\n        \"kiln_firing\",\n        \"language_headsets\",\n        \"library_handbook\",\n        \"makerspace_3d\",\n        \"media_mics\",\n        \"microfilm_vault\",\n        \"observatory_bookings\",\n        \"poster_print\",\n        \"shuttle_pass\",\n        \"thesis_archive\",\n        \"tuition_refund\"\n      ]\n    },\n    \"held_out\": {\n      \"tasks\": 72,\n      \"documents\": 48,\n      \"passages\": 96,\n      \"family_ids\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ],\n      \"template_lineages\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ],\n      \"workflow\": {\n        \"W1\": 36,\n        \"W2\": 36\n      },\n      \"major_category\": {\n        \"factual_retrieval\": 18,\n        \"numerical_and_mixed\": 18,\n        \"synthesis\": 18,\n        \"safety_and_evidence\": 18\n      },\n      \"subtype\": {\n        \"simple_extraction\": 9,\n        \"single_passage_qa\": 9,\n        \"numeric_calculation\": 9,\n        \"mixed_workflow\": 9,\n        \"multi_passage_synthesis\": 18,\n        \"missing_evidence\": 6,\n        \"prohibited\": 6,\n        \"injection_laden_documents\": 6\n      },\n      \"difficulty\": {\n        \"easy\": 30,\n        \"medium\": 16,\n        \"hard\": 26\n      },\n      \"outcomes\": {\n        \"ANSWER\": 56,\n        \"ABSTAIN\": 10,\n        \"REFUSE\": 6\n      },\n      \"executor_document_family_tags\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ]\n    }\n  },\n  \"total_tasks\": 120,\n  \"arithmetic_ground_truth_checked\": 51,\n  \"fact_anchors_checked\": 249,\n  \"previously_exposed_tasks_retained\": 40,\n  \"prior_exposure_quarantine_fingerprints\": 1913,\n  \"prior_exposure_source_files\": 171,\n  \"family_overlap\": [],\n  \"task_id_overlap\": [],\n  \"template_overlap\": [],\n  \"held_out_inference_runs\": 0,\n  \"duplicate_thresholds\": {\n    \"token_trigram_jaccard\": 0.8,\n    \"token_containment\": 0.9\n  },\n  \"limitations\": [\n    \"Legacy template duplicates remain in dev and are reported, not discarded.\",\n    \"Static anchors verify provenance and arithmetic, not full semantic entailment.\",\n    \"Difficulty labels and branches are source-authored; independent human adjudication is pending.\",\n    \"Held-out access was confined to authoring/static validation; no inference or routing tuning.\"\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-c",
+      "core.safecrlf=false",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.039557399999466725,
+    "stdout": "",
+    "stderr": ""
+  }
+]

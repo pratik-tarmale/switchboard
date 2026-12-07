@@ -1,2 +1,6 @@
 # Preserve the captured bytes of Stage 5C evidence on every checkout platform.
 bench/results/stage5c* -text
+# Dataset freeze and Stage 6A evidence are raw-byte integrity artifacts.
+bench/datasets/** -text
+bench/results/stage6a/** -text
+docs/DATASET*.md -text

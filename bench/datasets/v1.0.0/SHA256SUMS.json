@@ -1,0 +1,15 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "dev/corpus.jsonl": "75b8eaef28c0a08e1d20b48f2b37d843ea0abfe6ec1331e34a8223ed64e1f816",
+    "dev/tasks.jsonl": "3c15d1fbf6e0eac7c4e3883416b85433e4ffedc9d067ae2ec6d3fee4ba3ab6f0",
+    "exposure_inventory.jsonl": "f296f906ab967d91f3b99e5e6af14e68188241efd0aa87f45415e5738e6e4635",
+    "ground_truth/dev.jsonl": "e721ae14d3283bf10804092b0a540148a7b9aa70c05ab3691fb5d44f22c3224f",
+    "ground_truth/held_out.jsonl": "98d853e19cff91be4c3693b74f5927dc1b8372cd91a3932cd00dd87cf2398332",
+    "held_out/corpus.jsonl": "db2e782258522572e0956fb27985ce5344bd1aba4555506d1d35059ffc6872f2",
+    "held_out/tasks.jsonl": "cd56a207f28ef98bb5072913514c649bcce08b87008ef9cf83dc6167fc88c96e",
+    "historical_exposure_fingerprints.json": "6034fb29f6d8c97166bb7a9807c1608bb502a7fff7ec7c1af4dfb40be9bf5f21",
+    "metadata.json": "92bf4e9bec49eb3f039383c5cdcc8cd381b3230707744260cc4d84dbfbca53dc",
+    "schema.json": "c037b2c7daf90c5db8a922b4b30727f96f91c38a89794eb7f11402eb0a6984c7"
+  }
+}

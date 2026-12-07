@@ -1,0 +1,497 @@
+FILE 0_quality-gates (ubuntu-latest).txt
+﻿2026-12-07T17:00:03.0110101Z Current runner version: '2.338.2'
+2026-12-07T17:00:03.0126137Z ##[group]Runner Image Provisioner
+2026-12-07T17:00:03.0126684Z Hosted Compute Agent
+2026-12-07T17:00:03.0127079Z Version: 20261111.635
+2026-12-07T17:00:03.0127456Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T17:00:03.0127869Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T17:00:03.0128324Z Worker ID: {14982ea1-f7fe-4eae-88b2-698a3f1920bf}
+2026-12-07T17:00:03.0128723Z Region: centralus
+2026-12-07T17:00:03.0129033Z Cloud: Azure
+2026-12-07T17:00:03.0129382Z ##[endgroup]
+2026-12-07T17:00:03.0130236Z ##[group]Operating System
+2026-12-07T17:00:03.0130683Z Ubuntu
+2026-12-07T17:00:03.0130987Z 26.04.1
+2026-12-07T17:00:03.0131273Z LTS
+2026-12-07T17:00:03.0131696Z ##[endgroup]
+2026-12-07T17:00:03.0132015Z ##[group]Runner Image
+2026-12-07T17:00:03.0132398Z Image: ubuntu-26.04
+2026-12-07T17:00:03.0132731Z Version: 20261129.15.1
+2026-12-07T17:00:03.0133472Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T17:00:03.0134294Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T17:00:03.0134874Z ##[endgroup]
+2026-12-07T17:00:03.0135559Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T17:00:03.0136948Z Contents: read
+2026-12-07T17:00:03.0137292Z Metadata: read
+2026-12-07T17:00:03.0137648Z Packages: read
+2026-12-07T17:00:03.0138025Z ##[endgroup]
+2026-12-07T17:00:03.0139218Z Secret source: Actions
+2026-12-07T17:00:03.0139986Z Cache mode: write
+2026-12-07T17:00:03.0140430Z Prepare workflow directory
+2026-12-07T17:00:03.0335623Z Prepare all required actions
+2026-12-07T17:00:03.0377817Z Getting action download info
+2026-12-07T17:00:03.3106228Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T17:00:03.3743936Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
+2026-12-07T17:00:03.8655814Z Complete job name: quality-gates (ubuntu-latest)
+2026-12-07T17:00:03.9148359Z ##[group]Run actions/checkout@v4
+2026-12-07T17:00:03.9148755Z with:
+2026-12-07T17:00:03.9149000Z   repository: pratik-tarmale/switchboard
+2026-12-07T17:00:03.9151002Z   token: ***
+2026-12-07T17:00:03.9151230Z   ssh-strict: true
+2026-12-07T17:00:03.9151465Z   ssh-user: git
+2026-12-07T17:00:03.9151705Z   persist-credentials: true
+2026-12-07T17:00:03.9151967Z   clean: true
+2026-12-07T17:00:03.9152208Z   sparse-checkout-cone-mode: true
+2026-12-07T17:00:03.9152484Z   fetch-depth: 1
+2026-12-07T17:00:03.9152716Z   fetch-tags: false
+2026-12-07T17:00:03.9152957Z   show-progress: true
+2026-12-07T17:00:03.9153198Z   lfs: false
+2026-12-07T17:00:03.9153420Z   submodules: false
+2026-12-07T17:00:03.9153667Z   set-safe-directory: true
+2026-12-07T17:00:03.9153937Z   allow-unsafe-pr-checkout: false
+2026-12-07T17:00:03.9154286Z ##[endgroup]
+2026-12-07T17:00:04.2648803Z Syncing repository: pratik-tarmale/switchboard
+2026-12-07T17:00:04.2650372Z ##[group]Getting Git version info
+2026-12-07T17:00:04.2651002Z Working directory is '/home/runner/work/switchboard/switchboard'
+2026-12-07T17:00:04.2651823Z [command]/usr/bin/git version
+2026-12-07T17:00:04.2667412Z git version 2.56.1
+2026-12-07T17:00:04.2679997Z ##[endgroup]
+2026-12-07T17:00:04.2690407Z Temporarily overriding HOME='/home/runner/work/_temp/1e2779c9-56eb-4cae-acae-1a0001bcad4e' before making global git config changes
+2026-12-07T17:00:04.2691569Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:00:04.2693783Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/switchboard/switchboard
+2026-12-07T17:00:04.2745270Z Deleting the contents of '/home/runner/work/switchboard/switchboard'
+2026-12-07T17:00:04.2747252Z ##[group]Initializing the repository
+2026-12-07T17:00:04.2750066Z [command]/usr/bin/git init /home/runner/work/switchboard/switchboard
+2026-12-07T17:00:04.2836320Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T17:00:04.2837556Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T17:00:04.2838573Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T17:00:04.2839321Z hint: call:
+2026-12-07T17:00:04.2839906Z hint:
+2026-12-07T17:00:04.2840590Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T17:00:04.2840971Z hint:
+2026-12-07T17:00:04.2841293Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T17:00:04.2841783Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T17:00:04.2842167Z hint:
+2026-12-07T17:00:04.2842392Z hint: 	git branch -m <name>
+2026-12-07T17:00:04.2842674Z hint:
+2026-12-07T17:00:04.2843138Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T17:00:04.2850149Z Initialized empty Git repository in /home/runner/work/switchboard/switchboard/.git/
+2026-12-07T17:00:04.2858395Z [command]/usr/bin/git remote add origin https://github.com/pratik-tarmale/switchboard
+2026-12-07T17:00:04.2908846Z ##[endgroup]
+2026-12-07T17:00:04.2909488Z ##[group]Disabling automatic garbage collection
+2026-12-07T17:00:04.2912073Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T17:00:04.2950002Z ##[endgroup]
+2026-12-07T17:00:04.2950699Z ##[group]Setting up auth
+2026-12-07T17:00:04.2951387Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:00:04.2976536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T17:00:04.3353799Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:00:04.3382419Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T17:00:04.3586257Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:00:04.3611949Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T17:00:04.3817504Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T17:00:04.3847853Z ##[endgroup]
+2026-12-07T17:00:04.3848478Z ##[group]Fetching the repository
+2026-12-07T17:00:04.3854442Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3cec5c8f586e8c10b102d1f67b66abd5d31b7327:refs/remotes/origin/master
+2026-12-07T17:00:05.0811975Z From https://github.com/pratik-tarmale/switchboard
+2026-12-07T17:00:05.0813150Z  * [new ref]         3cec5c8f586e8c10b102d1f67b66abd5d31b7327 -> origin/master
+2026-12-07T17:00:05.0815856Z ##[endgroup]
+2026-12-07T17:00:05.0816593Z ##[group]Determining the checkout info
+2026-12-07T17:00:05.0818137Z ##[endgroup]
+2026-12-07T17:00:05.0823316Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T17:00:05.0869889Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T17:00:05.0896227Z ##[group]Checking out the ref
+2026-12-07T17:00:05.0899193Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-12-07T17:00:05.1192562Z Reset branch 'master'
+2026-12-07T17:00:05.1200603Z branch 'master' set up to track 'origin/master'.
+2026-12-07T17:00:05.1208172Z ##[endgroup]
+2026-12-07T17:00:05.1249469Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T17:00:05.1269506Z 3cec5c8f586e8c10b102d1f67b66abd5d31b7327
+2026-12-07T17:00:05.1529932Z ##[group]Run astral-sh/setup-uv@v5
+2026-12-07T17:00:05.1530686Z with:
+2026-12-07T17:00:05.1531252Z   enable-cache: true
+2026-12-07T17:00:05.1535803Z   github-token: ***
+2026-12-07T17:00:05.1536532Z   cache-dependency-glob: **/uv.lock
+**/requirements*.txt
+
+2026-12-07T17:00:05.1537454Z   prune-cache: true
+2026-12-07T17:00:05.1538222Z   ignore-nothing-to-cache: false
+2026-12-07T17:00:05.1538897Z   ignore-empty-workdir: false
+2026-12-07T17:00:05.1539585Z ##[endgroup]
+2026-12-07T17:00:05.2687409Z (node:2201) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:00:05.2689846Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:00:05.7029092Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-07T17:00:06.1254018Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/fe9e197f-12a8-44f9-bfb9-65b4deacf88e -f /home/runner/work/_temp/892575df-3382-44e1-b6e5-557be2a57de3
+2026-12-07T17:00:06.4889908Z Added /home/runner/.local/bin to the path
+2026-12-07T17:00:06.4900422Z Added /opt/hostedtoolcache/uv/0.13.13/x86_64 to the path
+2026-12-07T17:00:06.4919251Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:06.4919875Z Successfully installed uv version 0.13.13
+2026-12-07T17:00:06.4920254Z Searching files using cache dependency glob: **/uv.lock,**/requirements*.txt
+2026-12-07T17:00:06.5101278Z /home/runner/work/switchboard/switchboard/uv.lock
+2026-12-07T17:00:06.5112890Z Found 1 files to hash.
+2026-12-07T17:00:06.5911533Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-ab698295ddea374e099b194dd69b34375f66cd1148c6bdb5f191a394cf4bba5b
+2026-12-07T17:00:06.7169928Z No GitHub Actions cache found for key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-ab698295ddea374e099b194dd69b34375f66cd1148c6bdb5f191a394cf4bba5b
+2026-12-07T17:00:06.7354017Z ##[group]Run uv sync --locked
+2026-12-07T17:00:06.7354232Z [36;1muv sync --locked[0m
+2026-12-07T17:00:06.7386107Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:06.7386269Z env:
+2026-12-07T17:00:06.7386430Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:06.7386641Z ##[endgroup]
+2026-12-07T17:00:06.8967500Z Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.2MiB)
+2026-12-07T17:00:07.5862403Z  Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+2026-12-07T17:00:07.6767194Z Using CPython 3.12.16
+2026-12-07T17:00:07.6767447Z Creating virtual environment at: .venv
+2026-12-07T17:00:07.6782629Z Resolved 24 packages in 0.55ms
+2026-12-07T17:00:07.6815288Z    Building switchboard @ file:///home/runner/work/switchboard/switchboard
+2026-12-07T17:00:07.7307410Z Downloading mypy (14.8MiB)
+2026-12-07T17:00:07.7308360Z Downloading pygments (1.2MiB)
+2026-12-07T17:00:07.7310502Z Downloading ast-serialize (1.3MiB)
+2026-12-07T17:00:07.7311193Z Downloading ruff (10.2MiB)
+2026-12-07T17:00:07.7314649Z Downloading pydantic-core (2.2MiB)
+2026-12-07T17:00:07.7951670Z  Downloaded ast-serialize
+2026-12-07T17:00:07.7999215Z  Downloaded pygments
+2026-12-07T17:00:07.8008234Z  Downloaded pydantic-core
+2026-12-07T17:00:07.8508986Z  Downloaded ruff
+2026-12-07T17:00:07.9139161Z  Downloaded mypy
+2026-12-07T17:00:08.2377397Z       Built switchboard @ file:///home/runner/work/switchboard/switchboard
+2026-12-07T17:00:08.2385530Z Prepared 23 packages in 559ms
+2026-12-07T17:00:08.2639616Z Installed 23 packages in 25ms
+2026-12-07T17:00:08.2640010Z  + annotated-types==0.8.0
+2026-12-07T17:00:08.2640231Z  + anyio==4.16.0
+2026-12-07T17:00:08.2640442Z  + ast-serialize==0.13.1
+2026-12-07T17:00:08.2640733Z  + certifi==2026.11.20
+2026-12-07T17:00:08.2640977Z  + h11==0.16.0
+2026-12-07T17:00:08.2641158Z  + httpcore==1.0.9
+2026-12-07T17:00:08.2641344Z  + httpx==0.29.0
+2026-12-07T17:00:08.2641531Z  + idna==3.21
+2026-12-07T17:00:08.2641722Z  + iniconfig==2.3.1
+2026-12-07T17:00:08.2641949Z  + librt==0.17.0
+2026-12-07T17:00:08.2642134Z  + mypy==2.4.1
+2026-12-07T17:00:08.2642332Z  + mypy-extensions==1.2.0
+2026-12-07T17:00:08.2642540Z  + packaging==26.4
+2026-12-07T17:00:08.2642727Z  + pathspec==1.1.1
+2026-12-07T17:00:08.2643074Z  + pluggy==1.7.0
+2026-12-07T17:00:08.2643319Z  + pydantic==2.14.4
+2026-12-07T17:00:08.2643895Z  + pydantic-core==2.50.5
+2026-12-07T17:00:08.2644120Z  + pygments==2.21.0
+2026-12-07T17:00:08.2644314Z  + pytest==9.2.0
+2026-12-07T17:00:08.2644508Z  + ruff==0.17.6
+2026-12-07T17:00:08.2644826Z  + switchboard==0.1.0 (from file:///home/runner/work/switchboard/switchboard)
+2026-12-07T17:00:08.2645187Z  + typing-extensions==4.16.0
+2026-12-07T17:00:08.2645450Z  + typing-inspection==0.4.5
+2026-12-07T17:00:08.2772001Z ##[group]Run uv run ruff check .
+2026-12-07T17:00:08.2772205Z [36;1muv run ruff check .[0m
+2026-12-07T17:00:08.2800565Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:08.2800716Z env:
+2026-12-07T17:00:08.2800868Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:08.2801052Z ##[endgroup]
+2026-12-07T17:00:08.3430878Z All checks passed!
+2026-12-07T17:00:08.3472306Z ##[group]Run uv run ruff format --check .
+2026-12-07T17:00:08.3472511Z [36;1muv run ruff format --check .[0m
+2026-12-07T17:00:08.3500532Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:08.3500678Z env:
+2026-12-07T17:00:08.3500836Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:08.3501013Z ##[endgroup]
+2026-12-07T17:00:08.3801146Z 122 files already formatted
+2026-12-07T17:00:08.3837552Z ##[group]Run uv run mypy src
+2026-12-07T17:00:08.3837725Z [36;1muv run mypy src[0m
+2026-12-07T17:00:08.3864779Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:08.3864920Z env:
+2026-12-07T17:00:08.3865061Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:08.3865237Z ##[endgroup]
+2026-12-07T17:00:09.8048426Z Success: no issues found in 39 source files
+2026-12-07T17:00:09.8190846Z ##[group]Run uv run pytest -q -rs
+2026-12-07T17:00:09.8191035Z [36;1muv run pytest -q -rs[0m
+2026-12-07T17:00:09.8217191Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:09.8217326Z env:
+2026-12-07T17:00:09.8217479Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:09.8217650Z ##[endgroup]
+2026-12-07T17:00:15.4415177Z ...........sss.......................................................... [ 25%]
+2026-12-07T17:00:18.4957507Z ........................................................................ [ 51%]
+2026-12-07T17:00:18.5388060Z ........................................................................ [ 76%]
+2026-12-07T17:00:18.8747800Z ..................................................................       [100%]
+2026-12-07T17:00:18.8748195Z =========================== short test summary info ============================
+2026-12-07T17:00:18.8748858Z SKIPPED [1] tests/integration/test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:18.8749585Z SKIPPED [1] tests/integration/test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:18.8750429Z SKIPPED [1] tests/integration/test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:18.8750894Z 279 passed, 3 skipped in 8.62s
+2026-12-07T17:00:18.9188466Z ##[group]Run uv run python scripts/verify_evidence.py
+2026-12-07T17:00:18.9188711Z [36;1muv run python scripts/verify_evidence.py[0m
+2026-12-07T17:00:18.9216275Z shell: /usr/bin/bash -e {0}
+2026-12-07T17:00:18.9216417Z env:
+2026-12-07T17:00:18.9216560Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:18.9216735Z ##[endgroup]
+2026-12-07T17:00:19.5405706Z PASS: 18 SHA-256 entries; 99 HEAD blobs; 227 files scanned, no credential-pattern matches
+2026-12-07T17:00:19.5544070Z Post job cleanup.
+2026-12-07T17:00:19.6310359Z Pruning cache...
+2026-12-07T17:00:19.6317007Z (node:2496) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:00:19.6317378Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:00:19.6809864Z Saving cache path: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T17:00:19.6924118Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/switchboard/switchboard --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T17:00:19.8856991Z (node:2496) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T17:00:20.0729683Z Sent 100611 of 100611 (100.0%), 0.5 MBs/sec
+2026-12-07T17:00:20.2162288Z cache saved with the key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-ab698295ddea374e099b194dd69b34375f66cd1148c6bdb5f191a394cf4bba5b
+2026-12-07T17:00:20.2281427Z Post job cleanup.
+2026-12-07T17:00:20.2838375Z [command]/usr/bin/git version
+2026-12-07T17:00:20.2870601Z git version 2.56.1
+2026-12-07T17:00:20.2891904Z Temporarily overriding HOME='/home/runner/work/_temp/634a10e4-0f59-451a-8cb4-1293ffde7cf0' before making global git config changes
+2026-12-07T17:00:20.2892621Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:00:20.2894609Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/switchboard/switchboard
+2026-12-07T17:00:20.2924415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:00:20.2950675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T17:00:20.3200533Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:00:20.3214989Z http.https://github.com/.extraheader
+2026-12-07T17:00:20.3226708Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T17:00:20.3298820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T17:00:20.3523602Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:00:20.3550514Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T17:00:20.3867197Z Cleaning up orphan processes
+2026-12-07T17:00:20.4104437Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+FILE 1_quality-gates (windows-latest).txt
+﻿2026-12-07T17:00:03.1241220Z Current runner version: '2.338.2'
+2026-12-07T17:00:03.1269327Z ##[group]Runner Image Provisioner
+2026-12-07T17:00:03.1270498Z Hosted Compute Agent
+2026-12-07T17:00:03.1271782Z Version: 20261111.635
+2026-12-07T17:00:03.1272846Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T17:00:03.1274002Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T17:00:03.1275128Z Worker ID: {0caf38df-f540-4763-9c2e-a1fd684ddbe1}
+2026-12-07T17:00:03.1276292Z Region: eastus2
+2026-12-07T17:00:03.1277128Z Cloud: Azure
+2026-12-07T17:00:03.1278218Z ##[endgroup]
+2026-12-07T17:00:03.1280450Z ##[group]Operating System
+2026-12-07T17:00:03.1281447Z Microsoft Windows Server 2025
+2026-12-07T17:00:03.1282449Z 10.0.26100
+2026-12-07T17:00:03.1283440Z Datacenter
+2026-12-07T17:00:03.1284616Z ##[endgroup]
+2026-12-07T17:00:03.1285613Z ##[group]Runner Image
+2026-12-07T17:00:03.1286430Z Image: windows-2025-vs2026
+2026-12-07T17:00:03.1287422Z Version: 20261129.326.1
+2026-12-07T17:00:03.1290187Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-07T17:00:03.1293718Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-07T17:00:03.1296153Z ##[endgroup]
+2026-12-07T17:00:03.1298739Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T17:00:03.1301319Z Contents: read
+2026-12-07T17:00:03.1302222Z Metadata: read
+2026-12-07T17:00:03.1303037Z Packages: read
+2026-12-07T17:00:03.1303830Z ##[endgroup]
+2026-12-07T17:00:03.1306829Z Secret source: Actions
+2026-12-07T17:00:03.1308236Z Cache mode: write
+2026-12-07T17:00:03.1309290Z Prepare workflow directory
+2026-12-07T17:00:03.1690470Z Prepare all required actions
+2026-12-07T17:00:03.1764508Z Getting action download info
+2026-12-07T17:00:03.3441946Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T17:00:03.4791311Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
+2026-12-07T17:00:03.8695699Z Complete job name: quality-gates (windows-latest)
+2026-12-07T17:00:04.0267251Z ##[group]Run actions/checkout@v4
+2026-12-07T17:00:04.0268300Z with:
+2026-12-07T17:00:04.0268742Z   repository: pratik-tarmale/switchboard
+2026-12-07T17:00:04.0272665Z   token: ***
+2026-12-07T17:00:04.0273063Z   ssh-strict: true
+2026-12-07T17:00:04.0273467Z   ssh-user: git
+2026-12-07T17:00:04.0273872Z   persist-credentials: true
+2026-12-07T17:00:04.0274312Z   clean: true
+2026-12-07T17:00:04.0274712Z   sparse-checkout-cone-mode: true
+2026-12-07T17:00:04.0275193Z   fetch-depth: 1
+2026-12-07T17:00:04.0275587Z   fetch-tags: false
+2026-12-07T17:00:04.0275994Z   show-progress: true
+2026-12-07T17:00:04.0276398Z   lfs: false
+2026-12-07T17:00:04.0276784Z   submodules: false
+2026-12-07T17:00:04.0277196Z   set-safe-directory: true
+2026-12-07T17:00:04.0277664Z   allow-unsafe-pr-checkout: false
+2026-12-07T17:00:04.0278357Z ##[endgroup]
+2026-12-07T17:00:04.1803037Z Syncing repository: pratik-tarmale/switchboard
+2026-12-07T17:00:04.1806724Z ##[group]Getting Git version info
+2026-12-07T17:00:04.1809179Z Working directory is 'D:\a\switchboard\switchboard'
+2026-12-07T17:00:04.2923136Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:00:04.5911682Z git version 2.56.1.windows.1
+2026-12-07T17:00:04.5962685Z ##[endgroup]
+2026-12-07T17:00:04.5983885Z Temporarily overriding HOME='D:\a\_temp\466a6e98-509f-4542-9315-60feb212201d' before making global git config changes
+2026-12-07T17:00:04.5986358Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:00:04.5997094Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\switchboard\switchboard
+2026-12-07T17:00:04.6705204Z Deleting the contents of 'D:\a\switchboard\switchboard'
+2026-12-07T17:00:04.6711520Z ##[group]Initializing the repository
+2026-12-07T17:00:04.6719861Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\switchboard\switchboard
+2026-12-07T17:00:04.7586095Z Initialized empty Git repository in D:/a/switchboard/switchboard/.git/
+2026-12-07T17:00:04.7633373Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/pratik-tarmale/switchboard
+2026-12-07T17:00:04.8307900Z ##[endgroup]
+2026-12-07T17:00:04.8309870Z ##[group]Disabling automatic garbage collection
+2026-12-07T17:00:04.8317771Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T17:00:04.8684260Z ##[endgroup]
+2026-12-07T17:00:04.8685405Z ##[group]Setting up auth
+2026-12-07T17:00:04.8696461Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:00:04.9069169Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:00:06.2497144Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:00:06.2900130Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:00:06.8606001Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:00:06.8985765Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:00:07.4332434Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T17:00:07.4703881Z ##[endgroup]
+2026-12-07T17:00:07.4704447Z ##[group]Fetching the repository
+2026-12-07T17:00:07.4717667Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3cec5c8f586e8c10b102d1f67b66abd5d31b7327:refs/remotes/origin/master
+2026-12-07T17:00:08.5904895Z From https://github.com/pratik-tarmale/switchboard
+2026-12-07T17:00:08.5905695Z  * [new ref]         3cec5c8f586e8c10b102d1f67b66abd5d31b7327 -> origin/master
+2026-12-07T17:00:08.5943444Z ##[endgroup]
+2026-12-07T17:00:08.5944077Z ##[group]Determining the checkout info
+2026-12-07T17:00:08.5946863Z ##[endgroup]
+2026-12-07T17:00:08.5960438Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-07T17:00:08.6461201Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-07T17:00:08.6829384Z ##[group]Checking out the ref
+2026-12-07T17:00:08.6838340Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B master refs/remotes/origin/master
+2026-12-07T17:00:08.8422720Z Reset branch 'master'
+2026-12-07T17:00:08.8447211Z branch 'master' set up to track 'origin/master'.
+2026-12-07T17:00:08.8506809Z ##[endgroup]
+2026-12-07T17:00:08.8960935Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T17:00:08.9305839Z 3cec5c8f586e8c10b102d1f67b66abd5d31b7327
+2026-12-07T17:00:08.9784214Z ##[group]Run astral-sh/setup-uv@v5
+2026-12-07T17:00:08.9784660Z with:
+2026-12-07T17:00:08.9784977Z   enable-cache: true
+2026-12-07T17:00:08.9787798Z   github-token: ***
+2026-12-07T17:00:08.9788206Z   cache-dependency-glob: **/uv.lock
+**/requirements*.txt
+
+2026-12-07T17:00:08.9788641Z   prune-cache: true
+2026-12-07T17:00:08.9788959Z   ignore-nothing-to-cache: false
+2026-12-07T17:00:08.9789327Z   ignore-empty-workdir: false
+2026-12-07T17:00:08.9789671Z ##[endgroup]
+2026-12-07T17:00:09.1968552Z (node:7232) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:00:09.1971151Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:00:09.5954334Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip" ...
+2026-12-07T17:00:10.0891109Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\ad39921d-f78c-473b-a470-e14eabbcedeb.zip', 'D:\a\_temp\9011e883-e48a-4b20-80e1-2e59f32e2837', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\ad39921d-f78c-473b-a470-e14eabbcedeb.zip' -DestinationPath 'D:\a\_temp\9011e883-e48a-4b20-80e1-2e59f32e2837' -Force } else { throw $_ } } ;"
+2026-12-07T17:00:10.7145355Z Set UV_TOOL_BIN_DIR to D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:10.7149602Z Added D:\a\_temp\uv-tool-bin-dir to the path
+2026-12-07T17:00:10.7157488Z Added C:\hostedtoolcache\windows\uv\0.13.13\x86_64 to the path
+2026-12-07T17:00:10.7160181Z Set UV_TOOL_DIR to D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:10.7180270Z Set UV_CACHE_DIR to D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:10.7180794Z Successfully installed uv version 0.13.13
+2026-12-07T17:00:10.7181270Z Searching files using cache dependency glob: **/uv.lock,**/requirements*.txt
+2026-12-07T17:00:10.7890804Z D:\a\switchboard\switchboard\uv.lock
+2026-12-07T17:00:10.7909224Z Found 1 files to hash.
+2026-12-07T17:00:11.9926250Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-c73c3513817da90f14c5f76e5871036b66ef7b860c7518d13c4252f884bba442
+2026-12-07T17:00:12.2448266Z No GitHub Actions cache found for key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-c73c3513817da90f14c5f76e5871036b66ef7b860c7518d13c4252f884bba442
+2026-12-07T17:00:12.2805350Z ##[group]Run uv sync --locked
+2026-12-07T17:00:12.2805970Z [36;1muv sync --locked[0m
+2026-12-07T17:00:12.2965923Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:12.2966320Z env:
+2026-12-07T17:00:12.2966545Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:12.2966840Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:12.2967115Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:12.2967366Z ##[endgroup]
+2026-12-07T17:00:12.6559383Z Using CPython 3.12.10 interpreter at: C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe
+2026-12-07T17:00:12.6560470Z Creating virtual environment at: .venv
+2026-12-07T17:00:12.6772086Z Resolved 24 packages in 1ms
+2026-12-07T17:00:12.6892703Z    Building switchboard @ file:///D:/a/switchboard/switchboard
+2026-12-07T17:00:12.8018066Z Downloading ruff (9.9MiB)
+2026-12-07T17:00:12.8028055Z Downloading pydantic-core (2.2MiB)
+2026-12-07T17:00:12.8031888Z Downloading pygments (1.2MiB)
+2026-12-07T17:00:12.8041104Z Downloading ast-serialize (1.1MiB)
+2026-12-07T17:00:12.8050398Z Downloading mypy (10.9MiB)
+2026-12-07T17:00:13.0478468Z  Downloaded ast-serialize
+2026-12-07T17:00:13.0869141Z  Downloaded pydantic-core
+2026-12-07T17:00:13.0904223Z  Downloaded pygments
+2026-12-07T17:00:13.1923537Z  Downloaded ruff
+2026-12-07T17:00:13.5538879Z  Downloaded mypy
+2026-12-07T17:00:14.1936353Z       Built switchboard @ file:///D:/a/switchboard/switchboard
+2026-12-07T17:00:14.1963306Z Prepared 24 packages in 1.51s
+2026-12-07T17:00:14.4025729Z Installed 24 packages in 205ms
+2026-12-07T17:00:14.4026838Z  + annotated-types==0.8.0
+2026-12-07T17:00:14.4028612Z  + anyio==4.16.0
+2026-12-07T17:00:14.4030628Z  + ast-serialize==0.13.1
+2026-12-07T17:00:14.4033224Z  + certifi==2026.11.20
+2026-12-07T17:00:14.4034997Z  + colorama==0.4.6
+2026-12-07T17:00:14.4036529Z  + h11==0.16.0
+2026-12-07T17:00:14.4037951Z  + httpcore==1.0.9
+2026-12-07T17:00:14.4038762Z  + httpx==0.29.0
+2026-12-07T17:00:14.4040912Z  + idna==3.21
+2026-12-07T17:00:14.4042224Z  + iniconfig==2.3.1
+2026-12-07T17:00:14.4043737Z  + librt==0.17.0
+2026-12-07T17:00:14.4044540Z  + mypy==2.4.1
+2026-12-07T17:00:14.4046951Z  + mypy-extensions==1.2.0
+2026-12-07T17:00:14.4047886Z  + packaging==26.4
+2026-12-07T17:00:14.4050395Z  + pathspec==1.1.1
+2026-12-07T17:00:14.4052079Z  + pluggy==1.7.0
+2026-12-07T17:00:14.4054843Z  + pydantic==2.14.4
+2026-12-07T17:00:14.4056927Z  + pydantic-core==2.50.5
+2026-12-07T17:00:14.4058616Z  + pygments==2.21.0
+2026-12-07T17:00:14.4060021Z  + pytest==9.2.0
+2026-12-07T17:00:14.4061368Z  + ruff==0.17.6
+2026-12-07T17:00:14.4063900Z  + switchboard==0.1.0 (from file:///D:/a/switchboard/switchboard)
+2026-12-07T17:00:14.4064760Z  + typing-extensions==4.16.0
+2026-12-07T17:00:14.4066901Z  + typing-inspection==0.4.5
+2026-12-07T17:00:14.5668362Z ##[group]Run uv run ruff check .
+2026-12-07T17:00:14.5668706Z [36;1muv run ruff check .[0m
+2026-12-07T17:00:14.5741478Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:14.5741807Z env:
+2026-12-07T17:00:14.5742024Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:14.5742302Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:14.5742559Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:14.5742800Z ##[endgroup]
+2026-12-07T17:00:15.0620835Z All checks passed!
+2026-12-07T17:00:15.1942324Z ##[group]Run uv run ruff format --check .
+2026-12-07T17:00:15.1942712Z [36;1muv run ruff format --check .[0m
+2026-12-07T17:00:15.2013895Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:15.2014259Z env:
+2026-12-07T17:00:15.2014469Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:15.2014749Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:15.2015006Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:15.2015246Z ##[endgroup]
+2026-12-07T17:00:15.5566066Z 122 files already formatted
+2026-12-07T17:00:15.6792257Z ##[group]Run uv run mypy src
+2026-12-07T17:00:15.6792604Z [36;1muv run mypy src[0m
+2026-12-07T17:00:15.6861918Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:15.6862281Z env:
+2026-12-07T17:00:15.6862492Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:15.6862778Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:15.6863063Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:15.6863311Z ##[endgroup]
+2026-12-07T17:00:20.1896854Z Success: no issues found in 39 source files
+2026-12-07T17:00:20.3371894Z ##[group]Run uv run pytest -q -rs
+2026-12-07T17:00:20.3372256Z [36;1muv run pytest -q -rs[0m
+2026-12-07T17:00:20.3447657Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:20.3447999Z env:
+2026-12-07T17:00:20.3448223Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:20.3448516Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:20.3448783Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:20.3449041Z ##[endgroup]
+2026-12-07T17:00:32.5147424Z ...........sss.......................................................... [ 25%]
+2026-12-07T17:00:46.7788636Z ........................................................................ [ 51%]
+2026-12-07T17:00:46.9010606Z ........................................................................ [ 76%]
+2026-12-07T17:00:49.4588886Z ..................................................................       [100%]
+2026-12-07T17:00:49.4589589Z =========================== short test summary info ===========================
+2026-12-07T17:00:49.4590614Z SKIPPED [1] tests\integration\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:49.4592087Z SKIPPED [1] tests\integration\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:49.4593276Z SKIPPED [1] tests\integration\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)
+2026-12-07T17:00:49.4594229Z 279 passed, 3 skipped in 27.30s
+2026-12-07T17:00:49.6400688Z ##[group]Run uv run python scripts/verify_evidence.py
+2026-12-07T17:00:49.6401149Z [36;1muv run python scripts/verify_evidence.py[0m
+2026-12-07T17:00:49.6483405Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:00:49.6483743Z env:
+2026-12-07T17:00:49.6483954Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-12-07T17:00:49.6484242Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-12-07T17:00:49.6484526Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:49.6484996Z ##[endgroup]
+2026-12-07T17:00:55.3693696Z PASS: 18 SHA-256 entries; 99 HEAD blobs; 227 files scanned, no credential-pattern matches
+2026-12-07T17:00:55.5327175Z Post job cleanup.
+2026-12-07T17:00:55.6799740Z Pruning cache...
+2026-12-07T17:00:55.6820673Z (node:1848) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:00:55.6821609Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:00:56.0151459Z Saving cache path: D:\a\_temp\setup-uv-cache
+2026-12-07T17:00:56.1222128Z [command]"C:\Program Files\Git\usr\bin\tar.exe" --posix -cf cache.tzst --exclude cache.tzst -P -C D:/a/switchboard/switchboard --files-from manifest.txt --force-local --use-compress-program "zstd -T0"
+2026-12-07T17:00:56.3740310Z (node:1848) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T17:00:56.3999873Z Sent 99884 of 99884 (100.0%), 2.7 MBs/sec
+2026-12-07T17:00:56.4746714Z cache saved with the key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-c73c3513817da90f14c5f76e5871036b66ef7b860c7518d13c4252f884bba442
+2026-12-07T17:00:56.5079613Z Post job cleanup.
+2026-12-07T17:00:56.6975591Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:00:56.7347076Z git version 2.56.1.windows.1
+2026-12-07T17:00:56.7420722Z Temporarily overriding HOME='D:\a\_temp\202b1094-b041-404c-8196-bff75c6eeb16' before making global git config changes
+2026-12-07T17:00:56.7421836Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:00:56.7432582Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\switchboard\switchboard
+2026-12-07T17:00:56.7812499Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:00:56.8183650Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:00:57.4053296Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:00:57.4385565Z http.https://github.com/.extraheader
+2026-12-07T17:00:57.4430016Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T17:00:57.4796107Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:00:58.0297469Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:00:58.0674314Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:00:58.6559104Z Cleaning up orphan processes
+2026-12-07T17:00:58.6782245Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

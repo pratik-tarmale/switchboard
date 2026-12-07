@@ -1,0 +1,12 @@
+{
+  "0_quality-gates (ubuntu-latest).txt": {
+    "passed": 279,
+    "skipped": 3,
+    "duration_s": 8.62
+  },
+  "1_quality-gates (windows-latest).txt": {
+    "passed": 279,
+    "skipped": 3,
+    "duration_s": 27.3
+  }
+}

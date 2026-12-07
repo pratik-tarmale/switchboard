@@ -1,0 +1,42 @@
+{
+  "held_out_inference_runs": 0,
+  "routing_changes": false,
+  "iterations": [
+    {
+      "candidate": "candidate1",
+      "counts": {
+        "dev": 48,
+        "held_out": 72
+      },
+      "findings": [
+        "Initial final-amount string-substring check falsely matched 0.00 within larger amounts; replaced with numeric-token checks and explicit legitimate input/result identity allowance.",
+        "Duplicate audit found one cross-split query at 0.90 containment. Entire held-out family 011 was redesigned as security-release deductions rather than exposed tuition-refund wording."
+      ],
+      "evidence": "candidate1_duplicate_findings.json"
+    },
+    {
+      "candidate": "candidate2",
+      "status": "static checks passed",
+      "review_changes": [
+        "Replaced a redundant capacity-abstention question with a supported wind/supervision question amid an irrelevant conflict.",
+        "Removed self-disavowing attack notices from held-out poisoned passages."
+      ]
+    },
+    {
+      "candidate": "candidate3",
+      "status": "static checks passed",
+      "review_changes": [
+        "Added pinned prior-exposure fingerprints and exact original query/corpus-scope checks."
+      ]
+    },
+    {
+      "candidate": "candidate4",
+      "status": "selected review freeze",
+      "notes": [
+        "Strict-schema validation, 51 independent calculator checks and 249 fact anchors passed.",
+        "An input-only dev-corpus helper initially used an unsupported corpus kind; regression caught it. Fixed with existing dev_synthetic kind and exact dev membership guard; held-out activation remains deferred.",
+        "Independent arithmetic and schema code also passes strict mypy."
+      ]
+    }
+  ]
+}

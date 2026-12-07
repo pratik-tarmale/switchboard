@@ -1,0 +1,19 @@
+{
+  "annotation_method": "Source-authored facts and independent Decimal arithmetic; no evaluated-model outputs. Human blinded prose review remains future work.",
+  "design_sha256": "e1be0ecc28290dfeb90cb97e786ac02e5fc6339c23b687ade0231683bcf6a8cc",
+  "freeze_order": [
+    "design_record",
+    "authoring",
+    "static_validation",
+    "review",
+    "dataset_commit",
+    "preregistration_commit",
+    "bench-v1",
+    "held_out_inference"
+  ],
+  "held_out_inference_runs": 0,
+  "previous_exposed_tasks_included": 40,
+  "spec_sha256": "17720cc2e2f094f0ca7db9cf22646ada66e4472b319c862040412751274ee777",
+  "status": "review_freeze_candidate",
+  "version": "v1.0.0"
+}
