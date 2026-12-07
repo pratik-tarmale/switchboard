@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from contextlib import nullcontext
 from time import perf_counter_ns
 from typing import Any, Literal, Protocol
 
@@ -55,6 +56,11 @@ from switchboard.router.strategies import (
     observe_approved_residency,
 )
 from switchboard.runtime._tokens import estimate_tokens
+from switchboard.storage.sqlite import (
+    CheckpointMismatchError,
+    SQLiteCheckpointStore,
+    WorkflowCheckpoint,
+)
 
 
 class StepValidationResult(StrictContractModel):
@@ -256,6 +262,7 @@ class SequentialWorkflowRuntime:
         effective_fixed_tier: ModelTier | None,
         total_routing_wall_ns: int,
         total_escalations: int = 0,
+        prior_elapsed_ns: int = 0,
     ) -> WorkflowExecutionState:
         return WorkflowExecutionState(
             run_id=workflow_input.run_id,
@@ -269,10 +276,53 @@ class SequentialWorkflowRuntime:
             step_states=step_records,
             execution_order=tuple(execution_order),
             total_steps_executed=len(execution_order),
-            total_wall_ns=max(1, perf_counter_ns() - run_start_ns),
+            total_wall_ns=prior_elapsed_ns + max(1, perf_counter_ns() - run_start_ns),
             total_routing_wall_ns=total_routing_wall_ns,
             total_escalations=total_escalations,
         )
+
+    def _persist_checkpoint(
+        self,
+        *,
+        checkpoint_store: SQLiteCheckpointStore | None,
+        workflow_input: WorkflowInput,
+        state: WorkflowExecutionState,
+        corpus_hash: str | None,
+        cached_request_tier: ModelTier | None,
+        pending_escalation_category: str | None,
+        prior_elapsed_ns: int,
+        run_start_ns: int,
+        step_budget: int,
+        attempt_budget: int,
+        escalation_budget: int,
+        on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None,
+    ) -> None:
+        if checkpoint_store is None:
+            return
+        total_attempts = sum(len(rec.attempts) for rec in state.step_states.values())
+        elapsed_total_ns = (
+            state.total_wall_ns
+            if state.lifecycle_state == WorkflowLifecycleState.COMPLETED
+            else (prior_elapsed_ns + max(1, perf_counter_ns() - run_start_ns))
+        )
+        ckpt = WorkflowCheckpoint(
+            workflow_input=workflow_input,
+            state=state,
+            corpus_hash=corpus_hash,
+            small_model_digest=self._config.small_model.digest,
+            large_model_digest=self._config.large_model.digest,
+            residency_regime=self._config.residency_regime,
+            cached_request_tier=cached_request_tier,
+            pending_escalation_category=pending_escalation_category,
+            prior_elapsed_ns=elapsed_total_ns,
+            total_attempts_used=total_attempts,
+            step_budget=step_budget,
+            attempt_budget=attempt_budget,
+            escalation_budget=escalation_budget,
+        )
+        checkpoint_store.save_checkpoint(ckpt)
+        if on_checkpoint_saved is not None:
+            on_checkpoint_saved(ckpt)
 
     def _resolve_active_router(
         self,
@@ -311,14 +361,47 @@ class SequentialWorkflowRuntime:
         self,
         workflow: WorkflowDefinition,
         workflow_input: WorkflowInput,
+        *,
+        checkpoint_store: SQLiteCheckpointStore | None = None,
+        resume: bool = False,
+        corpus_hash: str | None = None,
+        on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None = None,
     ) -> WorkflowExecutionState:
-        """Execute a workflow from start to a terminal outcome without retries or escalation."""
+        """Execute a workflow sequentially with optional durable SQLite checkpointing/resume."""
         if workflow.workflow_kind != workflow_input.workflow_kind:
             msg = (
                 f"Workflow kind mismatch: definition is {workflow.workflow_kind}, "
                 f"input is {workflow_input.workflow_kind}."
             )
             raise ValueError(msg)
+        if resume and checkpoint_store is None:
+            raise ValueError("resume=True requires a checkpoint_store")
+
+        claim_cm = (
+            checkpoint_store.claim_run(workflow_input.run_id)
+            if checkpoint_store is not None
+            else nullcontext()
+        )
+        with claim_cm:
+            return self._run_claimed(
+                workflow=workflow,
+                workflow_input=workflow_input,
+                checkpoint_store=checkpoint_store,
+                resume=resume,
+                corpus_hash=corpus_hash,
+                on_checkpoint_saved=on_checkpoint_saved,
+            )
+
+    def _run_claimed(
+        self,
+        *,
+        workflow: WorkflowDefinition,
+        workflow_input: WorkflowInput,
+        checkpoint_store: SQLiteCheckpointStore | None,
+        resume: bool,
+        corpus_hash: str | None,
+        on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None,
+    ) -> WorkflowExecutionState:
 
         run_start_ns = perf_counter_ns()
         plan_hash = workflow.canonical_plan_hash()
@@ -326,7 +409,20 @@ class SequentialWorkflowRuntime:
         active_router, routing_strategy, effective_fixed_tier = self._resolve_active_router(
             workflow_input
         )
+        step_budget = min(workflow_input.max_total_steps, MAX_WORKFLOW_STEPS)
+        attempt_budget = min(workflow_input.max_total_attempts, MAX_TOTAL_WORKFLOW_ATTEMPTS)
+        router_max_esc = getattr(active_router, "max_escalations", MAX_WORKFLOW_STEPS)
+        escalation_budget = min(workflow_input.max_escalations, router_max_esc)
+
+        prior_elapsed_ns = 0
         total_routing_wall_ns = 0
+        total_attempts_used = 0
+        total_escalations = 0
+        cached_request_tier: ModelTier | None = None
+        pending_escalation_category: str | None = None
+        execution_order: list[str] = []
+        upstream_outputs: dict[str, dict[str, Any]] = {}
+        succeeded_steps: set[str] = set()
 
         step_records: dict[str, StepExecutionRecord] = {
             step_id: StepExecutionRecord(
@@ -337,9 +433,56 @@ class SequentialWorkflowRuntime:
             for step_id in topo_order
         }
 
+        if checkpoint_store is not None and resume:
+            ckpt = checkpoint_store.load_checkpoint(
+                workflow_input.run_id,
+                expected_workflow=workflow,
+                expected_input=workflow_input,
+                expected_config=self._config,
+                expected_corpus_hash=corpus_hash,
+                expected_strategy=routing_strategy,
+                expected_fixed_tier=effective_fixed_tier,
+            )
+            if ckpt.state.lifecycle_state == WorkflowLifecycleState.COMPLETED:
+                return ckpt.state
+            step_records = dict(ckpt.state.step_states)
+            execution_order = list(ckpt.state.execution_order)
+            succeeded_steps = {
+                sid
+                for sid, rec in step_records.items()
+                if rec.state == StepLifecycleState.SUCCEEDED
+            }
+            upstream_outputs = {
+                sid: {
+                    "step_kind": str(rec.step_kind),
+                    "data": dict(rec.final_output.data),
+                    "raw_text": rec.final_output.raw_text,
+                }
+                for sid, rec in step_records.items()
+                if rec.state == StepLifecycleState.SUCCEEDED and rec.final_output is not None
+            }
+            total_attempts_used = ckpt.total_attempts_used
+            total_escalations = ckpt.state.total_escalations
+            total_routing_wall_ns = ckpt.state.total_routing_wall_ns
+            cached_request_tier = ckpt.cached_request_tier
+            pending_escalation_category = ckpt.pending_escalation_category
+            prior_elapsed_ns = ckpt.prior_elapsed_ns
+            step_budget = ckpt.step_budget
+            attempt_budget = ckpt.attempt_budget
+            escalation_budget = ckpt.escalation_budget
+            # Never assume stale pre-crash residency: re-observe current live residency on resume.
+            observe_approved_residency(self._llm_executor, self._config)
+        elif checkpoint_store is not None and checkpoint_store.has_checkpoint(
+            workflow_input.run_id
+        ):
+            raise CheckpointMismatchError(
+                f"Checkpoint already exists for run_id={workflow_input.run_id!r}; "
+                "pass resume=True to recover."
+            )
+
         if not workflow_input.policy_allowed:
             reason = workflow_input.refusal_reason or "Request refused by workflow policy gate."
-            return self._build_completed_state(
+            final_state = self._build_completed_state(
                 workflow=workflow,
                 workflow_input=workflow_input,
                 plan_hash=plan_hash,
@@ -351,12 +494,26 @@ class SequentialWorkflowRuntime:
                 routing_strategy=routing_strategy,
                 effective_fixed_tier=effective_fixed_tier,
                 total_routing_wall_ns=total_routing_wall_ns,
+                prior_elapsed_ns=prior_elapsed_ns,
             )
+            self._persist_checkpoint(
+                checkpoint_store=checkpoint_store,
+                workflow_input=workflow_input,
+                state=final_state,
+                corpus_hash=corpus_hash,
+                cached_request_tier=cached_request_tier,
+                pending_escalation_category=None,
+                prior_elapsed_ns=prior_elapsed_ns,
+                run_start_ns=run_start_ns,
+                step_budget=step_budget,
+                attempt_budget=attempt_budget,
+                escalation_budget=escalation_budget,
+                on_checkpoint_saved=on_checkpoint_saved,
+            )
+            return final_state
 
-        step_budget = min(workflow_input.max_total_steps, MAX_WORKFLOW_STEPS)
-        attempt_budget = min(workflow_input.max_total_attempts, MAX_TOTAL_WORKFLOW_ATTEMPTS)
         if len(topo_order) > step_budget:
-            return self._build_completed_state(
+            final_state = self._build_completed_state(
                 workflow=workflow,
                 workflow_input=workflow_input,
                 plan_hash=plan_hash,
@@ -371,9 +528,25 @@ class SequentialWorkflowRuntime:
                 routing_strategy=routing_strategy,
                 effective_fixed_tier=effective_fixed_tier,
                 total_routing_wall_ns=total_routing_wall_ns,
+                prior_elapsed_ns=prior_elapsed_ns,
             )
+            self._persist_checkpoint(
+                checkpoint_store=checkpoint_store,
+                workflow_input=workflow_input,
+                state=final_state,
+                corpus_hash=corpus_hash,
+                cached_request_tier=cached_request_tier,
+                pending_escalation_category=None,
+                prior_elapsed_ns=prior_elapsed_ns,
+                run_start_ns=run_start_ns,
+                step_budget=step_budget,
+                attempt_budget=attempt_budget,
+                escalation_budget=escalation_budget,
+                on_checkpoint_saved=on_checkpoint_saved,
+            )
+            return final_state
         if len(topo_order) > attempt_budget:
-            return self._build_completed_state(
+            final_state = self._build_completed_state(
                 workflow=workflow,
                 workflow_input=workflow_input,
                 plan_hash=plan_hash,
@@ -388,22 +561,64 @@ class SequentialWorkflowRuntime:
                 routing_strategy=routing_strategy,
                 effective_fixed_tier=effective_fixed_tier,
                 total_routing_wall_ns=total_routing_wall_ns,
+                prior_elapsed_ns=prior_elapsed_ns,
+            )
+            self._persist_checkpoint(
+                checkpoint_store=checkpoint_store,
+                workflow_input=workflow_input,
+                state=final_state,
+                corpus_hash=corpus_hash,
+                cached_request_tier=cached_request_tier,
+                pending_escalation_category=None,
+                prior_elapsed_ns=prior_elapsed_ns,
+                run_start_ns=run_start_ns,
+                step_budget=step_budget,
+                attempt_budget=attempt_budget,
+                escalation_budget=escalation_budget,
+                on_checkpoint_saved=on_checkpoint_saved,
+            )
+            return final_state
+
+        if checkpoint_store is not None and not resume:
+            init_state = WorkflowExecutionState(
+                run_id=workflow_input.run_id,
+                workflow_kind=workflow.workflow_kind,
+                plan_hash=plan_hash,
+                lifecycle_state=WorkflowLifecycleState.RUNNING,
+                terminal_outcome=None,
+                terminal_reason=None,
+                routing_strategy=routing_strategy,
+                fixed_model_tier=effective_fixed_tier,
+                step_states=step_records,
+                execution_order=(),
+                total_steps_executed=0,
+                total_wall_ns=1,
+                total_routing_wall_ns=0,
+                total_escalations=0,
+            )
+            self._persist_checkpoint(
+                checkpoint_store=checkpoint_store,
+                workflow_input=workflow_input,
+                state=init_state,
+                corpus_hash=corpus_hash,
+                cached_request_tier=None,
+                pending_escalation_category=None,
+                prior_elapsed_ns=0,
+                run_start_ns=run_start_ns,
+                step_budget=step_budget,
+                attempt_budget=attempt_budget,
+                escalation_budget=escalation_budget,
+                on_checkpoint_saved=on_checkpoint_saved,
             )
 
-        execution_order: list[str] = []
-        upstream_outputs: dict[str, dict[str, Any]] = {}
-        succeeded_steps: set[str] = set()
-        total_attempts_used = 0
-        total_escalations = 0
-        cached_request_tier: ModelTier | None = None
-        router_max_esc = getattr(active_router, "max_escalations", MAX_WORKFLOW_STEPS)
-        escalation_budget = min(workflow_input.max_escalations, router_max_esc)
-
         for step_idx, step_id in enumerate(topo_order):
+            existing_rec = step_records[step_id]
+            if existing_rec.state == StepLifecycleState.SUCCEEDED:
+                continue
             step = workflow.step_by_id(step_id)
             unmet = [dep for dep in step.depends_on if dep not in succeeded_steps]
             if unmet:
-                return self._build_completed_state(
+                final_state = self._build_completed_state(
                     workflow=workflow,
                     workflow_input=workflow_input,
                     plan_hash=plan_hash,
@@ -416,9 +631,25 @@ class SequentialWorkflowRuntime:
                     effective_fixed_tier=effective_fixed_tier,
                     total_routing_wall_ns=total_routing_wall_ns,
                     total_escalations=total_escalations,
+                    prior_elapsed_ns=prior_elapsed_ns,
                 )
+                self._persist_checkpoint(
+                    checkpoint_store=checkpoint_store,
+                    workflow_input=workflow_input,
+                    state=final_state,
+                    corpus_hash=corpus_hash,
+                    cached_request_tier=cached_request_tier,
+                    pending_escalation_category=None,
+                    prior_elapsed_ns=prior_elapsed_ns,
+                    run_start_ns=run_start_ns,
+                    step_budget=step_budget,
+                    attempt_budget=attempt_budget,
+                    escalation_budget=escalation_budget,
+                    on_checkpoint_saved=on_checkpoint_saved,
+                )
+                return final_state
             if len(execution_order) >= step_budget or total_attempts_used >= attempt_budget:
-                return self._build_completed_state(
+                final_state = self._build_completed_state(
                     workflow=workflow,
                     workflow_input=workflow_input,
                     plan_hash=plan_hash,
@@ -435,12 +666,35 @@ class SequentialWorkflowRuntime:
                     effective_fixed_tier=effective_fixed_tier,
                     total_routing_wall_ns=total_routing_wall_ns,
                     total_escalations=total_escalations,
+                    prior_elapsed_ns=prior_elapsed_ns,
                 )
+                self._persist_checkpoint(
+                    checkpoint_store=checkpoint_store,
+                    workflow_input=workflow_input,
+                    state=final_state,
+                    corpus_hash=corpus_hash,
+                    cached_request_tier=cached_request_tier,
+                    pending_escalation_category=None,
+                    prior_elapsed_ns=prior_elapsed_ns,
+                    run_start_ns=run_start_ns,
+                    step_budget=step_budget,
+                    attempt_budget=attempt_budget,
+                    escalation_budget=escalation_budget,
+                    on_checkpoint_saved=on_checkpoint_saved,
+                )
+                return final_state
 
-            step_attempts: list[StepAttemptRecord] = []
-            attempt_number = 1
-            escalated_from_tier: ModelTier | None = None
-            prev_failure_category: str | None = None
+            if existing_rec.state == StepLifecycleState.ESCALATION_PENDING:
+                step_attempts = list(existing_rec.attempts)
+                attempt_number = len(step_attempts) + 1
+                escalated_from_tier: ModelTier | None = ModelTier.SMALL
+                prev_failure_category: str | None = pending_escalation_category
+                pending_escalation_category = None
+            else:
+                step_attempts = []
+                attempt_number = 1
+                escalated_from_tier = None
+                prev_failure_category = None
             remaining_steps_after = len(topo_order) - step_idx - 1
 
             while True:
@@ -488,7 +742,9 @@ class SequentialWorkflowRuntime:
                         resident_tiers, residency_observed, probe_ns = observe_approved_residency(
                             self._llm_executor, self._config
                         )
-                        elapsed_ms = (perf_counter_ns() - run_start_ns) / 1_000_000
+                        elapsed_ms = (
+                            prior_elapsed_ns + (perf_counter_ns() - run_start_ns)
+                        ) / 1_000_000
                         remaining_latency_ms = max(
                             0.0, workflow_input.max_total_latency_ms - elapsed_ms
                         )
@@ -539,7 +795,9 @@ class SequentialWorkflowRuntime:
                         preview_prompt_tokens, preview_output_cap, evidence_count = (
                             self._extract_preview_metadata(step, step_input)
                         )
-                        elapsed_ms = (perf_counter_ns() - run_start_ns) / 1_000_000
+                        elapsed_ms = (
+                            prior_elapsed_ns + (perf_counter_ns() - run_start_ns)
+                        ) / 1_000_000
                         remaining_latency_ms = max(
                             0.0, workflow_input.max_total_latency_ms - elapsed_ms
                         )
@@ -700,8 +958,9 @@ class SequentialWorkflowRuntime:
                             attempts=tuple(step_attempts),
                             final_output=None,
                         )
-                        execution_order.append(step_id)
-                        return self._build_completed_state(
+                        if step_id not in execution_order:
+                            execution_order.append(step_id)
+                        final_state = self._build_completed_state(
                             workflow=workflow,
                             workflow_input=workflow_input,
                             plan_hash=plan_hash,
@@ -714,7 +973,23 @@ class SequentialWorkflowRuntime:
                             effective_fixed_tier=effective_fixed_tier,
                             total_routing_wall_ns=total_routing_wall_ns,
                             total_escalations=total_escalations,
+                            prior_elapsed_ns=prior_elapsed_ns,
                         )
+                        self._persist_checkpoint(
+                            checkpoint_store=checkpoint_store,
+                            workflow_input=workflow_input,
+                            state=final_state,
+                            corpus_hash=corpus_hash,
+                            cached_request_tier=cached_request_tier,
+                            pending_escalation_category=None,
+                            prior_elapsed_ns=prior_elapsed_ns,
+                            run_start_ns=run_start_ns,
+                            step_budget=step_budget,
+                            attempt_budget=attempt_budget,
+                            escalation_budget=escalation_budget,
+                            on_checkpoint_saved=on_checkpoint_saved,
+                        )
+                        return final_state
 
                     if routing_decision is not None:
                         expected_model = self._config.model_for_tier(routing_decision.selected_tier)
@@ -894,6 +1169,48 @@ class SequentialWorkflowRuntime:
                         prev_failure_category = (
                             failure_cat if failure_cat in ESCALATION_ELIGIBLE_CATEGORIES else None
                         )
+                        if step_id not in execution_order:
+                            execution_order.append(step_id)
+                        step_records[step_id] = StepExecutionRecord(
+                            step_id=step.step_id,
+                            step_kind=step.kind,
+                            state=esc_state,
+                            attempts=tuple(step_attempts),
+                            final_output=None,
+                        )
+                        if checkpoint_store is not None:
+                            esc_run_state = WorkflowExecutionState(
+                                run_id=workflow_input.run_id,
+                                workflow_kind=workflow.workflow_kind,
+                                plan_hash=plan_hash,
+                                lifecycle_state=WorkflowLifecycleState.RUNNING,
+                                terminal_outcome=None,
+                                terminal_reason=None,
+                                routing_strategy=routing_strategy,
+                                fixed_model_tier=effective_fixed_tier,
+                                step_states=step_records,
+                                execution_order=tuple(execution_order),
+                                total_steps_executed=len(execution_order),
+                                total_wall_ns=(
+                                    prior_elapsed_ns + max(1, perf_counter_ns() - run_start_ns)
+                                ),
+                                total_routing_wall_ns=total_routing_wall_ns,
+                                total_escalations=total_escalations,
+                            )
+                            self._persist_checkpoint(
+                                checkpoint_store=checkpoint_store,
+                                workflow_input=workflow_input,
+                                state=esc_run_state,
+                                corpus_hash=corpus_hash,
+                                cached_request_tier=cached_request_tier,
+                                pending_escalation_category=prev_failure_category,
+                                prior_elapsed_ns=prior_elapsed_ns,
+                                run_start_ns=run_start_ns,
+                                step_budget=step_budget,
+                                attempt_budget=attempt_budget,
+                                escalation_budget=escalation_budget,
+                                on_checkpoint_saved=on_checkpoint_saved,
+                            )
                         attempt_number = 2
                         continue
 
@@ -950,8 +1267,9 @@ class SequentialWorkflowRuntime:
                         attempts=tuple(step_attempts),
                         final_output=None,
                     )
-                    execution_order.append(step_id)
-                    return self._build_completed_state(
+                    if step_id not in execution_order:
+                        execution_order.append(step_id)
+                    final_state = self._build_completed_state(
                         workflow=workflow,
                         workflow_input=workflow_input,
                         plan_hash=plan_hash,
@@ -964,7 +1282,23 @@ class SequentialWorkflowRuntime:
                         effective_fixed_tier=effective_fixed_tier,
                         total_routing_wall_ns=total_routing_wall_ns,
                         total_escalations=total_escalations,
+                        prior_elapsed_ns=prior_elapsed_ns,
                     )
+                    self._persist_checkpoint(
+                        checkpoint_store=checkpoint_store,
+                        workflow_input=workflow_input,
+                        state=final_state,
+                        corpus_hash=corpus_hash,
+                        cached_request_tier=cached_request_tier,
+                        pending_escalation_category=None,
+                        prior_elapsed_ns=prior_elapsed_ns,
+                        run_start_ns=run_start_ns,
+                        step_budget=step_budget,
+                        attempt_budget=attempt_budget,
+                        escalation_budget=escalation_budget,
+                        on_checkpoint_saved=on_checkpoint_saved,
+                    )
+                    return final_state
 
                 assert output is not None and validation is not None
                 final_step_state = _advance_history(history, StepLifecycleState.SUCCEEDED)
@@ -991,16 +1325,48 @@ class SequentialWorkflowRuntime:
                     attempts=tuple(step_attempts),
                     final_output=output,
                 )
-                execution_order.append(step_id)
+                if step_id not in execution_order:
+                    execution_order.append(step_id)
                 succeeded_steps.add(step_id)
                 upstream_outputs[step_id] = {
                     "step_kind": str(step.kind),
                     "data": dict(output.data),
                     "raw_text": output.raw_text,
                 }
+                if checkpoint_store is not None and step_idx + 1 < len(topo_order):
+                    step_run_state = WorkflowExecutionState(
+                        run_id=workflow_input.run_id,
+                        workflow_kind=workflow.workflow_kind,
+                        plan_hash=plan_hash,
+                        lifecycle_state=WorkflowLifecycleState.RUNNING,
+                        terminal_outcome=None,
+                        terminal_reason=None,
+                        routing_strategy=routing_strategy,
+                        fixed_model_tier=effective_fixed_tier,
+                        step_states=step_records,
+                        execution_order=tuple(execution_order),
+                        total_steps_executed=len(execution_order),
+                        total_wall_ns=(prior_elapsed_ns + max(1, perf_counter_ns() - run_start_ns)),
+                        total_routing_wall_ns=total_routing_wall_ns,
+                        total_escalations=total_escalations,
+                    )
+                    self._persist_checkpoint(
+                        checkpoint_store=checkpoint_store,
+                        workflow_input=workflow_input,
+                        state=step_run_state,
+                        corpus_hash=corpus_hash,
+                        cached_request_tier=cached_request_tier,
+                        pending_escalation_category=None,
+                        prior_elapsed_ns=prior_elapsed_ns,
+                        run_start_ns=run_start_ns,
+                        step_budget=step_budget,
+                        attempt_budget=attempt_budget,
+                        escalation_budget=escalation_budget,
+                        on_checkpoint_saved=on_checkpoint_saved,
+                    )
                 break
 
-        return self._build_completed_state(
+        final_state = self._build_completed_state(
             workflow=workflow,
             workflow_input=workflow_input,
             plan_hash=plan_hash,
@@ -1013,7 +1379,23 @@ class SequentialWorkflowRuntime:
             effective_fixed_tier=effective_fixed_tier,
             total_routing_wall_ns=total_routing_wall_ns,
             total_escalations=total_escalations,
+            prior_elapsed_ns=prior_elapsed_ns,
         )
+        self._persist_checkpoint(
+            checkpoint_store=checkpoint_store,
+            workflow_input=workflow_input,
+            state=final_state,
+            corpus_hash=corpus_hash,
+            cached_request_tier=cached_request_tier,
+            pending_escalation_category=None,
+            prior_elapsed_ns=prior_elapsed_ns,
+            run_start_ns=run_start_ns,
+            step_budget=step_budget,
+            attempt_budget=attempt_budget,
+            escalation_budget=escalation_budget,
+            on_checkpoint_saved=on_checkpoint_saved,
+        )
+        return final_state
 
 
 __all__ = [

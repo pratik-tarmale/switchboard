@@ -48,6 +48,7 @@ from switchboard.runtime.w2_workflow import (
     W2ToolRunner,
     _w2_step_schema_instruction,
 )
+from switchboard.storage.sqlite import SQLiteCheckpointStore, WorkflowCheckpoint
 from switchboard.validators import ContextPacker, SwitchboardStepValidator
 
 
@@ -175,6 +176,7 @@ class SwitchboardWorkflowRunner:
         self._router = router
         self._workflow = self._profile.build_definition()
         self._packer = context_packer or ContextPacker()
+        self._retriever = retriever
         self._retrieval_runner = RetrievalToolRunner(retriever, top_k=top_k)
         self._tool_runner = self._profile.build_tool_runner(self._retrieval_runner)
         self._validator = self._profile.build_validator(
@@ -221,6 +223,9 @@ class SwitchboardWorkflowRunner:
         max_escalations: int | None = None,
         max_total_latency_ms: float | None = None,
         reserved_latency_ms: float | None = None,
+        checkpoint_store: SQLiteCheckpointStore | None = None,
+        resume: bool = False,
+        on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None = None,
     ) -> WorkflowExecutionState:
         """Execute ``W1`` or ``W2`` sequentially under fixed tier or routing strategy."""
         effective_strategy = (
@@ -250,7 +255,15 @@ class SwitchboardWorkflowRunner:
             ),
             reserved_latency_ms=(0.0 if reserved_latency_ms is None else reserved_latency_ms),
         )
-        return self._runtime.run(self._workflow, wf_input)
+        corpus_hash = self._retriever.corpus.corpus_hash if self._retriever is not None else None
+        return self._runtime.run(
+            self._workflow,
+            wf_input,
+            checkpoint_store=checkpoint_store,
+            resume=resume,
+            corpus_hash=corpus_hash,
+            on_checkpoint_saved=on_checkpoint_saved,
+        )
 
 
 def summarize_workflow_run(
@@ -430,6 +443,9 @@ def execute_workflow(
     num_predict: int = 192,
     response_format: Literal["json"] | dict[str, Any] | None = "json",
     expected_amount: str | None = None,
+    checkpoint_store: SQLiteCheckpointStore | None = None,
+    resume: bool = False,
+    on_checkpoint_saved: Callable[[WorkflowCheckpoint], None] | None = None,
 ) -> tuple[WorkflowExecutionState, dict[str, Any]]:
     """Unified single entry point to run and summarize either W1 or W2."""
     runner = SwitchboardWorkflowRunner(
@@ -455,6 +471,9 @@ def execute_workflow(
         max_escalations=max_escalations,
         max_total_latency_ms=max_total_latency_ms,
         reserved_latency_ms=reserved_latency_ms,
+        checkpoint_store=checkpoint_store,
+        resume=resume,
+        on_checkpoint_saved=on_checkpoint_saved,
     )
     summary = summarize_workflow_run(
         state,

@@ -33,6 +33,7 @@ from switchboard.router import (
     stage0_p1_timings,
 )
 from switchboard.runtime.pipeline import execute_workflow
+from switchboard.storage import CheckpointError, SQLiteCheckpointStore
 
 _MOCK_DEV_RESPONSES: dict[str, MockResponseSpec] = {
     "extract_thresholds": MockResponseSpec(
@@ -161,6 +162,16 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional retrieval top-k override (e.g. 2 to match Stage 4D dev calibration scope).",
     )
+    run_cmd.add_argument(
+        "--checkpoint-db",
+        default=None,
+        help="Optional SQLite WAL database path for durable atomic workflow checkpointing.",
+    )
+    run_cmd.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume a workflow checkpoint from --checkpoint-db without repeating completed steps.",
+    )
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
     run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
@@ -240,6 +251,15 @@ def main(
         owned_ollama = OllamaExecutor(config=config)
         executor = owned_ollama
 
+    if args.resume and not args.checkpoint_db:
+        parser.error("--resume requires --checkpoint-db.")
+    checkpoint_store: SQLiteCheckpointStore | None = None
+    if args.checkpoint_db is not None:
+        try:
+            checkpoint_store = SQLiteCheckpointStore(args.checkpoint_db)
+        except CheckpointError as exc:
+            parser.error(f"Invalid --checkpoint-db: {exc}")
+
     try:
         state, summary = execute_workflow(
             workflow_kind=WorkflowKind(args.workflow),
@@ -260,8 +280,14 @@ def main(
             top_k=DEFAULT_TOP_K if args.top_k is None else args.top_k,
             response_format=response_format,
             expected_amount=args.expected_amount,
+            checkpoint_store=checkpoint_store,
+            resume=bool(args.resume),
         )
+    except CheckpointError as exc:
+        parser.error(f"Checkpoint recovery error: {exc}")
     finally:
+        if checkpoint_store is not None:
+            checkpoint_store.close()
         if owned_ollama is not None:
             owned_ollama.close()
 
