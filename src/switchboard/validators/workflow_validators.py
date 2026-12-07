@@ -372,14 +372,20 @@ def _resolve_evidence_bundle(
 
 
 _ROLE_ALIASES: dict[str, frozenset[str]] = {
-    "base": frozenset({"base", "processing"}),
-    "processing": frozenset({"base", "processing"}),
-    "cap": frozenset({"cap", "capped", "maximum", "max"}),
-    "capped": frozenset({"cap", "capped", "maximum", "max"}),
-    "lab": frozenset({"lab", "labs", "laboratory", "laboratories", "module"}),
-    "labs": frozenset({"lab", "labs", "laboratory", "laboratories", "module"}),
-    "laboratory": frozenset({"lab", "labs", "laboratory", "laboratories", "module"}),
-    "missed": frozenset({"missed", "absence", "absent"}),
+    "base": frozenset({"base", "processing", "assessment"}),
+    "processing": frozenset({"base", "processing", "assessment"}),
+    "cap": frozenset({"cap", "capped", "maximum", "max", "exceed"}),
+    "capped": frozenset({"cap", "capped", "maximum", "max", "exceed"}),
+    "lab": frozenset(
+        {"lab", "labs", "laboratory", "laboratories", "module", "session", "sessions"}
+    ),
+    "labs": frozenset(
+        {"lab", "labs", "laboratory", "laboratories", "module", "session", "sessions"}
+    ),
+    "laboratory": frozenset(
+        {"lab", "labs", "laboratory", "laboratories", "module", "session", "sessions"}
+    ),
+    "missed": frozenset({"missed", "absence", "absent", "supervised"}),
     "refund": frozenset({"refund", "refunds", "withdrawal"}),
     "percent": frozenset({"percent", "percentage", "rate"}),
     "percentage": frozenset({"percent", "percentage", "rate"}),

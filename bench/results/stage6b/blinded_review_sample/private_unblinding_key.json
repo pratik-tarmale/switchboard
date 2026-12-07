@@ -1,0 +1,114 @@
+[
+  {
+    "blind_id": "anon_41631f3f9923",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_D_dev_w1_ref_10_summer_engineerin",
+    "strategy": "D",
+    "task_id": "dev_w1_ref_10_summer_engineering"
+  },
+  {
+    "blind_id": "anon_45c3f0c6591c",
+    "model_tier": "unselected",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_F_task_004_1_f00d0ec9",
+    "strategy": "F",
+    "task_id": "task_004_1"
+  },
+  {
+    "blind_id": "anon_50d5b58d7ee4",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_B_task_004_1_10c14364",
+    "strategy": "B",
+    "task_id": "task_004_1"
+  },
+  {
+    "blind_id": "anon_55258fcd1f6c",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_E_task_003_1_a4fbbe62",
+    "strategy": "E",
+    "task_id": "task_003_1"
+  },
+  {
+    "blind_id": "anon_62a2586b773c",
+    "model_tier": "small",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_A_task_001_1_5097505c",
+    "strategy": "A",
+    "task_id": "task_001_1"
+  },
+  {
+    "blind_id": "anon_6b7366c66d5a",
+    "model_tier": "small",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_A_smoke_w1_attendance_6d1902e7",
+    "strategy": "A",
+    "task_id": "smoke_w1_attendance"
+  },
+  {
+    "blind_id": "anon_70fdf9a3c98b",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_E_noesc_smoke_w1_attendance_55974",
+    "strategy": "E_noesc",
+    "task_id": "smoke_w1_attendance"
+  },
+  {
+    "blind_id": "anon_8650c97adec2",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_E_task_004_2_c4108bf0",
+    "strategy": "E",
+    "task_id": "task_004_2"
+  },
+  {
+    "blind_id": "anon_8fd5edf1b022",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_C_dev_w2_01_shuttle_pass_e702a813",
+    "strategy": "C",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_a34606ccc221",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_D_task_001_2_178eccc2",
+    "strategy": "D",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_a55f81dc9f47",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_C_task_001_2_8ffe889d",
+    "strategy": "C",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_b34ee3eabe39",
+    "model_tier": "unselected",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_F_task_003_2_2e6319ca",
+    "strategy": "F",
+    "task_id": "task_003_2"
+  },
+  {
+    "blind_id": "anon_c4dc52e3ca04",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_E_noesc_task_001_1_838b4d65",
+    "strategy": "E_noesc",
+    "task_id": "task_001_1"
+  },
+  {
+    "blind_id": "anon_d266196e3873",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_live_20261207T202652Z_P1-A_B_task_003_2_fd5ca5bb",
+    "strategy": "B",
+    "task_id": "task_003_2"
+  }
+]
