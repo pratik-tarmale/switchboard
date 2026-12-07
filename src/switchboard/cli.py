@@ -20,12 +20,15 @@ from switchboard.contracts import ModelTier, RoutingStrategyId
 from switchboard.executors import OllamaExecutor, build_dev_corpus
 from switchboard.executors.base import InferenceExecutor
 from switchboard.executors.mock import MockExecutor, MockResponseSpec
-from switchboard.executors.retrieval import DeterministicBM25Retriever
+from switchboard.executors.retrieval import DEFAULT_TOP_K, DeterministicBM25Retriever
 from switchboard.planner import MAX_WORKFLOW_STEPS, WorkflowKind
 from switchboard.router import (
     AdaptiveCostModel,
     AdaptiveRequestRouter,
     AdaptiveStepRouter,
+    CostPolicy,
+    QualityCalibration,
+    RecoveryPolicyMode,
     load_quality_calibrations,
     stage0_p1_timings,
 )
@@ -137,6 +140,27 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional JSON file containing QualityCalibration records for Strategies E/F.",
     )
+    run_cmd.add_argument(
+        "--recovery-policy",
+        default=RecoveryPolicyMode.STRICT_WILSON_ABSTAIN.value,
+        choices=[m.value for m in RecoveryPolicyMode],
+        help=(
+            "Statistical eligibility & uncertainty recovery policy for Strategies E/F "
+            "(default: strict_wilson_abstain)."
+        ),
+    )
+    run_cmd.add_argument(
+        "--beta-penalty-z",
+        type=float,
+        default=1.0,
+        help="Standard-error penalty multiplier z for Beta(1,1) recovery modes (default: 1.0).",
+    )
+    run_cmd.add_argument(
+        "--top-k",
+        type=int,
+        default=None,
+        help="Optional retrieval top-k override (e.g. 2 to match Stage 4D dev calibration scope).",
+    )
     run_cmd.add_argument("--deny-policy", action="store_true")
     run_cmd.add_argument("--refusal-reason", default=None)
     run_cmd.add_argument("--output-json", default=None, help="Optional file path to write JSON.")
@@ -163,6 +187,13 @@ def main(
         parser.error("--strategy and --tier are mutually exclusive; specify one.")
     if args.calibration_json is not None and args.strategy not in ("E", "F"):
         parser.error("--calibration-json is only valid with --strategy E or --strategy F.")
+    recovery_mode = RecoveryPolicyMode(args.recovery_policy)
+    if (
+        recovery_mode != RecoveryPolicyMode.STRICT_WILSON_ABSTAIN or args.beta_penalty_z != 1.0
+    ) and args.strategy not in ("E", "F"):
+        parser.error("--recovery-policy and --beta-penalty-z require --strategy E or --strategy F.")
+    if not 0.0 <= args.beta_penalty_z <= 3.0:
+        parser.error("--beta-penalty-z must be in [0.0, 3.0].")
 
     config = _build_config(args.regime)
     retriever = DeterministicBM25Retriever(build_dev_corpus())
@@ -170,12 +201,25 @@ def main(
     routing_strategy = RoutingStrategyId(args.strategy) if args.strategy is not None else None
     fixed_tier = ModelTier(args.tier or "small") if routing_strategy is None else None
     router: AdaptiveStepRouter | AdaptiveRequestRouter | None = None
-    if args.calibration_json is not None:
+    if args.calibration_json is not None or args.strategy in ("E", "F"):
+        calibrations: tuple[QualityCalibration, ...] = ()
+        if args.calibration_json is not None:
+            try:
+                calibrations = load_quality_calibrations(args.calibration_json)
+            except (OSError, json.JSONDecodeError, ValueError, ValidationError) as exc:
+                parser.error(f"Failed to load valid dev-only --calibration-json: {exc}")
         try:
-            calibrations = load_quality_calibrations(args.calibration_json)
-        except (OSError, json.JSONDecodeError, ValueError, ValidationError) as exc:
-            parser.error(f"Failed to load valid dev-only --calibration-json: {exc}")
-        cost_model = AdaptiveCostModel(timings=stage0_p1_timings(), quality=calibrations)
+            cost_policy = CostPolicy(
+                recovery_mode=recovery_mode,
+                beta_penalty_z=float(args.beta_penalty_z),
+            )
+        except ValidationError as exc:
+            parser.error(f"Invalid --recovery-policy configuration: {exc}")
+        cost_model = AdaptiveCostModel(
+            timings=stage0_p1_timings(),
+            quality=calibrations,
+            policy=cost_policy,
+        )
         if args.strategy == "E":
             router = AdaptiveStepRouter(
                 cost_model=cost_model,
@@ -213,6 +257,7 @@ def main(
             max_total_attempts=args.max_attempts,
             max_escalations=args.max_escalations,
             max_total_latency_ms=args.max_latency_ms,
+            top_k=DEFAULT_TOP_K if args.top_k is None else args.top_k,
             response_format=response_format,
             expected_amount=args.expected_amount,
         )

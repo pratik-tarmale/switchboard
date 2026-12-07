@@ -1,8 +1,8 @@
-# Switchboard v3 — Stage 4A–4D Completion Report (`STAGE_4_REPORT.md`)
+# Switchboard v3 — Stage 4A–4E Completion Report (`STAGE_4_REPORT.md`)
 
 **Date:** 2026-12-07 (IST)  
 **Authoritative Spec:** [Switchboard_v3_Build_Spec.pdf](file:///C:/switchboard/specs/Switchboard_v3_Build_Spec.pdf) (SHA-256: `17720CC2E2F094F0CA7DB9CF22646ADA66E4472B319C862040412751274EE777`)  
-**Scope Status:** **Stages 4A (`5fbdabc`) → 4B (`a97e248`) → 4C (`2cda448`) → 4D (uncommitted for review).** Held-out benchmark tasks (`bench-v1`), SQLite checkpointing/resume, learned routing (`H4`), and deployment site/UI remain deferred. Stage 4D calibration and live numbers are **development-only evidence**, strictly zero held-out tasks.
+**Scope Status:** **Stages 4A (`5fbdabc`) → 4B (`a97e248`) → 4C (`2cda448`) → 4D (`163b33d`) → 4E (uncommitted for review).** Held-out benchmark tasks (`bench-v1`), SQLite checkpointing/resume, learned routing (`H4`), and deployment site/UI remain deferred. Stage 4D/4E calibration and live numbers are **development-only evidence**, strictly zero held-out tasks.
 
 ---
 
@@ -13,7 +13,8 @@
 | **Stage 4A** | `5fbdabc` | Shared label-blind routing features (`router/features.py`), Stage 0 `P1` cost model (`router/cost_model.py`, `AdaptiveCostModel`, Wilson 95% intervals, `estimate_request`), `ADR-0017`, `192` offline tests |
 | **Stage 4B** | `a97e248` | Strategy `E` (`AdaptiveStepRouter`, `observe_approved_residency`), bounded escalation `SMALL -> LARGE`, conservative halts (`ABSTAIN`/`FAILED`), audit fixes (prompt clamping & `probe_ns` telemetry), `ADR-0018`, `203` tests |
 | **Stage 4C** | `2cda448` | Strategy `F` (`AdaptiveRequestRouter`, D1 matched request-level baseline, `estimate_request` non-double-counted reuse, unified CLI `--calibration-json`), audit fix (`escalation_budget == 0`), `ADR-0019`, `211` tests |
-| **Stage 4D** | *Uncommitted atop `2cda448`* | Development-only `36`-task calibration pipeline (`router/calibration.py`, `bench/dev_calibration/dataset.py`), causal Step 2 prompt bound parity fix, bounded live `E`/`E_noesc`/`F` validation (`P1-A` & `P1-B`), `ADR-0020`, `STAGE_4_REPORT.md` |
+| **Stage 4D** | `163b33d` | Development-only `36`-task calibration pipeline (`router/calibration.py`, `bench/dev_calibration/dataset.py`), causal Step 2 prompt bound parity fix, bounded live `E`/`E_noesc`/`F` validation (`24/24 ABSTAIN`), `ADR-0020`, `214` tests |
+| **Stage 4E** | *Uncommitted atop `163b33d`* | Routing recovery policy suite (`RecoveryPolicyMode`), statistical uncertainty vs execution safety separation, CLI `--recovery-policy`/`--beta-penalty-z`/`--top-k`, `ADR-0021`, `56`-run matched live validation (`B`, `E`, `E_noesc`, `F` across `P1-A`/`P1-B`), `222` tests |
 
 ---
 
@@ -94,7 +95,48 @@
 - [x] **4A (`5fbdabc`):** Audited cost formulas & fixed path portability; shared `AdaptiveCostModel` + `RoutingFeatures`; `192` tests.
 - [x] **4B (`a97e248`):** Audited Stage 4A; implemented Strategy `E` (`AdaptiveStepRouter`); fixed prompt clamping & `probe_ns`; `203` tests.
 - [x] **4C (`2cda448`):** Audited Stage 4B; implemented Strategy `F` (`AdaptiveRequestRouter`, D1 matched baseline); fixed `escalation_budget=0` propagation; `211` tests.
-- [x] **4D (uncommitted):** Audited `E`/`F` fairness & fixed Strategy `F` causal Step 2 bound; built `split="dev"` `36`-task calibration pipeline with leakage guards & zero threshold relaxation; preserved initial resource-aborted calibration (`20261207T085105Z`) + clean calibration (`20261207T090924Z`); ran `24` live matched `E`/`E_noesc`/`F` evaluations (`20261207T091716Z`) with cleanup `[]`; independently recomputed aggregates; documented findings in `ADR-0020`, `STAGE_4_REPORT.md`, and `LEDGER.md`.
-- **Limitations & Deferred Work:**
-  - Under unrelaxed `0.80` Wilson 95% lower-bound policy and `n=18` dev tasks per workflow (`<= 48` D6 cap), neither `SMALL` nor `LARGE` certifies complete `W1`/`W2` pipelines end-to-end (`7B` failed `4/18` W1 `tuition_refund` drafts and `1/18` W2 QA, while `1.5B` failed `16/18` drafts and `14/18` QA). Improving prompt/model reliability or adopting calibrated preregistered bounds must happen explicitly before Stage 6 pre-registration rather than silently relaxing `0.80`.
-  - Checkpointing/resume (`SQLite`), fault-injection tests, learned logistic router ablation (`H4`), and held-out benchmark runs remain unimplemented and deferred.
+- [x] **4D (`163b33d`):** Audited `E`/`F` fairness & fixed Strategy `F` causal Step 2 bound; built `split="dev"` `36`-task calibration pipeline with leakage guards & zero threshold relaxation; preserved initial resource-aborted calibration (`20261207T085105Z`) + clean calibration (`20261207T090924Z`); ran `24` live matched `E`/`E_noesc`/`F` evaluations (`20261207T091716Z`) with cleanup `[]`; independently recomputed aggregates; documented findings in `ADR-0020`, `STAGE_4_REPORT.md`, and `LEDGER.md`.
+- [x] **4E (uncommitted for review):** Audited Stage 4D abstentions & dev split (`36 + 4 = 40 <= 48` D6 tasks); documented candidate recovery policies pre-experimentally in `ADR-0021`; implemented `RecoveryPolicyMode` (`strict_wilson_abstain`, `beta_penalized_abstain`, `strict_or_large_fallback`, `beta_or_large_fallback`) sharing identical calibration and policies across `E`/`E_noesc`/`F`; ran `56` matched live runs (`B`, `strict_or_large_fallback`, `beta_or_large_fallback_z0` across `P1-A`/`P1-B`, post-cleanup `[]`); preserved all strict comparator and validator invariants.
+
+---
+
+## 6. Stage 4E Recovery Policy Investigation & Matched Live Evaluation
+
+**Design Document (written prior to live experiments):** [ADR-0021](file:///C:/switchboard/docs/adr/0021-routing-recovery-policy-and-uncertainty-separation.md)
+
+**Shared Calibration Artifact:** [stage4d_dev_calibration_20261207T090924Z.json](file:///C:/switchboard/bench/results/stage4d_dev_calibration_20261207T090924Z.json) (`36` dev tasks; `36 + 4 = 40 <= 48` D6 split cap)
+
+**Raw Live Artifacts (`56` runs):** [stage4e_live_runs_20261207T123028Z.jsonl](file:///C:/switchboard/bench/results/stage4e_live_runs_20261207T123028Z.jsonl) and [stage4e_live_summary_20261207T123028Z.json](file:///C:/switchboard/bench/results/stage4e_live_summary_20261207T123028Z.json) (post-run cleanup `post_run_approved_residents = []`, GPU `267/8188 MiB` used, RAM load `74%`).
+
+### Candidate Recovery Policies Compared
+
+1. **`strict_wilson_abstain` (Comparator — Stage 4D):** Wilson 95% LB `>= 0.80`; `24/24 ABSTAIN` (`stage4d_ef_summary_20261207T091716Z.json`). Rejects `17/18` (`0.742`), `15/17` (`0.657`), `14/18` (`0.548`); request-level union bound requires `n >= 35` per workflow (`> 48` D6 dev split).
+2. **`beta_penalized_abstain` (Smoothing Without Fallback — Verified Offline):** Uniform Beta(1, 1) `(k+1)/(n+2) - z * sd`; even at `z = 0.0`, `W1` (`llm_draft` `15/20 = 0.750 < 0.80`) and all `F` union bounds (`<= 0.700 < 0.80`) still `ABSTAIN`. Proves smoothing alone does not restore complete workflow coverage.
+3. **`strict_or_large_fallback` (Strict Wilson Statistical Bar + Conservative `LARGE` Fallback):** Preserves Wilson 95% LB `>= 0.80` for tier certification while separating statistical uncertainty from execution safety: falls back to budget-eligible `LARGE` when dev calibration covers each step (`SwitchboardStepValidator`, `PolicyGate`, `ResourceGuard` unchanged).
+4. **`beta_or_large_fallback` (`z = 0.0` Bayes Beta(1, 1) Expectation + Conservative `LARGE` Fallback):** Evaluates expected success vs cost (`z = 0.0`) with `n = 0` still yielding `0.0 < 0.80`, enabling step-level tier specialization on `E`/`E_noesc` while falling back to `LARGE` where inconclusive (`llm_draft`, `F`).
+
+### Stage 4E Matched Live Results Across Policies (`4` Matched `switchboard_dev_v1` Tasks per Block, `top_k=2`)
+
+| Policy Block | Regime | Strategy | Runs | `ANSWER`/`ABSTAIN`/`FAILED` | Correct | Mean Wall (ms) | Pred. Expected (ms) | Small / Large Calls | Esc / Evict / Cold | Fallback Decisions | Diversity? |
+|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| `fixed_large_baseline` | `P1-A` | `B` | `4` | `4 / 0 / 0` | `4/4` | `4556.026` | *n/a* | `0 / 8` | `0 / 0 / 1` | `0` | Fixed Large |
+| `fixed_large_baseline` | `P1-B` | `B` | `4` | `4 / 0 / 0` | `4/4` | `4737.025` | *n/a* | `0 / 8` | `0 / 0 / 1` | `0` | Fixed Large |
+| `strict_or_large_fallback` | `P1-A` | `E` | `4` | `4 / 0 / 0` | `4/4` | `4672.734` | `9213.731` | `0 / 8` | `0 / 0 / 1` | `6` | Large Fallback |
+| `strict_or_large_fallback` | `P1-A` | `E_noesc` | `4` | `4 / 0 / 0` | `4/4` | `4570.626` | `9214.285` | `0 / 8` | `0 / 0 / 1` | `6` | Large Fallback |
+| `strict_or_large_fallback` | `P1-A` | `F` | `4` | `4 / 0 / 0` | `4/4` | `4667.898` | `9272.717` | `0 / 8` | `0 / 0 / 1` | `4` | Large Fallback |
+| `strict_or_large_fallback` | `P1-B` | `E` | `4` | `4 / 0 / 0` | `4/4` | `4687.971` | `9213.731` | `0 / 8` | `0 / 0 / 1` | `6` | Large Fallback |
+| `strict_or_large_fallback` | `P1-B` | `E_noesc` | `4` | `4 / 0 / 0` | `4/4` | `4520.910` | `9214.285` | `0 / 8` | `0 / 0 / 1` | `6` | Large Fallback |
+| `strict_or_large_fallback` | `P1-B` | `F` | `4` | `4 / 0 / 0` | `4/4` | `4714.668` | `9272.717` | `0 / 8` | `0 / 0 / 1` | `4` | Large Fallback |
+| `beta_or_large_fallback_z0` | `P1-A` | `E` | `4` | `4 / 0 / 0` | `4/4` | `7820.812` | `13334.184` | `4 / 5` | `1 / 4 / 5` | `2` | **Yes (Mixed)** |
+| `beta_or_large_fallback_z0` | `P1-A` | `E_noesc` | `4` | `4 / 0 / 0` | `4/4` | `6925.785` | `10429.576` | `2 / 6` | `0 / 3 / 4` | `2` | **Yes (Mixed)** |
+| `beta_or_large_fallback_z0` | `P1-A` | `F` | `4` | `4 / 0 / 0` | `4/4` | `4663.812` | `9272.717` | `0 / 8` | `0 / 0 / 1` | `4` | Large Fallback |
+| `beta_or_large_fallback_z0` | `P1-B` | `E` | `4` | `3 / 0 / 1` | `3/4` | `4376.134` | `7809.666` | `4 / 4` | `0 / 0 / 2` | `2` | **Yes (Mixed)** |
+| `beta_or_large_fallback_z0` | `P1-B` | `E_noesc` | `4` | `4 / 0 / 0` | `4/4` | `4740.019` | `8283.647` | `2 / 6` | `0 / 0 / 2` | `2` | **Yes (Mixed)** |
+| `beta_or_large_fallback_z0` | `P1-B` | `F` | `4` | `4 / 0 / 0` | `4/4` | `4809.933` | `9272.717` | `0 / 8` | `0 / 0 / 1` | `4` | Large Fallback |
+
+### Key Stage 4E Conclusions & Honest Remaining Limitations
+
+1. **Full Coverage Recovery (`strict_or_large_fallback`):** Separating statistical uncertainty from execution safety recovered `24/24 ANSWER` (`24/24` correct, matching `B` `8/8`) without relaxing `0.80`, validators, or budgets, at the honest cost of `LARGE`-only collapse (`0` `SMALL` calls).
+2. **Adaptive Diversity & Physical Residency Tradeoff (`beta_or_large_fallback_z0`):** Under uniform Beta(1, 1) expectation (`z = 0.0`), `E` and `E_noesc` selected mixed `SMALL`/`LARGE` steps across both regimes (`P1-A:E` executed `1` `SMALL -> LARGE` cascade escalation on `w2_compute_lab`, `4` evictions = `458.022 ms`, slowing mean latency to `7820.812 ms` vs `4556.026 ms` on `B`; `P1-B:E_noesc` achieved `2175–4360 ms` on `W2` once warm with `0` evictions).
+3. **Unweakened Validation Proven Live:** In `beta_or_large_fallback_z0:P1-B:E`, `w1_tuition_refund` succeeded on `SMALL` `extract_thresholds` (`Calculator 1750.00`) and failed `[arithmetic_mismatch]` on conservative fallback `LARGE` `draft_letter` (`3/4` block accuracy), proving runtime validators reject ungrounded drafts regardless of fallback path.
+4. **Remaining Stage 5/6 Blockers:** Held-out evaluation (`bench-v1`, `72` tasks), SQLite checkpointing/resume, fault injection, learned routing (`H4`), and preregistering whether Stage 5/6 uses `strict_or_large_fallback` (reliability priority) or `beta_or_large_fallback_z0` (diversity + `P1-B` speedup priority) remain open for Stage 5 decision.

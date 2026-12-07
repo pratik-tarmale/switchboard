@@ -5,6 +5,7 @@ All latency numbers returned here are predictions, never benchmark measurements.
 
 from __future__ import annotations
 
+from enum import StrEnum
 from math import sqrt
 
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, model_validator
@@ -97,11 +98,38 @@ def _probability(k: int, n: int, source: str) -> ProbabilityEstimate:
     )
 
 
+def _extract_counts(est: ProbabilityEstimate) -> tuple[int, int]:
+    if est.task_count <= 0 or est.mean is None:
+        return 0, 0
+    return max(0, min(est.task_count, round(est.mean * est.task_count))), est.task_count
+
+
+def _beta_score(successes: int, total: int, penalty_z: float) -> float:
+    """Uniform Beta(1, 1) posterior mean minus z standard errors; 0.0 when uncalibrated."""
+    if total <= 0:
+        return 0.0
+    mean = (successes + 1) / (total + 2)
+    sd = sqrt(mean * (1.0 - mean) / (total + 3))
+    return max(0.0, mean - penalty_z * sd)
+
+
+class RecoveryPolicyMode(StrEnum):
+    """Adaptive routing eligibility and statistical-uncertainty recovery policies."""
+
+    STRICT_WILSON_ABSTAIN = "strict_wilson_abstain"
+    BETA_PENALIZED_ABSTAIN = "beta_penalized_abstain"
+    STRICT_OR_LARGE_FALLBACK = "strict_or_large_fallback"
+    BETA_OR_LARGE_FALLBACK = "beta_or_large_fallback"
+
+
 class CostPolicy(StrictContractModel):
     quality_threshold: StrictFloat = Field(default=0.8, gt=0, le=1)
     # Stage 0 did not measure ResourceGuard. Explicit assumption, NOT a measurement
     # or a hard upper bound. Larger than Stage 1D single-check observations.
     resource_check_ms: StrictFloat | None = Field(default=100.0, ge=0, le=10_000)
+    recovery_mode: RecoveryPolicyMode = RecoveryPolicyMode.STRICT_WILSON_ABSTAIN
+    beta_penalty_z: StrictFloat = Field(default=1.0, ge=0.0, le=3.0)
+    require_calibration_for_fallback: StrictBool = True
 
 
 class LatencyBreakdown(StrictContractModel):
@@ -131,6 +159,7 @@ class TierCostEstimate(StrictContractModel):
     expected_latency_ms: StrictFloat | None = Field(default=None, ge=0)
     expected_escalation_ms: StrictFloat | None = Field(default=None, ge=0)
     budget_latency_ms: StrictFloat | None = Field(default=None, ge=0)
+    quality_score: StrictFloat | None = Field(default=None, ge=0, le=1)
     escalation_enabled: StrictBool
     quality_eligible: StrictBool
     budget_eligible: StrictBool
@@ -141,10 +170,11 @@ class CostSelection(StrictContractModel):
     selected_tier: ModelTier | None
     estimates: tuple[TierCostEstimate, ...]
     reason: str
+    used_fallback: StrictBool = False
 
 
 class RequestCostEstimate(StrictContractModel):
-    """Fixed-tier request cost primitive; no request router or execution policy."""
+    """Fixed-tier request cost primitive."""
 
     tier: ModelTier
     steps: tuple[TierCostEstimate, ...]
@@ -152,9 +182,19 @@ class RequestCostEstimate(StrictContractModel):
     budget_latency_ms: StrictFloat | None = Field(default=None, ge=0)
     success_lower: StrictFloat = Field(ge=0, le=1)
     success_upper: StrictFloat = Field(ge=0, le=1)
+    quality_score: StrictFloat | None = Field(default=None, ge=0, le=1)
     quality_eligible: StrictBool
     budget_eligible: StrictBool
     assumptions: tuple[str, ...]
+
+
+class RequestCostSelection(StrictContractModel):
+    """Aggregate request-level model selection and per-tier cumulative plan estimates."""
+
+    selected_tier: ModelTier | None
+    estimates: tuple[RequestCostEstimate, ...]
+    reason: str
+    used_fallback: StrictBool = False
 
 
 def stage0_p1_timings() -> tuple[TimingCalibration, ...]:
@@ -265,7 +305,8 @@ class AdaptiveCostModel:
     def estimate(self, features: RoutingFeatures, tier: ModelTier) -> TierCostEstimate:
         f = features
         initial = self._latency(f, tier)
-        success, failure = self._quality_estimates(f, tier)
+        raw_success, raw_failure = self._quality_estimates(f, tier)
+        success, failure = raw_success, raw_failure
         b = f.budget
         available_attempts = b.remaining_attempts - b.reserved_attempts
         escalate = (
@@ -290,6 +331,7 @@ class AdaptiveCostModel:
         if success.mean is None:
             assumptions.append("Missing quality cell: unknown [0,1]; no assumed LARGE success.")
         escalation = None
+        raw_conditional: ProbabilityEstimate | None = None
         expected = initial.total_ms if initial is not None else None
         expected_escalation = 0.0 if initial is not None else None
         budget_latency = expected
@@ -308,6 +350,7 @@ class AdaptiveCostModel:
             )
             escalation = self._latency(after, ModelTier.LARGE)
             conditional, _ = self._quality_estimates(f, ModelTier.LARGE, conditional=True)
+            raw_conditional = conditional
             assumptions.append(
                 "Only eligible validator failures enter one SMALL-to-LARGE fallback."
             )
@@ -336,7 +379,28 @@ class AdaptiveCostModel:
                 budget_latency = initial.total_ms + escalation.total_ms
             else:
                 expected = budget_latency = expected_escalation = None
-        quality_ok = success.lower >= self._policy.quality_threshold
+        mode = self._policy.recovery_mode
+        if mode in (
+            RecoveryPolicyMode.STRICT_WILSON_ABSTAIN,
+            RecoveryPolicyMode.STRICT_OR_LARGE_FALLBACK,
+        ):
+            quality_score = success.lower
+        else:
+            z = float(self._policy.beta_penalty_z)
+            s_k, s_n = _extract_counts(raw_success)
+            init_score = _beta_score(s_k, s_n, z)
+            if not escalate:
+                quality_score = init_score
+            else:
+                f_k, f_n = _extract_counts(raw_failure)
+                c_k, c_n = (
+                    _extract_counts(raw_conditional) if raw_conditional is not None else (0, 0)
+                )
+                cond_score = _beta_score(c_k, c_n, z) if s_n > 0 and c_n > 0 else 0.0
+                fail_score = _beta_score(f_k, f_n, z)
+                quality_score = min(1.0, init_score + fail_score * cond_score)
+            assumptions.append(f"Recovery scoring mode={mode.value} (Beta(1,1) penalty_z={z:.2f}).")
+        quality_ok = quality_score >= self._policy.quality_threshold
         budget_ok = (
             available_attempts >= 1
             and budget_latency is not None
@@ -351,14 +415,25 @@ class AdaptiveCostModel:
             expected_latency_ms=expected,
             expected_escalation_ms=expected_escalation,
             budget_latency_ms=budget_latency,
+            quality_score=quality_score,
             escalation_enabled=escalate,
             quality_eligible=quality_ok,
             budget_eligible=budget_ok,
             assumptions=tuple(assumptions),
         )
 
+    @property
+    def policy(self) -> CostPolicy:
+        return self._policy
+
+    def _allows_large_fallback(self) -> bool:
+        return self._policy.recovery_mode in (
+            RecoveryPolicyMode.STRICT_OR_LARGE_FALLBACK,
+            RecoveryPolicyMode.BETA_OR_LARGE_FALLBACK,
+        )
+
     def select(self, features: RoutingFeatures) -> CostSelection:
-        """Cheapest eligible tier; ties use SMALL. No threshold-violating fallback."""
+        """Select cheapest eligible tier (SMALL on ties), or apply explicit recovery policy."""
         estimates = tuple(self.estimate(features, tier) for tier in ModelTier)
         eligible = [
             e
@@ -373,14 +448,37 @@ class AdaptiveCostModel:
             ),
             default=None,
         )
+        if chosen is not None:
+            return CostSelection(
+                selected_tier=chosen.tier,
+                estimates=estimates,
+                used_fallback=False,
+                reason="Minimum expected latency among quality/budget eligible tiers.",
+            )
+        if self._allows_large_fallback():
+            large = next((e for e in estimates if e.tier == ModelTier.LARGE), None)
+            has_cal = any(e.success.task_count >= 1 for e in estimates)
+            if (
+                large is not None
+                and (not self._policy.require_calibration_for_fallback or has_cal)
+                and large.budget_eligible
+                and large.expected_latency_ms is not None
+            ):
+                return CostSelection(
+                    selected_tier=ModelTier.LARGE,
+                    estimates=estimates,
+                    used_fallback=True,
+                    reason=(
+                        f"Conservative LARGE fallback under {self._policy.recovery_mode.value}: "
+                        f"statistical uncertainty below {self._policy.quality_threshold:.2f} "
+                        "does not override execution-time validators and ResourceGuard."
+                    ),
+                )
         return CostSelection(
-            selected_tier=chosen.tier if chosen else None,
+            selected_tier=None,
             estimates=estimates,
-            reason=(
-                "Minimum expected latency among quality/budget eligible tiers."
-                if chosen
-                else "No tier has sufficient quality evidence and budget."
-            ),
+            used_fallback=False,
+            reason="No tier has sufficient quality evidence and budget.",
         )
 
     def estimate_request(
@@ -451,6 +549,10 @@ class AdaptiveCostModel:
         # Union bound does not assume independent step successes.
         lower = max(0.0, 1 - sum(1 - e.success.lower for e in estimates))
         upper = min(e.success.upper for e in estimates)
+        step_scores = [
+            e.quality_score if e.quality_score is not None else e.success.lower for e in estimates
+        ]
+        req_score = max(0.0, 1.0 - sum(1.0 - s for s in step_scores))
         return RequestCostEstimate(
             tier=tier,
             steps=tuple(estimates),
@@ -458,11 +560,68 @@ class AdaptiveCostModel:
             budget_latency_ms=full_path,
             success_lower=lower,
             success_upper=upper,
-            quality_eligible=lower >= self._policy.quality_threshold,
+            quality_score=req_score,
+            quality_eligible=req_score >= self._policy.quality_threshold,
             budget_eligible=all(e.budget_eligible for e in estimates),
             assumptions=(
                 "Conditional full-plan prediction, not expected early-termination runtime.",
                 "Union-bound quality; no independence assumption or joint-CI guarantee.",
                 "Full fallback paths reserve budgets; uncertain residency uses cold/switch cost.",
             ),
+        )
+
+    def select_request(self, features: tuple[RoutingFeatures, ...]) -> RequestCostSelection:
+        """Select a fixed-tier workflow plan using the identical recovery policy as select()."""
+        estimates = tuple(self.estimate_request(features, tier) for tier in ModelTier)
+        eligible = [
+            e
+            for e in estimates
+            if e.quality_eligible and e.budget_eligible and e.expected_latency_ms is not None
+        ]
+        chosen = min(
+            eligible,
+            key=lambda e: (
+                e.expected_latency_ms if e.expected_latency_ms is not None else float("inf"),
+                0 if e.tier == ModelTier.SMALL else 1,
+            ),
+            default=None,
+        )
+        if chosen is not None:
+            return RequestCostSelection(
+                selected_tier=chosen.tier,
+                estimates=estimates,
+                used_fallback=False,
+                reason=(
+                    "Minimum aggregate workflow latency among quality/budget eligible "
+                    "fixed-tier plans."
+                ),
+            )
+        if self._allows_large_fallback():
+            large = next((e for e in estimates if e.tier == ModelTier.LARGE), None)
+            has_cal = large is not None and all(
+                any(tier_est.steps[idx].success.task_count >= 1 for tier_est in estimates)
+                for idx in range(len(large.steps))
+            )
+            if (
+                large is not None
+                and (not self._policy.require_calibration_for_fallback or has_cal)
+                and large.budget_eligible
+                and large.expected_latency_ms is not None
+            ):
+                return RequestCostSelection(
+                    selected_tier=ModelTier.LARGE,
+                    estimates=estimates,
+                    used_fallback=True,
+                    reason=(
+                        f"Conservative LARGE request fallback under "
+                        f"{self._policy.recovery_mode.value}: union-bound sample uncertainty "
+                        f"below {self._policy.quality_threshold:.2f} does not override "
+                        "execution-time validators and ResourceGuard."
+                    ),
+                )
+        return RequestCostSelection(
+            selected_tier=None,
+            estimates=estimates,
+            used_fallback=False,
+            reason="No single-tier workflow plan has sufficient quality evidence and budget.",
         )
