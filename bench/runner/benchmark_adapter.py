@@ -207,6 +207,7 @@ class BenchmarkTaskAdapter:
         calibration_path: Path | None = None,
         top_k: int = BENCHMARK_TOP_K,
         split: Literal["dev", "held_out"] = "dev",
+        allow_within_ctx_prompt_fallback: bool = False,
     ) -> None:
         if split != "dev":
             raise PermissionError(
@@ -227,6 +228,7 @@ class BenchmarkTaskAdapter:
                 policy=CostPolicy(
                     recovery_mode=RecoveryPolicyMode.BETA_OR_LARGE_FALLBACK,
                     beta_penalty_z=0.0,
+                    allow_within_ctx_prompt_fallback=allow_within_ctx_prompt_fallback,
                 ),
             )
 

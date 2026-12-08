@@ -197,7 +197,7 @@ def _measure_recovery_init(
         "sqlite_load_verify_ms": sqlite_load_verify_ms,
         "residency_reobserve_ms": residency_reobserve_ms,
         "residency_observed": observed,
-        "resident_tiers_before_resume": [t.value for t in tiers],
+        "resident_tiers_before_resume": [t.value for t in (tiers or ())],
         "prior_elapsed_ms": round(ckpt.prior_elapsed_ns / 1_000_000, 3),
         "committed_order": list(ckpt.state.execution_order),
         "committed_attempts": ckpt.total_attempts_used,
@@ -219,7 +219,7 @@ def _run_matched_fault2_matrix(
     mode_short = "off" if mock else "liv"
     tag_prefix = f"s5ba-{mode_short}-{run_ts[-7:]}"
 
-    cases = (
+    cases: tuple[dict[str, Any], ...] = (
         {
             "cell_id": "w1_strategy_e_beta_p1b",
             "short_id": "w1e",

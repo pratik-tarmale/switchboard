@@ -1,0 +1,210 @@
+[
+  {
+    "blind_id": "anon_06b28b5281e7",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_noesc_task_003_1_879276f3",
+    "strategy": "E_noesc",
+    "task_id": "task_003_1"
+  },
+  {
+    "blind_id": "anon_18fa810fb69d",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_task_002_2_36c83a47",
+    "strategy": "E",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_233b398284e5",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_noesc_task_002_2_7fb1fd43",
+    "strategy": "E_noesc",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_27422f93c1f1",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_B_dev_w1_att_02_chemistry_bench_536ccf23",
+    "strategy": "B",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_4f21e6bbce74",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_noesc_task_002_2_7fb1fd43",
+    "strategy": "E_noesc",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_5ca5eccfc5d5",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_task_004_2_0f7fe51d",
+    "strategy": "E",
+    "task_id": "task_004_2"
+  },
+  {
+    "blind_id": "anon_611372bf8d73",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_F_task_002_2_99fcaf76",
+    "strategy": "F",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_68d5a207fdd4",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_noesc_dev_w2_03_makerspace_3d_48ac6e6f",
+    "strategy": "E_noesc",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_8203c945ec3a",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_B_task_002_2_4d8bfdf5",
+    "strategy": "B",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_8878e6e28621",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_noesc_task_001_2_643e2dc2",
+    "strategy": "E_noesc",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_9d0d03d23c08",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_D_task_002_2_be451f9a",
+    "strategy": "D",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_aa5fd3d1e0dd",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_D_task_002_2_be451f9a",
+    "strategy": "D",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_aade01ac542d",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_task_001_2_87df1e73",
+    "strategy": "E",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_ae5ab609c617",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_F_task_002_2_99fcaf76",
+    "strategy": "F",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_b56fe8ec8e13",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_task_002_2_36c83a47",
+    "strategy": "E",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_bb5ed4cb7c2c",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_F_dev_w1_ref_12_doctoral_seminar_e2753406",
+    "strategy": "F",
+    "task_id": "dev_w1_ref_12_doctoral_seminar"
+  },
+  {
+    "blind_id": "anon_bc2b9d3462ac",
+    "model_tier": "unselected",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_F_task_003_1_7b8d7df5",
+    "strategy": "F",
+    "task_id": "task_003_1"
+  },
+  {
+    "blind_id": "anon_c02ab6121df5",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_E_noesc_smoke_w2_library_3a30810f",
+    "strategy": "E_noesc",
+    "task_id": "smoke_w2_library"
+  },
+  {
+    "blind_id": "anon_d5f7314b2dde",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_F_dev_w1_att_02_chemistry_bench_05e415bf",
+    "strategy": "F",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_d9e976e96889",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_B_task_002_2_4d8bfdf5",
+    "strategy": "B",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_dc592bf8a688",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_task_004_1_70e6c5ec",
+    "strategy": "E",
+    "task_id": "task_004_1"
+  },
+  {
+    "blind_id": "anon_e2b89a0853c1",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_D_task_001_2_4d25fd4b",
+    "strategy": "D",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_edcf8a08db04",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_E_noesc_smoke_w2_compute_lab_7bacfa18",
+    "strategy": "E_noesc",
+    "task_id": "smoke_w2_compute_lab"
+  },
+  {
+    "blind_id": "anon_f1cb5d16b196",
+    "model_tier": "unselected",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_F_smoke_w1_tuition_refund_19b7e27a",
+    "strategy": "F",
+    "task_id": "smoke_w1_tuition_refund"
+  },
+  {
+    "blind_id": "anon_f2f6ad7858bc",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_6b2final_P1-B_D_task_001_2_4d25fd4b",
+    "strategy": "D",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_fb9290df6f46",
+    "model_tier": "unselected",
+    "regime": "P1-A",
+    "run_id": "s6b_6b2final_P1-A_F_task_003_2_deee2ae5",
+    "strategy": "F",
+    "task_id": "task_003_2"
+  }
+]

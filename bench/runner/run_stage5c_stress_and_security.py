@@ -1204,7 +1204,7 @@ def run_security_suite(
         detail = ""
         steps_exec = 0
         llm_calls = 0
-        sm = {}
+        sm: dict[str, Any] = {}
         st = None
 
         if cid in (

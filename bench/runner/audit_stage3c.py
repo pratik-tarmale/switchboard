@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 from bench.runner.run_stage3c_live_eval import _check_post_run_correctness, compute_aggregates
 
@@ -30,7 +31,7 @@ def main() -> None:
         matched = [r for r in records if r["task_key"] == task]
         assert len({r["plan_hash"] for r in matched}) == 1
         assert len({r["corpus_hash"] for r in matched}) == 1
-    labels = {
+    labels: dict[str, dict[str, Any]] = {
         "w1_attendance": {"workflow": "W1", "expected_amount": "55.00"},
         "w1_tuition_refund": {"workflow": "W1", "expected_amount": "1750.00"},
         "w2_library": {"workflow": "W2", "expected_numbers": ("6", "14")},

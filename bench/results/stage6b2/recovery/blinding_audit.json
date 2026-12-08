@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "stage6b",
+    "count": 14,
+    "potential_reason_disclosures": [
+      {
+        "blind_id": "anon_55258fcd1f6c",
+        "terminal_reason": "Strategy E conservative abstention for step 'extract_thresholds': insufficient calibrated quality evidence (No tier has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_70fdf9a3c98b",
+        "terminal_reason": "Strategy E conservative abstention for step 'extract_thresholds': insufficient calibrated quality evidence (No tier has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_8650c97adec2",
+        "terminal_reason": "Strategy E conservative abstention for step 'answer_with_citations': insufficient calibrated quality evidence (No tier has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_b34ee3eabe39",
+        "terminal_reason": "Strategy F conservative abstention for workflow 'W1': insufficient calibrated quality evidence (No single-tier workflow plan has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_c4dc52e3ca04",
+        "terminal_reason": "Strategy E conservative abstention for step 'answer_with_citations': insufficient calibrated quality evidence (No tier has sufficient quality evidence and budget.)"
+      }
+    ]
+  },
+  {
+    "stage": "stage6b1",
+    "count": 19,
+    "potential_reason_disclosures": [
+      {
+        "blind_id": "anon_9e7849db913f",
+        "terminal_reason": "Strategy E conservative abstention for step 'answer_with_citations': insufficient calibrated quality evidence (No tier has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_a5f01a4b5734",
+        "terminal_reason": "Strategy F conservative abstention for workflow 'W1': insufficient calibrated quality evidence (No single-tier workflow plan has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_af7b9c34afab",
+        "terminal_reason": "Strategy F conservative abstention for workflow 'W2': insufficient calibrated quality evidence (No single-tier workflow plan has sufficient quality evidence and budget.)"
+      },
+      {
+        "blind_id": "anon_e6202dce2f0f",
+        "terminal_reason": "Strategy F conservative abstention for workflow 'W1': insufficient calibrated quality evidence (No single-tier workflow plan has sufficient quality evidence and budget.)"
+      }
+    ]
+  }
+]

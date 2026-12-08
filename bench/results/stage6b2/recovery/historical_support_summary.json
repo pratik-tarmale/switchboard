@@ -1,0 +1,407 @@
+{
+  "E": {
+    "tasks_with_unsupported_features": 2,
+    "unsupported_features": [
+      {
+        "task_id": "task_001_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_002_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      }
+    ]
+  },
+  "E_noesc": {
+    "tasks_with_unsupported_features": 2,
+    "unsupported_features": [
+      {
+        "task_id": "task_001_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_002_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      }
+    ]
+  },
+  "F": {
+    "tasks_with_unsupported_features": 10,
+    "unsupported_features": [
+      {
+        "task_id": "dev_w1_att_02_chemistry_bench",
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1275,
+        "evidence_count": 2,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1140,
+            "max_evidence_count": 2
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1171,
+            "max_evidence_count": 2
+          }
+        ]
+      },
+      {
+        "task_id": "dev_w1_ref_12_doctoral_seminar",
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1246,
+        "evidence_count": 2,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1140,
+            "max_evidence_count": 2
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1171,
+            "max_evidence_count": 2
+          }
+        ]
+      },
+      {
+        "task_id": "smoke_w1_tuition_refund",
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1427,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1140,
+            "max_evidence_count": 2
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1171,
+            "max_evidence_count": 2
+          }
+        ]
+      },
+      {
+        "task_id": "task_003_2",
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1405,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1140,
+            "max_evidence_count": 2
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1171,
+            "max_evidence_count": 2
+          }
+        ]
+      },
+      {
+        "task_id": "task_003_1",
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1412,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1140,
+            "max_evidence_count": 2
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens",
+              "evidence_count"
+            ],
+            "max_prompt_tokens": 1171,
+            "max_evidence_count": 2
+          }
+        ]
+      },
+      {
+        "task_id": "smoke_w2_library",
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1333,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1305,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1247,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "smoke_w2_compute_lab",
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1329,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1305,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1247,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_001_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_001_2",
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1398,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1305,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1247,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_002_2",
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1130,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_002_2",
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1392,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1305,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1247,
+            "max_evidence_count": 4
+          }
+        ]
+      },
+      {
+        "task_id": "task_004_2",
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1335,
+        "evidence_count": 4,
+        "cells": [
+          {
+            "tier": "large",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1305,
+            "max_evidence_count": 4
+          },
+          {
+            "tier": "small",
+            "violations": [
+              "prompt_tokens"
+            ],
+            "max_prompt_tokens": 1247,
+            "max_evidence_count": 4
+          }
+        ]
+      }
+    ]
+  }
+}

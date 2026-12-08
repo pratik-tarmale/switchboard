@@ -14,7 +14,7 @@ from bench.eval.schema import (
     EvaluatedTaskResult,
     EvaluationVerdict,
 )
-from pydantic import Field, StrictBool, StrictInt
+from pydantic import Field, StrictBool, StrictInt, model_validator
 
 from switchboard.executors.retrieval import CorpusDocument
 
@@ -110,6 +110,17 @@ class HumanAnnotationRecord(EvalStrictModel):
     is_tiebreak_adjudicator: StrictBool = False
     timestamp_utc: str = Field(min_length=1, max_length=64)
 
+    @model_validator(mode="after")
+    def _consistent_score(self) -> HumanAnnotationRecord:
+        expected = {0: "FAIL", 1: "PARTIAL", 2: "PASS"}[self.rubric_score]
+        if self.semantic_verdict != expected:
+            raise ValueError("rubric score and semantic verdict disagree")
+        if self.rubric_score == 2 and not (
+            self.factual_grounding_pass and self.reasoning_sound_pass
+        ):
+            raise ValueError("fully correct annotation requires grounding and sound reasoning")
+        return self
+
 
 class ReconciledAdjudication(EvalStrictModel):
     """Reconciled semantic judgment per anonymous item."""
@@ -170,7 +181,8 @@ def export_blinded_bundle(
                 authorized_passages=authorized_passages,
                 model_response=BlindedModelResponseView(
                     terminal_outcome=art.terminal_outcome,
-                    terminal_reason=art.terminal_reason,
+                    # Runtime reasons can disclose strategy names and routing policy.
+                    terminal_reason=None,
                     answer_text=art.answer_text,
                     summary_text=art.summary_text,
                     key_points=art.key_points,
@@ -305,8 +317,29 @@ def _cohens_kappa_3class(pairs: list[tuple[int, int]]) -> float | None:
     right_counts = Counter(b for _, b in pairs)
     expected_agree = sum((left_counts[k] / n) * (right_counts[k] / n) for k in (0, 1, 2))
     if expected_agree >= 1.0:
-        return 1.0 if observed_agree == 1.0 else 0.0
+        return None  # Degenerate marginal distribution: kappa is undefined.
     return (observed_agree - expected_agree) / (1.0 - expected_agree)
+
+
+def import_human_annotations(path: Path) -> list[HumanAnnotationRecord]:
+    """Read completed reviews; skip only wholly blank worksheet rows, reject partial ones."""
+    rows: list[HumanAnnotationRecord] = []
+    required = (
+        "annotator_id",
+        "rubric_score",
+        "factual_grounding_pass",
+        "reasoning_sound_pass",
+        "semantic_verdict",
+        "timestamp_utc",
+    )
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        payload = json.loads(line)
+        if all(payload.get(key) is None for key in required):
+            continue
+        rows.append(HumanAnnotationRecord.model_validate(payload))
+    return rows
 
 
 def reconcile_human_annotations(
@@ -316,10 +349,17 @@ def reconcile_human_annotations(
 ) -> tuple[list[ReconciledAdjudication], dict[str, Any]]:
     """Reconcile genuine human labels; isolate conflicts cleanly without fabrication."""
     key_by_blind = {entry.blind_id: entry for entry in key_entries}
+    if len(key_by_blind) != len(key_entries):
+        raise ValueError("Duplicate blind_id in unblinding key")
     grouped: dict[str, list[HumanAnnotationRecord]] = defaultdict(list)
+    seen: set[tuple[str, str]] = set()
     for row in annotations:
         if row.blind_id not in key_by_blind:
             raise ValueError(f"Unknown blind_id in human annotations: {row.blind_id}")
+        identity = (row.blind_id, row.annotator_id)
+        if identity in seen:
+            raise ValueError("Duplicate reviewer for the same item; reviews must be independent")
+        seen.add(identity)
         grouped[row.blind_id].append(row)
 
     reconciled: list[ReconciledAdjudication] = []
@@ -331,6 +371,8 @@ def reconcile_human_annotations(
         key = key_by_blind[blind_id]
         primaries = [r for r in rows if not r.is_tiebreak_adjudicator]
         tiebreaks = [r for r in rows if r.is_tiebreak_adjudicator]
+        if len(primaries) > 2 or len(tiebreaks) > 1 or (tiebreaks and len(primaries) != 2):
+            raise ValueError("Require up to two independent primaries and one independent tiebreak")
 
         if len(primaries) == 1 and not tiebreaks:
             r = primaries[0]
@@ -352,7 +394,11 @@ def reconcile_human_annotations(
 
         distinct_scores = {r.rubric_score for r in primaries}
         distinct_verdicts = {r.semantic_verdict for r in primaries}
-        if len(distinct_scores) == 1 and len(distinct_verdicts) == 1 and primaries:
+        distinct_checks = {(r.factual_grounding_pass, r.reasoning_sound_pass) for r in primaries}
+        if (
+            len(distinct_scores) == len(distinct_verdicts) == len(distinct_checks) == 1
+            and primaries
+        ):
             score = primaries[0].rubric_score
             reconciled.append(
                 ReconciledAdjudication(

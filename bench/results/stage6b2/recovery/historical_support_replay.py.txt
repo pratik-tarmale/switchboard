@@ -1,0 +1,50 @@
+"""Offline transcript replay of historical support decisions; no new model calls."""
+import os,sys,json
+from pathlib import Path
+from bench.runner.benchmark_adapter import BenchmarkTaskAdapter
+from switchboard.router import AdaptiveCostModel
+from switchboard.executors.mock import MockExecutor,MockResponseSpec
+from switchboard.config import build_p1a_single_residency_config,build_p1b_simultaneous_residency_config
+ROOT=Path(os.environ['RECOVERY_REPO'])
+rows=[json.loads(l) for l in (ROOT/'bench/results/stage6b1/stage6b1_live_dev_runs_20261207T211845Z.jsonl').read_text().splitlines()]
+adapter=BenchmarkTaskAdapter(dataset_root=ROOT/'bench/datasets/v1.0.0',calibration_path=ROOT/'bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json')
+logged=[]; active={}
+def record(self,features):
+ for f in features:
+  cells=[]
+  for q in self._quality:
+   if q.step_kind==f.step_kind and q.complexity==f.complexity and not q.after_small_failure:
+    violations=[name for name,value,bound in [('prompt_tokens',f.prompt_tokens,q.max_prompt_tokens),('evidence_count',f.evidence_count,q.max_evidence_count),('output_token_cap',f.output_token_cap,q.max_output_tokens),('schema_field_count',f.schema_field_count,q.max_schema_fields)] if value>bound]
+    cells.append({'tier':q.tier.value,'violations':violations,'max_prompt_tokens':q.max_prompt_tokens,'max_evidence_count':q.max_evidence_count})
+  logged.append({**active,'features':f.model_dump(mode='json'),'cells':cells})
+oldstep=AdaptiveCostModel.select; oldreq=AdaptiveCostModel.select_request
+def step(self,f): record(self,(f,)); return oldstep(self,f)
+def req(self,f): record(self,f); return oldreq(self,f)
+AdaptiveCostModel.select=step; AdaptiveCostModel.select_request=req
+class TranscriptExecutor(MockExecutor):
+ def execute(self,request):
+  sid=request.step_id
+  n=counts.get(sid,0); counts[sid]=n+1
+  attempts=transcript.get(sid,[])
+  if attempts:
+   self.step_specs[sid]=MockResponseSpec(output_text=attempts[min(n,len(attempts)-1)].get('inference',{}).get('raw_output') or '{}')
+  return super().execute(request)
+replay=[]
+for row in rows:
+ art=row['artifact']; strat=art['strategy']
+ if strat not in ('E','E_noesc','F'): continue
+ active={'task_id':art['task_id'],'strategy':strat,'regime':art['regime']}
+ transcript={sid:[a for a in s.get('attempts',[]) if a.get('inference')] for sid,s in row['runtime_summary']['steps'].items()}
+ counts={}
+ cfg=build_p1a_single_residency_config() if art['regime']=='P1-A' else build_p1b_simultaneous_residency_config()
+ ex=TranscriptExecutor(single_model_residency=art['regime']=='P1-A')
+ # Reproduce the original initial observed warmth from the first recorded model attempt.
+ first=next((a for sid in row['runtime_summary']['execution_order'] for a in row['runtime_summary']['steps'][sid].get('attempts',[]) if a.get('inference')),None)
+ if first:
+  before=first['inference'].get('resident_models_after',[]) if first['inference']['residency_before']=='resident' else []
+  for model in (cfg.small_model,cfg.large_model):
+   if model.tag in before: ex.seed_resident(model)
+ result,_=adapter.run_task(task_id=art['task_id'],strategy_variant=strat,config=cfg,llm_executor=ex,regime_label=art['regime'],run_tag='supportaudit')
+ replay.append({**active,'original_terminal':art['terminal_outcome'],'replay_terminal':result.terminal_outcome})
+(ROOT/'bench/results/stage6b2/recovery/historical_support_replay.json').write_text(json.dumps({'method':'Offline historical a2c8bfe transcript replay; mock time/residency may differ; no inference; feature scope diagnostics only','features':logged,'terminal_parity':replay},indent=2)+'\n')
+print('replayed',len(replay),'feature selections',len(logged),'terminal agreement',sum(r['original_terminal']==r['replay_terminal'] for r in replay))

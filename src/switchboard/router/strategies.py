@@ -261,7 +261,7 @@ class CascadeRouter:
 def _fallback_blocked_by_budget(
     policy: object,
     large_budget_eligible: bool,
-    calibrated_large: bool,
+    fallback_calibrated: bool,
 ) -> bool:
     from switchboard.router.cost_model import CostPolicy
 
@@ -271,11 +271,7 @@ def _fallback_blocked_by_budget(
         RecoveryPolicyMode.STRICT_OR_LARGE_FALLBACK,
         RecoveryPolicyMode.BETA_OR_LARGE_FALLBACK,
     )
-    return (
-        allows_fb
-        and (not policy.require_calibration_for_fallback or calibrated_large)
-        and not large_budget_eligible
-    )
+    return allows_fb and fallback_calibrated and not large_budget_eligible
 
 
 def _classify_adaptive_halt(
@@ -407,7 +403,9 @@ class AdaptiveStepRouter:
                 fallback_blocked_by_budget = _fallback_blocked_by_budget(
                     self._cost_model.policy,
                     large_budget_eligible=large_est.budget_eligible if large_est else False,
-                    calibrated_large=any(e.success.task_count >= 1 for e in selection.estimates),
+                    fallback_calibrated=self._cost_model.step_fallback_calibrated(
+                        features, selection.estimates
+                    ),
                 )
                 halt_outcome, halt_reason = _classify_adaptive_halt(
                     strategy_label="Strategy E",
@@ -623,13 +621,8 @@ class AdaptiveRequestRouter:
             fallback_blocked_by_budget = _fallback_blocked_by_budget(
                 self._cost_model.policy,
                 large_budget_eligible=large_est.budget_eligible if large_est else False,
-                calibrated_large=(
-                    all(
-                        any(tier_est.steps[idx].success.task_count >= 1 for tier_est in estimates)
-                        for idx in range(len(large_est.steps))
-                    )
-                    if large_est
-                    else False
+                fallback_calibrated=self._cost_model.request_fallback_calibrated(
+                    features, estimates
                 ),
             )
             halt_outcome, halt_reason = _classify_adaptive_halt(

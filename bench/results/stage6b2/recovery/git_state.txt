@@ -1,0 +1,28 @@
+ M bench/eval/blinded.py
+ M bench/eval/evaluator.py
+ M bench/eval/fixtures.py
+ M bench/eval/schema.py
+ M bench/runner/audit_stage3c.py
+ M bench/runner/benchmark_adapter.py
+ M bench/runner/run_stage5b_audit_supplement.py
+ M bench/runner/run_stage5b_fault_experiments.py
+ M bench/runner/run_stage5c_stress_and_security.py
+ M scripts/recompute_stage6b.py
+ M src/switchboard/router/cost_model.py
+ M src/switchboard/router/strategies.py
+ M src/switchboard/runtime/state_machine.py
+ M src/switchboard/runtime/w1_workflow.py
+ M src/switchboard/runtime/w2_workflow.py
+ M src/switchboard/validators/workflow_validators.py
+ M tests/eval/test_stage6b_evaluator.py
+ M tests/unit/test_w1_workflow.py
+?? bench/results/stage6b2/
+?? tests/router/test_stage6b2_routing_fairness.py
+a2c8bfe94206798ef593b2b5ea6fdd1e2e42b3b3 Stage 6B.1: evaluator value binding, top_k=4 dev calibration, and recovery diagnostics
+02677509469f80be1ab311de7ff8022b8d48db0a Stage 6B: independent evaluator, blinded rubric, and dev benchmark integration (limitations preserved)
+5b4c0616e8c3c6d76690fd5971cc972a686842e4 Stage 6A: source-grounded 120-task benchmark dataset review freeze and audit
+3cec5c8f586e8c10b102d1f67b66abd5d31b7327 Stage 5C: security hardening, bounded stress evidence, and portability audit
+4afd5305bdf992da6b50bdb41366f0511a0f7a1a Stage 5B: fault injection, crash-recovery benchmark, and acceptance audit
+7d8e93d0ee0112b7493a80095883ba70a0460e41 Stage 5A: atomic WAL SQLite checkpointing, concurrency exclusion, and audit fixes
+80d048407614dbfc4a7a04af7c3fb8f71ba0404e Stage 4E: routing recovery policies and matched live development validation
+163b33dc5c33ef6455b1fba6696816c5bb658401 Stage 4D: dev-only calibration, causal F fairness, live E/F evidence, and 214 tests

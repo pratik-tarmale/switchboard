@@ -19,8 +19,8 @@ from bench.eval.evaluator import (  # noqa: E402
     load_corpus_doc_map,
     load_ground_truth_map,
 )
-from bench.eval.fixtures import run_evaluator_fixture_validation  # noqa: E402
-from bench.eval.schema import BenchmarkRunArtifact  # noqa: E402
+from bench.eval.fixtures import run_evaluator_fixture_validation_v1  # noqa: E402
+from bench.eval.schema import EVALUATOR_V1_VERSION, BenchmarkRunArtifact  # noqa: E402
 from bench.eval.statistics import build_statistical_readiness_report  # noqa: E402
 from bench.runner.benchmark_adapter import BenchmarkTaskAdapter  # noqa: E402
 
@@ -33,7 +33,7 @@ def verify_stage6b_artifacts(stage6b_dir: Path | None = None) -> dict[str, Any]:
     # 1. Fixture recomputation parity
     fix_path = target_dir / "evaluator_fixture_validation.json"
     stored_fix = json.loads(fix_path.read_text(encoding="utf-8"))
-    records, stats = run_evaluator_fixture_validation(dataset_root)
+    records, stats = run_evaluator_fixture_validation_v1(dataset_root)
     assert stats.model_dump(mode="json") == stored_fix["summary"], "Fixture summary mismatch"
     assert records == stored_fix["fixtures"], "Fixture record detail mismatch"
 
@@ -57,7 +57,11 @@ def verify_stage6b_artifacts(stage6b_dir: Path | None = None) -> dict[str, Any]:
     gt = load_ground_truth_map(dataset_root, "dev")
     docs = load_corpus_doc_map(dataset_root, "dev")
     evals, batch_summary = evaluate_batch(
-        artifacts, gt, docs, task_doc_ids=adapter.task_doc_ids_map()
+        artifacts,
+        gt,
+        docs,
+        task_doc_ids=adapter.task_doc_ids_map(),
+        evaluator_version=EVALUATOR_V1_VERSION,
     )
     recomputed_eval_dicts = [ev.model_dump(mode="json") for ev in evals]
     stored_eval_dicts = [

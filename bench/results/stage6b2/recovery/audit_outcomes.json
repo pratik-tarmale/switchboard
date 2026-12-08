@@ -1,0 +1,43 @@
+{
+  "audit_summaries_not_reconstructed_raw_logs": true,
+  "initial_partial_pytest": {
+    "passed": 309,
+    "skipped": 3,
+    "command": "uv run pytest -p no:cacheprovider -q -rs --basetemp .tmp/pytest-6b2-audit --tb=short"
+  },
+  "first_sandbox_pytest": {
+    "passed": 271,
+    "skipped": 3,
+    "errors": 38,
+    "cause": "Default pytest temp parent inaccessible under sandbox; fresh workspace-local basetemp used afterwards."
+  },
+  "initial_lint": {
+    "errors": 7,
+    "format_files": 3
+  },
+  "initial_strict_benchmark_mypy": {
+    "errors": 28,
+    "files_with_errors": 5,
+    "mapping_note": "Requires --explicit-package-bases for namespace bench package."
+  },
+  "prelive_full_pytest": {
+    "passed": 312,
+    "skipped": 3
+  },
+  "focused_kappa_regression": {
+    "passed": 12,
+    "failed": 1,
+    "cause": "Inherited synthetic test expected kappa=1 for degenerate marginals. Corrected to raw agreement=1, kappa=null; final focused run 13 passed."
+  },
+  "dependencies": "Locked project dependencies unchanged. pypdf 7.3.0 installed only in ignored .tmp/pdf-tools to extract authoritative PDF.",
+  "experiment_attempts_before_recovery": "No Stage 6B.2 raw experiment artifact or active Python experiment found; original patch and untracked test preserved.",
+  "process_recovery": "Only ollama app PID 26192 and ollama serve PID 13800; no Python experiment. /api/ps models=[] at recovery.",
+  "independent_aggregation_first_attempt": {
+    "error": "Naive vs compensated mean differed at 0.001 ms tie rounding; compare unrounded independent mean with the production rounded value at half the declared 0.001 ms reporting resolution. No score or ground truth changed.",
+    "examples": {
+      "P1-A:D": "11124.5445 vs naive 11124.544500000002 -> 11124.545",
+      "P1-B:D": "11063.0765 vs naive 11063.076500000001 -> 11063.077"
+    }
+  },
+  "offline_support_replay_first_attempt": "Aborted on absent attempts key for unexecuted steps; corrected to treat unexecuted steps as no attempts. No inference performed."
+}

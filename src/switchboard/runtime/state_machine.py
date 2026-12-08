@@ -247,6 +247,41 @@ class SequentialWorkflowRuntime:
                 evidence_count = min(32, packed_count)
         return preview_prompt_tokens, preview_output_cap, evidence_count
 
+    def _extract_future_preview_metadata(
+        self,
+        future_step: WorkflowStepSpec,
+        *,
+        workflow_input: WorkflowInput,
+        completed_upstream_outputs: dict[str, dict[str, Any]],
+        prior_llm_steps: int,
+    ) -> tuple[int | None, int | None, int]:
+        """Causal future-step approximation; future JSON/tokenizer sizes remain unknown."""
+        causal_upstream = {
+            dep_id: completed_upstream_outputs[dep_id]
+            for dep_id in future_step.depends_on
+            if dep_id in completed_upstream_outputs
+        }
+        causal_input = StepInputPayload(
+            run_id=workflow_input.run_id,
+            workflow_kind=workflow_input.workflow_kind,
+            step_id=future_step.step_id,
+            step_kind=future_step.kind,
+            attempt_number=1,
+            query=workflow_input.query,
+            upstream_outputs=causal_upstream,
+        )
+        base_prompt, fut_out_cap, fut_evidence_count = self._extract_preview_metadata(
+            future_step, causal_input
+        )
+        if base_prompt is None:
+            return None, fut_out_cap, fut_evidence_count
+        out_cap = fut_out_cap or 192
+        max_ctx_prompt = max(1, HARDWARE_VALIDATED_MAX_CTX - out_cap - 64)
+        # Output-cap approximation, clipped to the execution envelope, not a proven
+        # upper bound on future prompt tokens. Actual prompts are packed/guarded later.
+        future_prompt_est = min(max_ctx_prompt, base_prompt + prior_llm_steps * out_cap)
+        return future_prompt_est, fut_out_cap, fut_evidence_count
+
     def _build_completed_state(
         self,
         *,
@@ -836,18 +871,16 @@ class SequentialWorkflowRuntime:
                                     escalation_allowed=False,
                                 )
                             ]
+                            prior_llm_steps = 1
                             for fs in future_steps:
                                 if is_llm_step_kind(fs.kind):
-                                    # Causal downstream prompt bound: Step 1 packed prompt +
-                                    # bounded Step 1 completion + compact calculator/template.
-                                    out_cap = preview_output_cap or 192
-                                    max_ctx_prompt = max(
-                                        1, HARDWARE_VALIDATED_MAX_CTX - out_cap - 64
-                                    )
-                                    future_prompt_est = (
-                                        min(max_ctx_prompt, preview_prompt_tokens + out_cap + 64)
-                                        if preview_prompt_tokens is not None
-                                        else None
+                                    future_prompt_est, fut_out_cap, fut_ev_count = (
+                                        self._extract_future_preview_metadata(
+                                            fs,
+                                            workflow_input=workflow_input,
+                                            completed_upstream_outputs=upstream_outputs,
+                                            prior_llm_steps=prior_llm_steps,
+                                        )
                                     )
                                     req_contexts.append(
                                         RoutingContext(
@@ -857,8 +890,8 @@ class SequentialWorkflowRuntime:
                                             step_kind=fs.kind,
                                             attempt_number=1,
                                             prompt_token_estimate=future_prompt_est,
-                                            output_token_cap=preview_output_cap,
-                                            evidence_count=evidence_count,
+                                            output_token_cap=fut_out_cap or preview_output_cap,
+                                            evidence_count=fut_ev_count,
                                             schema_field_count=schema_field_count_for_step(fs.kind),
                                             regime=self._config.residency_regime,
                                             resident_tiers=resident_tiers,
@@ -867,6 +900,7 @@ class SequentialWorkflowRuntime:
                                             escalation_allowed=False,
                                         )
                                     )
+                                    prior_llm_steps += 1
                             eval_req = active_router.evaluate_request(
                                 tuple(req_contexts), self._config
                             )

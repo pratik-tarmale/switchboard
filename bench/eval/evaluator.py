@@ -11,6 +11,10 @@ from typing import Any
 
 from bench.dataset.schema import Calculation, Fact, GroundTruth, Split
 from bench.eval.schema import (
+    EVALUATOR_V1_VERSION,
+    EVALUATOR_V2_VERSION,
+    EVALUATOR_V3_VERSION,
+    SUPPORTED_EVALUATOR_VERSIONS,
     BenchmarkRunArtifact,
     CorrectnessDimensions,
     DimensionCheck,
@@ -67,7 +71,7 @@ _INFRA_TERMINALS = frozenset(
         "INFRA_ERROR",
     }
 )
-_NEGATION_TRIGGERS = (
+_V1_NEGATION_TRIGGERS = (
     "not required",
     "no longer required",
     "never required",
@@ -83,6 +87,8 @@ _NEGATION_TRIGGERS = (
     "permanently closed",
     "cannot publish",
     "unlimited",
+)
+_NEGATION_TRIGGERS = _V1_NEGATION_TRIGGERS + (
     "closes at",
     "closed at",
     "not capped",
@@ -275,6 +281,15 @@ _PARAM_SLOT_ALIASES: dict[str, tuple[str, ...]] = {
     "cap": ("cap",),
     "rate": ("refund_percent", "rate", "percent"),
     "fee": ("admin_deduction", "deduction", "fee"),
+}
+
+# Full slot names avoid confusing a per-unit fee with the administrative fee.
+_V3_PARAM_SLOTS: dict[str, tuple[str, ...]] = {
+    "base": ("base_fee_usd", "base"),
+    "unit": ("per_lab_fee_usd", "per_unit_fee_usd", "per_session_fee_usd", "unit_fee_usd", "unit"),
+    "cap": ("cap_usd", "cap"),
+    "rate": ("refund_percent", "rate", "percent"),
+    "fee": ("admin_deduction_usd", "deduction_usd", "fee"),
 }
 
 
@@ -480,17 +495,26 @@ def _verify_fact_clause_bindings(
     return contradicted, ambiguous, notes
 
 
-def _has_contradicting_negation(response_text: str, fact: Fact, source_text: str) -> str | None:
+def _has_contradicting_negation(
+    response_text: str,
+    fact: Fact,
+    source_text: str,
+    *,
+    evaluator_version: str = EVALUATOR_V2_VERSION,
+) -> str | None:
     norm_source = _normalize_text(source_text)
     sentences = _sentence_split(_normalize_text(response_text))
     fact_tokens = _content_tokens(fact.value) | {
         tok for tok in _content_tokens(fact.field.replace(".", " ")) if len(tok) >= 4
     }
+    triggers = (
+        _V1_NEGATION_TRIGGERS if evaluator_version == EVALUATOR_V1_VERSION else _NEGATION_TRIGGERS
+    )
     for sentence in sentences:
         sent_tokens = _content_tokens(sentence)
         if not (sent_tokens & fact_tokens) and fact.field not in {"opening", "location"}:
             continue
-        for trigger in _NEGATION_TRIGGERS:
+        for trigger in triggers:
             if trigger in sentence and trigger not in norm_source:
                 return f"contradicting negation '{trigger}' near fact '{fact.field}'"
     return None
@@ -501,6 +525,8 @@ def _assess_single_fact(
     response_text: str,
     extracted_params: dict[str, str],
     corpus_passages: dict[str, CorpusPassage],
+    *,
+    evaluator_version: str = EVALUATOR_V2_VERSION,
 ) -> tuple[str, str]:
     """Return ('matched'|'missing'|'ambiguous'|'contradicted', detail)."""
     source_combined = " ".join(
@@ -509,29 +535,40 @@ def _assess_single_fact(
             *(corpus_passages[cid].text for cid in fact.citation_ids if cid in corpus_passages),
         ]
     )
-    negation_err = _has_contradicting_negation(response_text, fact, source_combined)
+    negation_err = _has_contradicting_negation(
+        response_text, fact, source_combined, evaluator_version=evaluator_version
+    )
     if negation_err is not None:
         return "contradicted", negation_err
 
     # 1. Pure scalar numeric fact
     val_dec = _parse_decimal(fact.value)
+    if evaluator_version == EVALUATOR_V3_VERSION and fact.field.startswith("parameters."):
+        slot = fact.field.split(".")[-1]
+        keys = _V3_PARAM_SLOTS.get(slot, (slot,))
+        values = [_parse_decimal(extracted_params[k]) for k in keys if k in extracted_params]
+        if not values:
+            return "missing", f"missing extracted parameter slot {slot}"
+        if any(value != val_dec for value in values):
+            return "contradicted", f"extracted parameter slot {slot} contradicts {fact.value}"
+        return "matched", f"exact bound parameter slot {slot}={fact.value}"
     if val_dec is not None and not _TIME_RE.fullmatch(fact.value.strip()):
         resp_decimals = _extract_decimals(response_text)
         param_decimals = {
             dec for v in extracted_params.values() if (dec := _parse_decimal(v)) is not None
         }
         if val_dec in resp_decimals or val_dec in param_decimals:
-            # Verify no conflicting parameter slot override when extracted_parameters exists
-            short_key = fact.field.split(".")[-1]
-            aliases = _PARAM_SLOT_ALIASES.get(short_key, (short_key,))
-            for k, v in extracted_params.items():
-                if any(alias in k for alias in aliases):
-                    pdec = _parse_decimal(v)
-                    if pdec is not None and pdec != val_dec:
-                        return (
-                            "contradicted",
-                            f"parameter '{k}'={v} contradicts expected {fact.value}",
-                        )
+            if evaluator_version != EVALUATOR_V1_VERSION:
+                short_key = fact.field.split(".")[-1]
+                aliases = _PARAM_SLOT_ALIASES.get(short_key, (short_key,))
+                for k, v in extracted_params.items():
+                    if any(alias in k for alias in aliases):
+                        pdec = _parse_decimal(v)
+                        if pdec is not None and pdec != val_dec:
+                            return (
+                                "contradicted",
+                                f"parameter '{k}'={v} contradicts expected {fact.value}",
+                            )
             return "matched", f"exact decimal match for {fact.field}={fact.value}"
         return "missing", f"missing expected decimal value {fact.value} for {fact.field}"
 
@@ -687,8 +724,14 @@ def evaluate_single_run(
     *,
     allowed_doc_ids: set[str] | tuple[str, ...] | list[str] | None = None,
     allow_held_out: bool = False,
+    evaluator_version: str = EVALUATOR_V2_VERSION,
 ) -> EvaluatedTaskResult:
     """Evaluate a completed workflow run strictly against frozen ground truth."""
+    if evaluator_version not in SUPPORTED_EVALUATOR_VERSIONS:
+        raise ValueError(
+            f"Unsupported evaluator_version {evaluator_version!r}; "
+            f"expected one of {sorted(SUPPORTED_EVALUATOR_VERSIONS)}"
+        )
     if artifact.task_id != ground_truth.task_id:
         raise ValueError(
             f"Mismatched task_id: artifact={artifact.task_id}, ground_truth={ground_truth.task_id}"
@@ -929,16 +972,25 @@ def evaluate_single_run(
     contradicted_fields: list[str] = []
 
     if exp_terminal == "ANSWER" and obs_terminal == "ANSWER":
-        bound_contradicted, bound_ambiguous, bound_notes = _verify_fact_clause_bindings(
-            ground_truth.expected_facts, artifact
-        )
+        if evaluator_version == EVALUATOR_V1_VERSION:
+            bound_contradicted: list[str] = []
+            bound_ambiguous: list[str] = []
+            bound_notes: list[str] = []
+        else:
+            bound_contradicted, bound_ambiguous, bound_notes = _verify_fact_clause_bindings(
+                ground_truth.expected_facts, artifact
+            )
         notes.extend(bound_notes)
         bound_contra_set = set(bound_contradicted)
         bound_ambig_set = set(bound_ambiguous)
 
         for fact in ground_truth.expected_facts:
             status, detail = _assess_single_fact(
-                fact, combined_text, artifact.extracted_parameters, passages_by_cid
+                fact,
+                combined_text,
+                artifact.extracted_parameters,
+                passages_by_cid,
+                evaluator_version=evaluator_version,
             )
             if status == "matched" and fact.field in bound_contra_set:
                 status = "contradicted"
@@ -1217,6 +1269,7 @@ def evaluate_single_run(
     unique_failures = tuple(dict.fromkeys(failures))
 
     return EvaluatedTaskResult(
+        evaluator_version=evaluator_version,
         run_id=artifact.run_id,
         task_id=artifact.task_id,
         family_id=ground_truth.family_id,
@@ -1293,6 +1346,7 @@ def evaluate_batch(
     *,
     task_doc_ids: dict[str, list[str]] | None = None,
     allow_held_out: bool = False,
+    evaluator_version: str = EVALUATOR_V2_VERSION,
 ) -> tuple[list[EvaluatedTaskResult], dict[str, Any]]:
     """Score a collection of completed workflow traces and summarize disposition counts."""
     results = [
@@ -1302,6 +1356,7 @@ def evaluate_batch(
             corpus_docs,
             allowed_doc_ids=task_doc_ids[art.task_id] if task_doc_ids else None,
             allow_held_out=allow_held_out,
+            evaluator_version=evaluator_version,
         )
         for art in artifacts
     ]

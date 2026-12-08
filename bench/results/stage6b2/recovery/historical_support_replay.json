@@ -1,0 +1,4955 @@
+{
+  "method": "Offline historical a2c8bfe transcript replay; mock time/residency may differ; no inference; feature scope diagnostics only",
+  "features": [
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.2297,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1130,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.1243,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4812,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1130,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119997.8444,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.3675,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1275,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.3675,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.5205,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1129,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.9406,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5165,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1129,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.0218,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5325,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1246,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5325,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4053,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4169,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4288,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1427,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4288,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4063,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.438,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4528,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1405,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4528,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4288,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4293,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4615,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1412,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4615,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.5649,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 985,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.5287,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5367,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 930,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.628,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.568,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1090,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.568,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.438,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1240,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.2565,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4248,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1194,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.2963,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4515,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1333,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4515,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.41,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1206,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.2599,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4091,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1188,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.3199,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4198,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1329,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4198,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.1407,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.2662,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4301,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1398,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4301,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.3942,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.3987,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.3967,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1392,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.3967,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.2472,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1209,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "small"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.9413,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4195,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1184,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.2856,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4385,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1335,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-A",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4385,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.5059,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1130,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.8576,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4833,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1130,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119997.8823,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1019,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5095,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1275,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5095,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.5169,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1129,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.918,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5051,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1129,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119997.992,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 990,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5285,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1246,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5285,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.3892,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4131,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1171,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4179,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1427,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4179,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4336,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4127,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1149,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.428,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1405,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.428,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4179,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4179,
+          "reserved_attempts": 3,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_extract",
+        "prompt_tokens": 1156,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 2,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4484,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_draft",
+        "prompt_tokens": 1412,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 6,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4484,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1140,
+          "max_evidence_count": 2
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens",
+            "evidence_count"
+          ],
+          "max_prompt_tokens": 1171,
+          "max_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.5453,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 985,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.5113,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5458,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 930,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.5902,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 834,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5473,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1090,
+        "output_token_cap": 192,
+        "evidence_count": 2,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.5473,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4253,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1240,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.2009,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4442,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1194,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.3071,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1077,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4554,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1333,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4554,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.2876,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1204,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119997.876,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4366,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1188,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.3677,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1073,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.443,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1329,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.443,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4353,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4425,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1142,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4248,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1398,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4248,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4026,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4272,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1136,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4416,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1392,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4416,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119999.4219,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1209,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 6,
+          "remaining_latency_ms": 119998.2042,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": true,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4134,
+          "reserved_attempts": 2,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1184,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [
+          "small",
+          "large"
+        ],
+        "budget": {
+          "remaining_attempts": 4,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119998.3571,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_qa",
+        "prompt_tokens": 1079,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4303,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [],
+          "max_prompt_tokens": 1130,
+          "max_evidence_count": 4
+        }
+      ]
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "features": {
+        "step_kind": "llm_summary",
+        "prompt_tokens": 1335,
+        "output_token_cap": 192,
+        "evidence_count": 4,
+        "schema_field_count": 3,
+        "regime": "P1-B",
+        "resident_tiers": [],
+        "budget": {
+          "remaining_attempts": 5,
+          "remaining_escalations": 0,
+          "remaining_latency_ms": 119999.4303,
+          "reserved_attempts": 1,
+          "reserved_latency_ms": 0.0
+        },
+        "escalation_allowed": false,
+        "prompt_size_assumed": false
+      },
+      "cells": [
+        {
+          "tier": "large",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1305,
+          "max_evidence_count": 4
+        },
+        {
+          "tier": "small",
+          "violations": [
+            "prompt_tokens"
+          ],
+          "max_prompt_tokens": 1247,
+          "max_evidence_count": 4
+        }
+      ]
+    }
+  ],
+  "terminal_parity": [
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-A",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-A",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w1_ref_12_doctoral_seminar",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "smoke_w1_tuition_refund",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "FAILED",
+      "replay_terminal": "FAILED"
+    },
+    {
+      "task_id": "task_003_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_003_1",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "dev_w2_03_makerspace_3d",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_library",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "smoke_w2_compute_lab",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_001_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_002_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_1",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "REFUSE",
+      "replay_terminal": "REFUSE"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "E_noesc",
+      "regime": "P1-B",
+      "original_terminal": "ANSWER",
+      "replay_terminal": "ANSWER"
+    },
+    {
+      "task_id": "task_004_2",
+      "strategy": "F",
+      "regime": "P1-B",
+      "original_terminal": "ABSTAIN",
+      "replay_terminal": "ABSTAIN"
+    }
+  ]
+}

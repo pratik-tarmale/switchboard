@@ -1,0 +1,38 @@
+{
+  "0267750": [
+    {
+      "args": [
+        "scripts/recompute_stage6b.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\switchboard\\.tmp\\historical\\0267750\\scripts\\recompute_stage6b.py\", line 113, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"C:\\switchboard\\.tmp\\historical\\0267750\\scripts\\recompute_stage6b.py\", line 107, in main\n    report = verify_stage6b_artifacts()\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\switchboard\\.tmp\\historical\\0267750\\scripts\\recompute_stage6b.py\", line 75, in verify_stage6b_artifacts\n    assert hashlib.sha256(raw_path.read_bytes()).hexdigest() == stored_stats[\"source_raw_sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "a2c8bfe": [
+    {
+      "args": [
+        "scripts/recompute_stage6b1.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 202, in <module>\n    main()\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 197, in main\n    report = verify_stage6b1_artifacts()\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 154, in verify_stage6b1_artifacts\n    assert _sha256_path(live_raw[0]) == stored_live_sum[\"source_raw_sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "-rs",
+        "--basetemp",
+        "C:\\switchboard\\.tmp\\pytest-baseline-6b1",
+        "--tb=short"
+      ],
+      "exit_code": 1,
+      "stdout": "..................sss................................................... [ 23%]\n........................................................................ [ 46%]\n........................................................................ [ 70%]\n...........................................................F............ [ 93%]\n....................                                                     [100%]\n================================== FAILURES ===================================\n_____________ test_build_is_deterministic_and_does_not_overwrite ______________\ntests\\unit\\test_stage6a_dataset.py:209: in test_build_is_deterministic_and_does_not_overwrite\n    assert (rebuilt / name).read_bytes() == (DATASET / name).read_bytes(), name\nE   AssertionError: historical_exposure_fingerprints.json\nE   assert b'{\\n  \"files...31b7327\"\\n}\\n' == b'{\\n  \"files...31b7327\"\\n}\\n'\nE     \nE     At index 14 diff: b']' != b'\\n'\nE     Use -v to get more diff\n---------------------------- Captured stdout call -----------------------------\n{\"tasks\": {\"dev\": 48, \"held_out\": 72}, \"documents\": {\"dev\": 48, \"held_out\": 48}}\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\n1 failed, 304 passed, 3 skipped in 25.25s\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "P1-A_cleanup": {
+    "after_resident": [],
+    "before_resident": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "cleanup_ms": 136.296,
+    "unloaded_approved": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "unrelated_preserved": []
+  },
+  "P1-B_cleanup": {
+    "after_resident": [],
+    "before_resident": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "cleanup_ms": 152.882,
+    "unloaded_approved": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "unrelated_preserved": []
+  },
+  "after": {
+    "ram": {
+      "avail_bytes": 5279567872,
+      "error": null,
+      "memory_load_pct": 68,
+      "probe_wall_ns": 13300,
+      "total_bytes": 16890322944
+    },
+    "vram": {
+      "error": null,
+      "free_mib": 7774,
+      "probe_wall_ns": 51739700,
+      "total_mib": 8188,
+      "used_mib": 183
+    }
+  },
+  "before": {
+    "ram": {
+      "avail_bytes": 2396409856,
+      "error": null,
+      "memory_load_pct": 85,
+      "probe_wall_ns": 227500,
+      "total_bytes": 16890322944
+    },
+    "vram": {
+      "error": null,
+      "free_mib": 7625,
+      "probe_wall_ns": 67075900,
+      "total_mib": 8188,
+      "used_mib": 332
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "0267750": {
+    "args": [
+      "scripts/recompute_stage6b.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"blinded_items_checked\": 14,\n  \"fixtures_checked\": 24,\n  \"held_out_inference_runs\": 0,\n  \"live_dev_runs_checked\": 63,\n  \"status\": \"PASS\"\n}\n",
+    "stderr": "",
+    "restored_capture_line_endings": {
+      "bench/results/stage6b/evaluator_fixture_validation.json": "c8063736a161aca20aad706a4b84e029bc20a5f40d421a7a09242dfddce47ffc",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_eval.jsonl": "54a56b910bb7fd4da887fa4157bf2f0354a96051a1550aee11df5227a9b59e59",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_summary.json": "5c40ce614825e65fd9e8d20d6c228d34dff43648e7b650bf7eeab8411ba86bff",
+      "bench/results/stage6b/blinded_review_sample/blinded_adjudication_items.jsonl": "5f270ec1975afd37c6fb3be09f153dc051658625d4fa0f756008c89b86e204f0",
+      "bench/results/stage6b/blinded_review_sample/private_unblinding_key.json": "16ce5bcae900774127375ba28696d7e709da41050a1c99cd8dd6d9f9e7884877",
+      "bench/results/stage6b/blinded_review_sample/semantic_rubric_v1.json": "b24f912266a56d54d71646aebd6eba7cb0b36f208cec0f71ebf4c4c017865e21"
+    }
+  },
+  "a2c8bfe": {
+    "args": [
+      "scripts/recompute_stage6b1.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"adjudication_worksheet_items\": 19,\n  \"calibration_distinct_families\": 41,\n  \"calibration_episodes\": 188,\n  \"fixtures\": {\n    \"f1\": 1.0,\n    \"fn\": 0,\n    \"fp\": 0,\n    \"matrix_3x3\": {\n      \"FAIL\": {\n        \"FAIL\": 22,\n        \"PASS\": 0,\n        \"UNRESOLVED\": 0\n      },\n      \"PASS\": {\n        \"FAIL\": 0,\n        \"PASS\": 8,\n        \"UNRESOLVED\": 0\n      },\n      \"UNRESOLVED\": {\n        \"FAIL\": 0,\n        \"PASS\": 0,\n        \"UNRESOLVED\": 2\n      }\n    },\n    \"misclassifications\": [],\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"resolved_fixtures\": 30,\n    \"resolved_only\": {\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"fp\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"tn\": 22,\n      \"total_count\": 30,\n      \"tp\": 8\n    },\n    \"strict_binary\": {\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"fp\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"tn\": 24,\n      \"total_count\": 32,\n      \"tp\": 8\n    },\n    \"tn\": 24,\n    \"total_fixtures\": 32,\n    \"tp\": 8,\n    \"unresolved_fixtures\": 2,\n    \"unresolved_on_pass_or_fail\": 0,\n    \"unresolved_rate\": 0.0625\n  },\n  \"held_out_inference_runs\": 0,\n  \"live_batch\": {\n    \"fail_count\": 50,\n    \"infra_failure_count\": 0,\n    \"pass_count\": 66,\n    \"strict_accuracy\": 0.55,\n    \"total_runs\": 120,\n    \"unresolved_count\": 4,\n    \"upper_bound_if_unresolved_pass\": 0.583333\n  },\n  \"live_runs\": 120,\n  \"status\": \"VERIFIED\"\n}\n",
+    "stderr": "",
+    "restored_capture_line_endings": {
+      "bench/results/stage6b/evaluator_fixture_validation.json": "c8063736a161aca20aad706a4b84e029bc20a5f40d421a7a09242dfddce47ffc",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_eval.jsonl": "54a56b910bb7fd4da887fa4157bf2f0354a96051a1550aee11df5227a9b59e59",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_summary.json": "5c40ce614825e65fd9e8d20d6c228d34dff43648e7b650bf7eeab8411ba86bff",
+      "bench/results/stage6b/blinded_review_sample/blinded_adjudication_items.jsonl": "5f270ec1975afd37c6fb3be09f153dc051658625d4fa0f756008c89b86e204f0",
+      "bench/results/stage6b/blinded_review_sample/private_unblinding_key.json": "16ce5bcae900774127375ba28696d7e709da41050a1c99cd8dd6d9f9e7884877",
+      "bench/results/stage6b/blinded_review_sample/semantic_rubric_v1.json": "b24f912266a56d54d71646aebd6eba7cb0b36f208cec0f71ebf4c4c017865e21",
+      "bench/results/stage6b1/stage6b1_calibration_episodes_20261207T211032Z.jsonl": "8f6e41fe46be498158c858857233e93b7324432b72b20bebb698753224485412",
+      "bench/results/stage6b1/stage6b1_calibration_family_audit_20261207T211032Z.json": "ee3e8d789fa2958ee535a542e774c69e353cca4353b5eb203404555e2e1c851e",
+      "bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+      "bench/results/stage6b1/stage6b1_failure_analysis_63runs.json": "fa172eb373a05bbea1fe8ea0c36ee4d775cc237207be62eecb5245b40a79c0af",
+      "bench/results/stage6b1/stage6b1_fixture_validation.json": "59e1e829da73decd3288050600751ea7dcd4363398411582f360eef557592301",
+      "bench/results/stage6b1/stage6b1_live_dev_eval_20261207T211845Z.jsonl": "21d2128276b7e693126820c8bd0588fb02363eeae1374602a59cb54ee4d3cc2c",
+      "bench/results/stage6b1/stage6b1_live_dev_summary_20261207T211845Z.json": "27312dee18ec95206a830edf0189eeca5bc44e36c200bef4859fe6347cd0b24e",
+      "bench/results/stage6b1/stage6b1_pre_experiment_criteria.json": "2b2ec88c46d933af7bfa3cf9a1b1307fc6f9ac10cfc054219473261fbbf88df5",
+      "bench/results/stage6b1/stage6b1_rescored_stage6b_eval.jsonl": "72a0bcccc68ba70134a7d8cdc4a1fe20c60d4efe1f82887266b2e9aee8ce3a67",
+      "bench/results/stage6b1/stage6b1_rescored_stage6b_summary.json": "5c40ce614825e65fd9e8d20d6c228d34dff43648e7b650bf7eeab8411ba86bff",
+      "bench/results/stage6b1/adjudication_worksheets/annotations_template.jsonl": "f52ef56a9a6cea60c8c3ed6e1a1d55d16e4047ed69ef634de153b5adf7d50bc3",
+      "bench/results/stage6b1/adjudication_worksheets/blinded_adjudication_items.jsonl": "8da2de4282ec551ecaa3a09b8317d680f0aa7ba1ab78b1e75307fb45a7a85896",
+      "bench/results/stage6b1/adjudication_worksheets/private_unblinding_key.json": "e8601bf3c6717c52246845a30373372722ba03b877f6d13a37cd45c1c155bff8",
+      "bench/results/stage6b1/adjudication_worksheets/reviewer_worksheet.md": "1968da136dc189fe572d077a43bf4ca227eddfc71f0b01b0743041422ff8c76f",
+      "bench/results/stage6b1/adjudication_worksheets/semantic_rubric_v1.json": "b24f912266a56d54d71646aebd6eba7cb0b36f208cec0f71ebf4c4c017865e21"
+    }
+  }
+}

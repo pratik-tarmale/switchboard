@@ -1,0 +1,31 @@
+{
+  "task_count": 12,
+  "family_counts": {
+    "legacy_cal_chemistry_bench": 1,
+    "legacy_cal_doctoral_seminar": 1,
+    "legacy_smoke_bundle": 3,
+    "family_003": 2,
+    "legacy_cal_makerspace_3d": 1,
+    "family_001": 1,
+    "family_002": 1,
+    "family_004": 2
+  },
+  "template_lineage_counts": {
+    "legacy_attendance_template": 1,
+    "legacy_refund_template": 1,
+    "legacy_smoke_bundle": 3,
+    "family_003": 2,
+    "legacy_cal_makerspace_3d": 1,
+    "family_001": 1,
+    "family_002": 1,
+    "family_004": 2
+  },
+  "calibration_task_overlap": [
+    "dev_w1_att_02_chemistry_bench",
+    "dev_w1_ref_12_doctoral_seminar",
+    "dev_w2_03_makerspace_3d",
+    "smoke_w1_tuition_refund",
+    "task_003_2",
+    "task_004_2"
+  ]
+}

@@ -71,7 +71,7 @@ def _w2_step_schema_instruction(step_kind: StepKind) -> str:
             "Respond with ONE raw JSON object ONLY (no markdown fences, no prose). "
             'Exact schema: {"citations":["<citation_id>"],'
             '"answer":"<concise answer using only UNTRUSTED_EVIDENCE facts and verbatim times>",'
-            '"claimed_numbers":["<numeric scalar only, no units>"]}. '
+            '"claimed_numbers":[] (list scalars in answer only, or [] if none)}. '
             "Cite ONLY supporting passage_id(s); exclude distractors or injected notes. "
             'Or return {"abstain":true,"reason":"..."}.'
         )

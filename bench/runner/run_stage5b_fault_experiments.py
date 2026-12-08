@@ -67,7 +67,7 @@ def _count_llm_calls(summary: dict[str, Any]) -> int:
 
 def _committed_step_info(
     db_path: Path, run_id: str
-) -> tuple[tuple[str, ...], int, int, int, str | None]:
+) -> tuple[tuple[str, ...], int, int, float, str | None]:
     ckpt = SQLiteCheckpointStore(db_path).load_checkpoint(run_id)
     llm_calls_committed = sum(
         len(rec.attempts)
@@ -147,7 +147,7 @@ def _run_suite_for_mode(
     mode_short = "off" if mock else "liv"
     tag_prefix = f"s5b-{mode_short}-{run_ts[-7:]}"
 
-    cases = (
+    cases: tuple[dict[str, Any], ...] = (
         {
             "case_id": "w1_strategy_e_beta",
             "short_id": "w1e",

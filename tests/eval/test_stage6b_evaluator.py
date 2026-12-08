@@ -210,3 +210,75 @@ def test_blinded_export_strips_leaky_metadata_and_reconciles_conflicts(tmp_path:
     assert by_id[b0].status == "AGREED" and by_id[b0].final_binary_pass is True
     assert by_id[b1].status == "CONFLICT_NEEDS_ADJUDICATION"
     assert by_id[b1].final_binary_pass is None
+
+
+def test_versioned_v1_fixture_reproduction_and_template_adjudication_roundtrip(
+    tmp_path: Path,
+) -> None:
+    """Verify exact Stage 6B v1 historical reproduction and blank template -> kappa import."""
+    from bench.eval.fixtures import run_evaluator_fixture_validation_v1
+    from bench.eval.schema import EVALUATOR_V1_VERSION
+
+    records_v1, stats_v1 = run_evaluator_fixture_validation_v1(DATASET)
+    assert len(records_v1) == 24
+    assert stats_v1.total_fixtures == 24
+    assert stats_v1.resolved_fixtures == 23
+    assert stats_v1.fp == 1
+    assert stats_v1.f1 == 0.9412
+
+    fixtures = build_validation_fixtures(DATASET)
+    tasks, _ = load_runtime_inputs("dev", root=DATASET)
+    doc_ids = {t.task_id: t.document_ids for t in tasks}
+    gt = load_ground_truth_map(DATASET, "dev")
+    docs = load_corpus_doc_map(DATASET, "dev")
+    v1_evals, _ = evaluate_batch(
+        [fx.artifact for fx in fixtures[:3]],
+        gt,
+        docs,
+        task_doc_ids=doc_ids,
+        evaluator_version=EVALUATOR_V1_VERSION,
+    )
+    assert all(ev.evaluator_version == EVALUATOR_V1_VERSION for ev in v1_evals)
+
+    # Verify blank template export -> simulated human import -> exact kappa reconciliation
+    bundle = export_blinded_bundle(
+        artifacts=[fx.artifact for fx in fixtures[:2]],
+        evaluations=v1_evals[:2],
+        corpus_docs=docs,
+        task_doc_ids=doc_ids,
+        output_dir=tmp_path / "ws_roundtrip",
+    )
+    tpl_rows = [
+        json.loads(line)
+        for line in Path(bundle["annotations_template_path"])
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip()
+    ]
+    assert len(tpl_rows) == 2
+    keys = [
+        BlindedKeyEntry.model_validate(entry)
+        for entry in json.loads(Path(bundle["private_key_path"]).read_text(encoding="utf-8"))
+    ]
+    simulated = []
+    for reviewer in ("human_r1", "human_r2"):
+        for row in tpl_rows:
+            simulated.append(
+                HumanAnnotationRecord(
+                    blind_id=row["blind_id"],
+                    annotator_id=reviewer,
+                    rubric_score=2,
+                    factual_grounding_pass=True,
+                    reasoning_sound_pass=True,
+                    semantic_verdict="PASS",
+                    notes="Verified against passage.",
+                    timestamp_utc="2026-12-08T14:00:00Z",
+                )
+            )
+    rec, summary = reconcile_human_annotations(annotations=simulated, key_entries=keys)
+    assert len(rec) == 2
+    assert summary["dual_annotated_items"] == 2
+    assert summary["raw_agreement_rate"] == 1.0
+    # All synthetic labels have one class; expected agreement is 1, so kappa is undefined.
+    assert summary["raw_agreement_rate"] == 1.0
+    assert summary["cohens_kappa"] is None

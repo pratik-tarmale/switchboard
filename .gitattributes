@@ -4,3 +4,5 @@ bench/results/stage5c* -text
 bench/datasets/** -text
 bench/results/stage6a/** -text
 docs/DATASET*.md -text
+# New recovery experiment hashes describe captured bytes, not converted checkouts.
+bench/results/stage6b2/** -text

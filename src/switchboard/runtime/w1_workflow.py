@@ -33,9 +33,11 @@ W1_PERCENT_DEDUCTION_RULE_ID = "w1_percent_deduction_v1"
 
 
 def _require_param(params: dict[str, str], key: str, *aliases: str) -> Decimal:
-    for candidate in (key, *aliases):
-        if candidate in params:
-            return parse_strict_decimal(params[candidate])
+    values = [parse_strict_decimal(params[k]) for k in (key, *aliases) if k in params]
+    if values:
+        if any(value != values[0] for value in values):
+            raise ValueError(f"conflicting aliases for policy parameter '{key}'")
+        return values[0]
     raise ValueError(f"missing required policy parameter '{key}'")
 
 
@@ -60,10 +62,26 @@ def _build_capped_unit_request(
 ) -> CalculatorRequest:
     base_fee = _require_param(extracted_parameters, "base_fee_usd", "base")
     per_lab_fee = _require_param(
-        extracted_parameters, "per_lab_fee_usd", "per_unit_fee_usd", "unit"
+        extracted_parameters,
+        "per_lab_fee_usd",
+        "per_unit_fee_usd",
+        "per_session_fee_usd",
+        "unit_fee_usd",
+        "unit",
     )
     cap = _require_param(extracted_parameters, "cap_usd", "cap")
-    missed_labs = _require_param(extracted_parameters, "missed_labs", "unit_count", "sessions", "n")
+    missed_labs = _require_param(
+        extracted_parameters,
+        "missed_labs",
+        "unit_count",
+        "sessions",
+        "supervised_sessions",
+        "session_count",
+        "units",
+        "hours",
+        "count",
+        "n",
+    )
 
     if base_fee < 0 or per_lab_fee < 0 or cap <= 0:
         raise ValueError("attendance/assessment fees must be non-negative and cap_usd > 0")
@@ -268,7 +286,7 @@ def _w1_step_schema_instruction(step_kind: StepKind) -> str:
             '"extracted_parameters":{"base_fee_usd":"<num>","per_lab_fee_usd":"<num>",'
             '"cap_usd":"<num>","missed_labs":"<int>"}}. '
             'Refund: {"citations":["<citation_id>"],'
-            '"extracted_parameters":{"tuition_paid_usd":"<num>","refund_percent":"<num>",'
+            '"extracted_parameters":{"tuition_paid_usd":"<num>","refund_percent":"<0_to_100>",'
             '"admin_deduction_usd":"<num>"}}. '
             "Cite supporting passage only; skip distractors/notes. "
             'Or {"abstain":true,"reason":"..."}.'

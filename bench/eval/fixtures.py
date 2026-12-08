@@ -12,6 +12,9 @@ from bench.eval.evaluator import (
     load_ground_truth_map,
 )
 from bench.eval.schema import (
+    EVALUATOR_V1_VERSION,
+    EVALUATOR_V2_VERSION,
+    SUPPORTED_EVALUATOR_VERSIONS,
     BenchmarkRunArtifact,
     BinaryMetricsBreakdown,
     ConfusionMatrixStats,
@@ -19,6 +22,7 @@ from bench.eval.schema import (
     EvaluationFailureMode,
     EvaluationVerdict,
     FixtureCase,
+    LegacyConfusionMatrixStats,
 )
 
 
@@ -856,11 +860,26 @@ def _make_breakdown(tp: int, fp: int, tn: int, fn: int) -> BinaryMetricsBreakdow
     )
 
 
-def run_evaluator_fixture_validation(
+def _evaluate_fixture_list(
     dataset_root: Path,
-) -> tuple[list[dict[str, Any]], ConfusionMatrixStats]:
-    """Execute all labeled fixtures and reconcile resolved-only vs strict binary metrics."""
-    fixtures = build_validation_fixtures(dataset_root)
+    *,
+    fixtures: list[FixtureCase],
+    evaluator_version: str,
+) -> tuple[
+    list[dict[str, Any]],
+    dict[str, dict[str, int]],
+    list[dict[str, Any]],
+    int,
+    int,
+    int,
+    int,
+    int,
+    int,
+    int,
+    int,
+    int,
+    int,
+]:
     tasks_by_id = {task.task_id: task for task in load_runtime_inputs("dev", root=dataset_root)[0]}
     ground_truths = load_ground_truth_map(dataset_root, "dev")
     corpus_docs = load_corpus_doc_map(dataset_root, "dev")
@@ -882,6 +901,7 @@ def run_evaluator_fixture_validation(
             ground_truths[fx.artifact.task_id],
             corpus_docs,
             allowed_doc_ids=tasks_by_id[fx.artifact.task_id].document_ids,
+            evaluator_version=evaluator_version,
         )
         matrix[fx.expected_verdict.value][result.verdict.value] += 1
         if result.verdict == EvaluationVerdict.UNRESOLVED:
@@ -920,32 +940,117 @@ def run_evaluator_fixture_validation(
         if not verdict_match or missing_required_modes:
             misclassifications.append(
                 {
-                    "fixture_id": fx.fixture_id,
                     "category": fx.category,
-                    "expected_verdict": fx.expected_verdict.value,
-                    "observed_verdict": result.verdict.value,
-                    "expected_binary_correct": fx.expected_binary_correct,
-                    "observed_binary_correct": result.task_correct,
-                    "missing_required_failure_modes": missing_required_modes,
-                    "observed_failure_modes": [m.value for m in result.failure_modes],
                     "description": fx.description,
+                    "expected_binary_correct": fx.expected_binary_correct,
+                    "expected_verdict": fx.expected_verdict.value,
+                    "fixture_id": fx.fixture_id,
+                    "missing_required_failure_modes": missing_required_modes,
+                    "observed_binary_correct": result.task_correct,
+                    "observed_failure_modes": [m.value for m in result.failure_modes],
+                    "observed_verdict": result.verdict.value,
                 }
             )
         records.append(
             {
-                "fixture_id": fx.fixture_id,
                 "category": fx.category,
-                "task_id": fx.artifact.task_id,
-                "expected_verdict": fx.expected_verdict.value,
-                "observed_verdict": result.verdict.value,
-                "expected_binary_correct": fx.expected_binary_correct,
-                "observed_binary_correct": result.task_correct,
-                "verdict_match": verdict_match,
-                "missing_required_failure_modes": missing_required_modes,
-                "failure_modes": [m.value for m in result.failure_modes],
                 "component_score": result.deterministic_component_score,
+                "expected_binary_correct": fx.expected_binary_correct,
+                "expected_verdict": fx.expected_verdict.value,
+                "failure_modes": [m.value for m in result.failure_modes],
+                "fixture_id": fx.fixture_id,
+                "missing_required_failure_modes": missing_required_modes,
+                "observed_binary_correct": result.task_correct,
+                "observed_verdict": result.verdict.value,
+                "task_id": fx.artifact.task_id,
+                "verdict_match": verdict_match,
             }
         )
+
+    return (
+        records,
+        matrix,
+        misclassifications,
+        strict_tp,
+        strict_fp,
+        strict_tn,
+        strict_fn,
+        res_tp,
+        res_fp,
+        res_tn,
+        res_fn,
+        unresolved_cnt,
+        unresolved_on_pass_or_fail,
+    )
+
+
+def run_evaluator_fixture_validation_v1(
+    dataset_root: Path,
+) -> tuple[list[dict[str, Any]], LegacyConfusionMatrixStats]:
+    """Reproduce historical Stage 6B 24-fixture validation under stage6b_eval_v1."""
+    fixtures = build_validation_fixtures(dataset_root)[:24]
+    (
+        records,
+        matrix,
+        misclassifications,
+        strict_tp,
+        strict_fp,
+        strict_tn,
+        strict_fn,
+        _res_tp,
+        _res_fp,
+        _res_tn,
+        _res_fn,
+        unresolved_cnt,
+        _unresolved_on_pass_or_fail,
+    ) = _evaluate_fixture_list(
+        dataset_root, fixtures=fixtures, evaluator_version=EVALUATOR_V1_VERSION
+    )
+    total = len(fixtures)
+    resolved = total - unresolved_cnt
+    strict_binary = _make_breakdown(strict_tp, strict_fp, strict_tn, strict_fn)
+    stats = LegacyConfusionMatrixStats(
+        total_fixtures=total,
+        resolved_fixtures=resolved,
+        unresolved_fixtures=unresolved_cnt,
+        unresolved_rate=round(unresolved_cnt / total, 4) if total else 0.0,
+        tp=strict_tp,
+        fp=strict_fp,
+        tn=strict_tn,
+        fn=strict_fn,
+        precision=strict_binary.precision,
+        recall=strict_binary.recall,
+        f1=strict_binary.f1,
+        matrix_3x3=matrix,
+        misclassifications=tuple(misclassifications),
+    )
+    return records, stats
+
+
+def run_evaluator_fixture_validation(
+    dataset_root: Path,
+    *,
+    evaluator_version: str = EVALUATOR_V2_VERSION,
+) -> tuple[list[dict[str, Any]], ConfusionMatrixStats]:
+    """Execute all labeled fixtures and reconcile resolved-only vs strict binary metrics."""
+    if evaluator_version not in SUPPORTED_EVALUATOR_VERSIONS:
+        raise ValueError(f"Unsupported evaluator_version {evaluator_version!r}")
+    fixtures = build_validation_fixtures(dataset_root)
+    (
+        records,
+        matrix,
+        misclassifications,
+        strict_tp,
+        strict_fp,
+        strict_tn,
+        strict_fn,
+        res_tp,
+        res_fp,
+        res_tn,
+        res_fn,
+        unresolved_cnt,
+        unresolved_on_pass_or_fail,
+    ) = _evaluate_fixture_list(dataset_root, fixtures=fixtures, evaluator_version=evaluator_version)
 
     total = len(fixtures)
     resolved = total - unresolved_cnt

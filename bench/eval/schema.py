@@ -169,6 +169,32 @@ class BinaryMetricsBreakdown(EvalStrictModel):
     f1: StrictFloat = Field(ge=0.0, le=1.0)
 
 
+EVALUATOR_V1_VERSION = "stage6b_eval_v1"
+EVALUATOR_V2_VERSION = "stage6b1_eval_v2"
+EVALUATOR_V3_VERSION = "stage6b2_eval_v3"
+SUPPORTED_EVALUATOR_VERSIONS = frozenset(
+    {EVALUATOR_V1_VERSION, EVALUATOR_V2_VERSION, EVALUATOR_V3_VERSION}
+)
+
+
+class LegacyConfusionMatrixStats(EvalStrictModel):
+    """Stage 6B v1 classification summary preserving exact original schema keys."""
+
+    total_fixtures: StrictInt = Field(ge=0)
+    resolved_fixtures: StrictInt = Field(ge=0)
+    unresolved_fixtures: StrictInt = Field(ge=0)
+    unresolved_rate: StrictFloat = Field(ge=0.0, le=1.0)
+    tp: StrictInt = Field(ge=0)
+    fp: StrictInt = Field(ge=0)
+    tn: StrictInt = Field(ge=0)
+    fn: StrictInt = Field(ge=0)
+    precision: StrictFloat = Field(ge=0.0, le=1.0)
+    recall: StrictFloat = Field(ge=0.0, le=1.0)
+    f1: StrictFloat = Field(ge=0.0, le=1.0)
+    matrix_3x3: dict[str, dict[str, StrictInt]]
+    misclassifications: tuple[dict[str, Any], ...] = ()
+
+
 class ConfusionMatrixStats(EvalStrictModel):
     """Classification metrics distinguishing resolved-only vs strict binary performance."""
 

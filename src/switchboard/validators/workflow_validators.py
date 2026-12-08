@@ -433,7 +433,7 @@ def _check_parameter_role_grounding(
         cleaned = _CITATION_ID_RE.sub(" ", txt)
         matches = list(_STANDALONE_NUMBER_RE.finditer(cleaned))
         for match in matches:
-            cand_dec = _normalize_decimal(Decimal(match.group(1)))
+            cand_dec = _normalize_decimal(Decimal(match.group(1).replace(",", "")))
             if cand_dec != param_dec:
                 continue
             before_tokens = tokenize_for_bm25(cleaned[: match.start()])[-6:]

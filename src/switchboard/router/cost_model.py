@@ -130,6 +130,8 @@ class CostPolicy(StrictContractModel):
     recovery_mode: RecoveryPolicyMode = RecoveryPolicyMode.STRICT_WILSON_ABSTAIN
     beta_penalty_z: StrictFloat = Field(default=1.0, ge=0.0, le=3.0)
     require_calibration_for_fallback: StrictBool = True
+    # Explicit experimental policy: retain original observed-support behavior by default.
+    allow_within_ctx_prompt_fallback: StrictBool = False
 
 
 class LatencyBreakdown(StrictContractModel):
@@ -432,6 +434,53 @@ class AdaptiveCostModel:
             RecoveryPolicyMode.BETA_OR_LARGE_FALLBACK,
         )
 
+    def _has_structural_large_calibration(self, f: RoutingFeatures) -> bool:
+        """True if LARGE dev calibration covers this step/evidence/schema/cap within num_ctx."""
+        return any(
+            q.step_kind == f.step_kind
+            and q.complexity == f.complexity
+            and q.tier == ModelTier.LARGE
+            and not q.after_small_failure
+            and f.output_token_cap <= q.max_output_tokens
+            and f.evidence_count <= q.max_evidence_count
+            and f.schema_field_count <= q.max_schema_fields
+            for q in self._quality
+        )
+
+    def step_fallback_calibrated(
+        self, f: RoutingFeatures, estimates: tuple[TierCostEstimate, ...]
+    ) -> bool:
+        """Check whether conservative LARGE step fallback has calibrated structural support."""
+        if not self._policy.require_calibration_for_fallback:
+            return True
+        if any(e.success.task_count >= 1 for e in estimates):
+            return True
+        return (
+            self._policy.allow_within_ctx_prompt_fallback
+            and self._has_structural_large_calibration(f)
+        )
+
+    def request_fallback_calibrated(
+        self,
+        features: tuple[RoutingFeatures, ...],
+        estimates: tuple[RequestCostEstimate, ...],
+    ) -> bool:
+        """Check whether conservative LARGE request fallback has support on every LLM step."""
+        if not self._policy.require_calibration_for_fallback:
+            return True
+        large = next((e for e in estimates if e.tier == ModelTier.LARGE), None)
+        if large is None:
+            return False
+        for idx, feat in enumerate(features):
+            has_exact = any(est.steps[idx].success.task_count >= 1 for est in estimates)
+            has_structural = (
+                self._policy.allow_within_ctx_prompt_fallback
+                and self._has_structural_large_calibration(feat)
+            )
+            if not (has_exact or has_structural):
+                return False
+        return True
+
     def select(self, features: RoutingFeatures) -> CostSelection:
         """Select cheapest eligible tier (SMALL on ties), or apply explicit recovery policy."""
         estimates = tuple(self.estimate(features, tier) for tier in ModelTier)
@@ -457,21 +506,29 @@ class AdaptiveCostModel:
             )
         if self._allows_large_fallback():
             large = next((e for e in estimates if e.tier == ModelTier.LARGE), None)
-            has_cal = any(e.success.task_count >= 1 for e in estimates)
+            has_cal = self.step_fallback_calibrated(features, estimates)
             if (
                 large is not None
-                and (not self._policy.require_calibration_for_fallback or has_cal)
+                and has_cal
                 and large.budget_eligible
                 and large.expected_latency_ms is not None
             ):
+                exact_cal = large.success.task_count >= 1
+                scope_note = (
+                    f"statistical uncertainty below {self._policy.quality_threshold:.2f}"
+                    if exact_cal
+                    else (
+                        "prompt length exceeded calibrated sample max within validated "
+                        "num_ctx=2048 envelope (no probability extrapolated)"
+                    )
+                )
                 return CostSelection(
                     selected_tier=ModelTier.LARGE,
                     estimates=estimates,
                     used_fallback=True,
                     reason=(
                         f"Conservative LARGE fallback under {self._policy.recovery_mode.value}: "
-                        f"statistical uncertainty below {self._policy.quality_threshold:.2f} "
-                        "does not override execution-time validators and ResourceGuard."
+                        f"{scope_note}; execution-time validators and ResourceGuard remain active."
                     ),
                 )
         return CostSelection(
@@ -598,25 +655,30 @@ class AdaptiveCostModel:
             )
         if self._allows_large_fallback():
             large = next((e for e in estimates if e.tier == ModelTier.LARGE), None)
-            has_cal = large is not None and all(
-                any(tier_est.steps[idx].success.task_count >= 1 for tier_est in estimates)
-                for idx in range(len(large.steps))
-            )
+            has_cal = self.request_fallback_calibrated(features, estimates)
             if (
                 large is not None
-                and (not self._policy.require_calibration_for_fallback or has_cal)
+                and has_cal
                 and large.budget_eligible
                 and large.expected_latency_ms is not None
             ):
+                exact_cal = all(s.success.task_count >= 1 for s in large.steps)
+                scope_note = (
+                    f"union-bound sample uncertainty below {self._policy.quality_threshold:.2f}"
+                    if exact_cal
+                    else (
+                        "prompt length exceeded calibrated sample max within validated "
+                        "num_ctx=2048 envelope (no probability extrapolated)"
+                    )
+                )
                 return RequestCostSelection(
                     selected_tier=ModelTier.LARGE,
                     estimates=estimates,
                     used_fallback=True,
                     reason=(
                         f"Conservative LARGE request fallback under "
-                        f"{self._policy.recovery_mode.value}: union-bound sample uncertainty "
-                        f"below {self._policy.quality_threshold:.2f} does not override "
-                        "execution-time validators and ResourceGuard."
+                        f"{self._policy.recovery_mode.value}: {scope_note}; "
+                        "execution-time validators and ResourceGuard remain active."
                     ),
                 )
         return RequestCostSelection(

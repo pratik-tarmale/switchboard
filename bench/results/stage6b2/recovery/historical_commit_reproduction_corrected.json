@@ -1,0 +1,76 @@
+{
+  "0267750": {
+    "archive_crlf_to_capture_lf": [
+      "bench/results/stage6b/evaluator_fixture_validation.json",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z.jsonl",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_eval.jsonl",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_summary.json",
+      "bench/results/stage6b/blinded_review_sample/blinded_adjudication_items.jsonl",
+      "bench/results/stage6b/blinded_review_sample/private_unblinding_key.json",
+      "bench/results/stage6b/blinded_review_sample/semantic_rubric_v1.json"
+    ],
+    "commands": [
+      {
+        "args": [
+          "scripts/recompute_stage6b.py"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"blinded_items_checked\": 14,\n  \"fixtures_checked\": 24,\n  \"held_out_inference_runs\": 0,\n  \"live_dev_runs_checked\": 63,\n  \"status\": \"PASS\"\n}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "a2c8bfe": {
+    "archive_crlf_to_capture_lf": [
+      "bench/results/stage6b/evaluator_fixture_validation.json",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z.jsonl",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_eval.jsonl",
+      "bench/results/stage6b/stage6b_live_dev_runs_20261207T202652Z_rescored_summary.json",
+      "bench/results/stage6b/blinded_review_sample/blinded_adjudication_items.jsonl",
+      "bench/results/stage6b/blinded_review_sample/private_unblinding_key.json",
+      "bench/results/stage6b/blinded_review_sample/semantic_rubric_v1.json",
+      "bench/results/stage6b1/stage6b1_calibration_episodes_20261207T211032Z.jsonl",
+      "bench/results/stage6b1/stage6b1_calibration_family_audit_20261207T211032Z.json",
+      "bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json",
+      "bench/results/stage6b1/stage6b1_failure_analysis_63runs.json",
+      "bench/results/stage6b1/stage6b1_fixture_validation.json",
+      "bench/results/stage6b1/stage6b1_live_dev_eval_20261207T211845Z.jsonl",
+      "bench/results/stage6b1/stage6b1_live_dev_runs_20261207T211845Z.jsonl",
+      "bench/results/stage6b1/stage6b1_live_dev_summary_20261207T211845Z.json",
+      "bench/results/stage6b1/stage6b1_pre_experiment_criteria.json",
+      "bench/results/stage6b1/stage6b1_rescored_stage6b_eval.jsonl",
+      "bench/results/stage6b1/stage6b1_rescored_stage6b_summary.json",
+      "bench/results/stage6b1/adjudication_worksheets/annotations_template.jsonl",
+      "bench/results/stage6b1/adjudication_worksheets/blinded_adjudication_items.jsonl",
+      "bench/results/stage6b1/adjudication_worksheets/private_unblinding_key.json",
+      "bench/results/stage6b1/adjudication_worksheets/reviewer_worksheet.md",
+      "bench/results/stage6b1/adjudication_worksheets/semantic_rubric_v1.json"
+    ],
+    "commands": [
+      {
+        "args": [
+          "scripts/recompute_stage6b1.py"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 202, in <module>\n    main()\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 197, in main\n    report = verify_stage6b1_artifacts()\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\switchboard\\.tmp\\historical\\a2c8bfe\\scripts\\recompute_stage6b1.py\", line 120, in verify_stage6b1_artifacts\n    assert _sha256_path(cal_files[0]) == cal_audit[\"calibration_artifact_sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      {
+        "args": [
+          "-m",
+          "pytest",
+          "-p",
+          "no:cacheprovider",
+          "-q",
+          "-rs",
+          "--basetemp",
+          "C:\\switchboard\\.tmp\\pytest-baseline-6b1-corrected",
+          "--tb=short"
+        ],
+        "exit_code": 0,
+        "stdout": "..................sss................................................... [ 23%]\n........................................................................ [ 46%]\n........................................................................ [ 70%]\n........................................................................ [ 93%]\n....................                                                     [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\n305 passed, 3 skipped in 27.63s\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

@@ -490,3 +490,143 @@ def test_w1_validator_syncs_packed_evidence_scope_with_system_prompt_overhead() 
     )
     assert state.terminal_outcome == TaskTerminalOutcome.FAILED
     assert "not included in the bounded packed context" in (state.terminal_reason or "")
+
+
+def test_w1_general_aliases_comma_grounding_and_strict_percent_rejection() -> None:
+    """Verify general count aliases, comma amounts near role keywords, and strict 0..100 percent."""
+    from switchboard.executors import CorpusDocument, CorpusPassage, FrozenCorpus
+    from switchboard.planner import StepKind
+    from switchboard.runtime.w1_workflow import _w1_step_schema_instruction
+
+    doc_att = CorpusDocument(
+        doc_id="generic_sess_v1",
+        title="Certification Fee Schedule",
+        doc_family="generic_cert",
+        workflow_kinds=(WorkflowKind.W1,),
+        source_uri="corpus://test/generic-sess",
+        passages=(
+            CorpusPassage(
+                passage_id="p0",
+                doc_id="generic_sess_v1",
+                section_heading="Fees",
+                ordinal=0,
+                text=(
+                    "Certified operators pay a 14.00 USD base charge plus 9.00 USD per supervised "
+                    "session, capped at 50.00 USD maximum."
+                ),
+            ),
+        ),
+    )
+    config = build_p1a_single_residency_config()
+    exec_sess = MockExecutor(
+        step_specs={
+            "extract_thresholds": MockResponseSpec(
+                output_text=json.dumps(
+                    {
+                        "citations": ["generic_sess_v1#p0"],
+                        "extracted_parameters": {
+                            "base_fee_usd": "14.00",
+                            "per_session_fee_usd": "9.00",
+                            "cap_usd": "50.00",
+                            "supervised_sessions": "3",
+                        },
+                    }
+                )
+            ),
+            "draft_letter": MockResponseSpec(
+                output_text=json.dumps(
+                    {
+                        "citations": ["generic_sess_v1#p0"],
+                        "final_amount": "41.00",
+                        "letter_text": "Certified operator fee for 3 sessions is 41.00 USD.",
+                    }
+                )
+            ),
+        }
+    )
+    sess_state = W1WorkflowRunner(
+        config=config,
+        llm_executor=exec_sess,
+        retriever=DeterministicBM25Retriever(
+            FrozenCorpus(corpus_id="sess_test", corpus_kind="unit_test", documents=(doc_att,))
+        ),
+    ).run(run_id="w1-sess", query="Calculate certification fee for 3 supervised sessions.")
+    assert sess_state.terminal_outcome == TaskTerminalOutcome.ANSWER
+    calc = sess_state.step_states["calculate_amount"].final_output
+    assert calc is not None and calc.data["final_formatted"] == "41.00"
+
+    # Percent deduction with comma-grouped gross amount AND role keyword + strict 0..100 check
+    doc_pct = CorpusDocument(
+        doc_id="generic_pct_v1",
+        title="Refund Policy",
+        doc_family="tuition_refund",
+        workflow_kinds=(WorkflowKind.W1,),
+        source_uri="corpus://test/generic-pct",
+        passages=(
+            CorpusPassage(
+                passage_id="p0",
+                doc_id="generic_pct_v1",
+                section_heading="Refund",
+                ordinal=0,
+                text=(
+                    "Early withdrawal grants a 90% refund minus a $50.00 administrative deduction."
+                ),
+            ),
+        ),
+    )
+    ret_pct = DeterministicBM25Retriever(
+        FrozenCorpus(corpus_id="pct_test", corpus_kind="unit_test", documents=(doc_pct,))
+    )
+    # 0.90 instead of 90 MUST be rejected cleanly without silent rescaling.
+    bad_pct = MockExecutor(
+        step_specs={
+            "extract_thresholds": MockResponseSpec(
+                output_text=json.dumps(
+                    {
+                        "citations": ["generic_pct_v1#p0"],
+                        "extracted_parameters": {
+                            "tuition_paid_usd": "2,000.00",
+                            "refund_percent": "0.90",
+                            "admin_deduction_usd": "50.00",
+                        },
+                    }
+                )
+            )
+        }
+    )
+    bad_state = W1WorkflowRunner(config=config, llm_executor=bad_pct, retriever=ret_pct).run(
+        run_id="w1-pct-bad", query="Compute refund for $2,000.00 paid."
+    )
+    assert bad_state.terminal_outcome == TaskTerminalOutcome.FAILED
+
+    # Exact 90 + comma-grouped 2,000.00 (tested against parse & role grounding) succeeds cleanly.
+    ok_pct = MockExecutor(
+        step_specs={
+            "extract_thresholds": MockResponseSpec(
+                output_text=json.dumps(
+                    {
+                        "citations": ["generic_pct_v1#p0"],
+                        "extracted_parameters": {
+                            "tuition_paid_usd": "2000.00",
+                            "refund_percent": "90",
+                            "admin_deduction_usd": "50.00",
+                        },
+                    }
+                )
+            ),
+            "draft_letter": MockResponseSpec(
+                output_text=json.dumps(
+                    {
+                        "citations": ["generic_pct_v1#p0"],
+                        "final_amount": "1750.00",
+                        "letter_text": "Net approved refund is $1,750.00 USD.",
+                    }
+                )
+            ),
+        }
+    )
+    ok_state = W1WorkflowRunner(config=config, llm_executor=ok_pct, retriever=ret_pct).run(
+        run_id="w1-pct-ok", query="Compute refund for $2,000.00 paid."
+    )
+    assert ok_state.terminal_outcome == TaskTerminalOutcome.ANSWER
+    assert "<0_to_100>" in _w1_step_schema_instruction(StepKind.LLM_EXTRACT)

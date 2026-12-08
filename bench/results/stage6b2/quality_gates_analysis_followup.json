@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-12-08T09:04:51.665023+00:00",
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "163 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--cache-dir",
+        ".tmp/mypy-final-followup",
+        "--explicit-package-bases",
+        "src",
+        "bench",
+        "scripts/recompute_stage6b2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 71 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/recompute_stage6b2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"batch\": {\n    \"total_runs\": 120,\n    \"pass_count\": 70,\n    \"fail_count\": 38,\n    \"unresolved_count\": 12,\n    \"infra_failure_count\": 0,\n    \"strict_accuracy\": 0.583333,\n    \"upper_bound_if_unresolved_pass\": 0.683333\n  },\n  \"cells\": 10,\n  \"held_out_inference_runs\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/verify_evidence.py"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 18 SHA-256 entries; 135 HEAD blobs; 344 files scanned, no credential-pattern matches\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'bench/eval/blinded.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'bench/eval/fixtures.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'bench/eval/schema.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'bench/runner/benchmark_adapter.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/LEDGER.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/recompute_stage6b.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/router/cost_model.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/router/strategies.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/runtime/state_machine.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/runtime/w1_workflow.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/runtime/w2_workflow.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/switchboard/validators/workflow_validators.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/eval/test_stage6b_evaluator.py', LF will be replaced by CRLF the next time Git touches it\n"
+    }
+  ]
+}
