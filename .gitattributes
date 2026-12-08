@@ -6,3 +6,21 @@ bench/results/stage6a/** -text
 docs/DATASET*.md -text
 # New recovery experiment hashes describe captured bytes, not converted checkouts.
 bench/results/stage6b2/** -text
+
+# Reviewed preregistration candidates and Stage 6C evidence preserve captured bytes.
+bench/configs/bench_v1/** -text
+bench/results/stage6c/** -text
+docs/PREREGISTRATION.md -text
+docs/STATISTICAL_ANALYSIS_PLAN.md -text
+docs/BENCHMARK_PROTOCOL.md -text
+docs/BENCHMARK_REPRODUCE.md -text
+docs/BLINDED_REVIEW_INSTRUCTIONS.md -text
+docs/adr/0029-final-methodology-and-preregistration.md -text
+
+# Lock/config bytes are part of the accepted experimental dependency freeze.
+uv.lock -text
+pyproject.toml -text
+.python-version -text
+
+# The attribute rules themselves are part of the raw-byte freeze.
+.gitattributes -text

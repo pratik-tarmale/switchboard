@@ -8,6 +8,7 @@ import itertools
 import json
 import math
 import random
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal
@@ -153,7 +154,16 @@ def recompute() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ).items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     for name, digest in criteria["source_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            # Later stages may extend runtime types. Verify the actual measured
+            # source from the preserved Stage 6B.2 commit, not an evolving checkout.
+            captured = subprocess.check_output(
+                ["git", "show", "585d12693dfcf7ad28ceb9963c86831ed286aec7:" + name], cwd=ROOT
+            )
+            lf = captured.replace(b"\r\n", b"\n")
+            assert digest in {
+                hashlib.sha256(v).hexdigest() for v in (captured, lf, lf.replace(b"\n", b"\r\n"))
+            }, name
     traces = read_rows(OUT / "live_dev_runs.jsonl")
     artifacts = [
         BenchmarkRunArtifact.model_validate_json(json.dumps(r["artifact"])) for r in traces

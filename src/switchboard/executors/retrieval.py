@@ -262,7 +262,7 @@ class FrozenCorpus(StrictContractModel):
     """Bounded, read-only corpus container with deterministic content hash."""
 
     corpus_id: str = Field(min_length=1, max_length=64)
-    corpus_kind: Literal["dev_synthetic", "unit_test"] = "dev_synthetic"
+    corpus_kind: Literal["dev_synthetic", "unit_test", "benchmark_frozen"] = "dev_synthetic"
     documents: tuple[CorpusDocument, ...] = Field(min_length=1, max_length=MAX_CORPUS_DOCUMENTS)
     corpus_hash: str = Field(default="")
 

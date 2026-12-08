@@ -1,0 +1,20 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "bench.runner.run_benchmark_v1",
+    "--mock-dev",
+    "--output",
+    "C:\\switchboard\\bench\\results\\stage6c\\dev_dry_run"
+  ],
+  "exit_code": 0,
+  "result": {
+    "new": 0,
+    "already_complete": 132,
+    "verified": 132
+  },
+  "per_run_events_unchanged": true,
+  "is_simulated": true
+}

@@ -1,0 +1,214 @@
+{
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261209,
+  "break_even": {
+    "beyond_last_edge": "1_or_more",
+    "mandatory_llm_steps": 2,
+    "swap_rate_edges": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "threshold_formula": "(T_F-T_E0)/(K*C_swap)"
+  },
+  "calibration_path": "bench/configs/bench_v1/calibration.json",
+  "calibration_sha256": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+  "context": {
+    "generation_reserve": 256,
+    "prompt_budget": 1728,
+    "template_reserve": 64
+  },
+  "dataset_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212",
+  "evaluator": "stage6c_eval_v4",
+  "execution": {
+    "checkpoint": "SQLite WAL synchronous FULL",
+    "initial_residency": "cold_empty",
+    "max_escalations": 2,
+    "max_total_latency_ms": 120000.0,
+    "w1_max_attempts": 7,
+    "w1_max_steps": 5,
+    "w2_max_attempts": 6,
+    "w2_max_steps": 4
+  },
+  "generation": {
+    "num_ctx": 2048,
+    "num_gpu": null,
+    "num_predict": 192,
+    "response_format": "json",
+    "seed": 42,
+    "temperature": 0.0,
+    "timeout_s": 120.0
+  },
+  "hardware": {
+    "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+    "ollama_version": "0.40.21",
+    "platform": "Windows",
+    "python": "3.12.16",
+    "stage0_ollama_version": "0.40.19",
+    "transfer_limitation": "No reprofile; rates/calibration transfer is uncertain"
+  },
+  "hardware_P2": "deferred",
+  "human_primary": "strict deterministic v4; UNRESOLVED=0; human sensitivity separate",
+  "learned_router": "deferred, no trained artifact; H4 not tested",
+  "matrix": {
+    "base_cells": 864,
+    "base_executions": 2592,
+    "budget_ablation": 432,
+    "hardware_profiles": 1,
+    "keepalive0": 864,
+    "noesc": 432,
+    "residency_ablation": 432,
+    "total_executions": 4752
+  },
+  "model_seed": 42,
+  "models": {
+    "large": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "disk_size_bytes": 4683087332,
+      "max_context_length": 32768,
+      "parameter_size": "7.6B",
+      "quantization": "Q4_K_M",
+      "tag": "qwen2.5:7b-instruct-q4_K_M",
+      "tier": "large"
+    },
+    "small": {
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "disk_size_bytes": 986061892,
+      "max_context_length": 32768,
+      "parameter_size": "1.5B",
+      "quantization": "Q4_K_M",
+      "tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "tier": "small"
+    }
+  },
+  "new_calibration_episodes": 0,
+  "ordering_seed": 20261208,
+  "original_calibration": "bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json",
+  "preflight": {
+    "minimum_ram_bytes": 1610612736,
+    "minimum_vram_mib": 4850
+  },
+  "regimes": [
+    "P1-A",
+    "P1-B"
+  ],
+  "resource_policy": {
+    "large_required_avail_ram_bytes": 1610612736,
+    "large_required_free_vram_mib": 4850,
+    "min_warm_avail_ram_bytes": 1073741824,
+    "min_warm_free_vram_mib": 256,
+    "require_ram_measurement": true,
+    "require_vram_measurement": true,
+    "small_required_avail_ram_bytes": 1342177280,
+    "small_required_free_vram_mib": 1450
+  },
+  "retrieval": {
+    "kind": "deterministic_bm25",
+    "top_k": 4
+  },
+  "routing_policy": {
+    "allow_within_ctx_prompt_fallback": true,
+    "beta_penalty_z": 0.0,
+    "quality_threshold": 0.8,
+    "recovery_mode": "beta_or_large_fallback",
+    "require_calibration_for_fallback": true,
+    "resource_check_ms": 100.0
+  },
+  "schema_version": "switchboard_bench_v1_candidate",
+  "source_base_commit": "585d12693dfcf7ad28ceb9963c86831ed286aec7",
+  "timing_calibrations": [
+    {
+      "cold_load_ms": 1956.02,
+      "decode_tokens_per_s": 186.65,
+      "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "prefill_tokens_per_s": 10767.0,
+      "source": "bench/results/stage0_summary.json (R1/R2/R3); STAGE_0_REPORT.md unload max",
+      "switch_load_ms": 2719.88,
+      "tier": "small",
+      "unload_ms": 42.9,
+      "warm_load_ms": 17.13
+    },
+    {
+      "cold_load_ms": 4498.45,
+      "decode_tokens_per_s": 52.94,
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "prefill_tokens_per_s": 2708.29,
+      "source": "bench/results/stage0_summary.json (R1/R2/R3); STAGE_0_REPORT.md unload max",
+      "switch_load_ms": 4707.97,
+      "tier": "large",
+      "unload_ms": 42.9,
+      "warm_load_ms": 19.56
+    }
+  ],
+  "timing_repeats": 3,
+  "variants": {
+    "A": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "A"
+    },
+    "B": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "B"
+    },
+    "C": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "C"
+    },
+    "D": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "D"
+    },
+    "E": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "E"
+    },
+    "E_keepalive0": {
+      "keep_alive": 0,
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "E"
+    },
+    "E_minus_budget": {
+      "keep_alive": "5m",
+      "no_prediction_budget": true,
+      "residency_blind": false,
+      "strategy": "E"
+    },
+    "E_minus_residency": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": true,
+      "strategy": "E"
+    },
+    "E_noesc": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "E_noesc"
+    },
+    "F": {
+      "keep_alive": "5m",
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "F"
+    },
+    "F_keepalive0": {
+      "keep_alive": 0,
+      "no_prediction_budget": false,
+      "residency_blind": false,
+      "strategy": "F"
+    }
+  }
+}

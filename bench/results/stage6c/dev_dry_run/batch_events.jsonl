@@ -1,0 +1,4 @@
+{"event":"batch_preflight","is_simulated":true,"resources":{"is_simulated":true,"ram":null,"vram":null},"utc":"2026-12-08T09:58:37.905271+00:00"}
+{"event":"batch_postflight","is_simulated":true,"resources":{"is_simulated":true,"ram":null,"vram":null},"utc":"2026-12-08T09:58:51.332378+00:00"}
+{"event":"batch_preflight","is_simulated":true,"resources":{"is_simulated":true,"ram":null,"vram":null},"utc":"2026-12-08T10:02:22.189873+00:00"}
+{"event":"batch_postflight","is_simulated":true,"resources":{"is_simulated":true,"ram":null,"vram":null},"utc":"2026-12-08T10:02:22.841586+00:00"}

@@ -1,0 +1,121 @@
+{
+  "limitations": "Normal approximation ignores discreteness; no power guarantee",
+  "minimum_independent_zero_loss_trials_to_bound_loss_below_3pct": 99,
+  "scenarios": [
+    {
+      "effective_n_approx": 72.0,
+      "hypothetical_discordance_q": 0.01,
+      "hypothetical_within_family_icc": 0.0,
+      "normal_approx_power_at_zero_true_delta": 0.8161342618985439,
+      "se_pp_approx": 1.1785113019775793
+    },
+    {
+      "effective_n_approx": 48.0,
+      "hypothetical_discordance_q": 0.01,
+      "hypothetical_within_family_icc": 0.25,
+      "normal_approx_power_at_zero_true_delta": 0.6677131988929124,
+      "se_pp_approx": 1.4433756729740645
+    },
+    {
+      "effective_n_approx": 36.0,
+      "hypothetical_discordance_q": 0.01,
+      "hypothetical_within_family_icc": 0.5,
+      "normal_approx_power_at_zero_true_delta": 0.5616470378239412,
+      "se_pp_approx": 1.6666666666666667
+    },
+    {
+      "effective_n_approx": 24.0,
+      "hypothetical_discordance_q": 0.01,
+      "hypothetical_within_family_icc": 1.0,
+      "normal_approx_power_at_zero_true_delta": 0.4304770427988211,
+      "se_pp_approx": 2.041241452319315
+    },
+    {
+      "effective_n_approx": 72.0,
+      "hypothetical_discordance_q": 0.05,
+      "hypothetical_within_family_icc": 0.0,
+      "normal_approx_power_at_zero_true_delta": 0.3062761217105612,
+      "se_pp_approx": 2.6352313834736494
+    },
+    {
+      "effective_n_approx": 48.0,
+      "hypothetical_discordance_q": 0.05,
+      "hypothetical_within_family_icc": 0.25,
+      "normal_approx_power_at_zero_true_delta": 0.23720022275290176,
+      "se_pp_approx": 3.227486121839514
+    },
+    {
+      "effective_n_approx": 36.0,
+      "hypothetical_discordance_q": 0.05,
+      "hypothetical_within_family_icc": 0.5,
+      "normal_approx_power_at_zero_true_delta": 0.20049087684772837,
+      "se_pp_approx": 3.72677996249965
+    },
+    {
+      "effective_n_approx": 24.0,
+      "hypothetical_discordance_q": 0.05,
+      "hypothetical_within_family_icc": 1.0,
+      "normal_approx_power_at_zero_true_delta": 0.16167758608243848,
+      "se_pp_approx": 4.564354645876384
+    },
+    {
+      "effective_n_approx": 72.0,
+      "hypothetical_discordance_q": 0.1,
+      "hypothetical_within_family_icc": 0.0,
+      "normal_approx_power_at_zero_true_delta": 0.20049087684772837,
+      "se_pp_approx": 3.72677996249965
+    },
+    {
+      "effective_n_approx": 48.0,
+      "hypothetical_discordance_q": 0.1,
+      "hypothetical_within_family_icc": 0.25,
+      "normal_approx_power_at_zero_true_delta": 0.16167758608243848,
+      "se_pp_approx": 4.564354645876384
+    },
+    {
+      "effective_n_approx": 36.0,
+      "hypothetical_discordance_q": 0.1,
+      "hypothetical_within_family_icc": 0.5,
+      "normal_approx_power_at_zero_true_delta": 0.1410433293361974,
+      "se_pp_approx": 5.270462766947299
+    },
+    {
+      "effective_n_approx": 24.0,
+      "hypothetical_discordance_q": 0.1,
+      "hypothetical_within_family_icc": 1.0,
+      "normal_approx_power_at_zero_true_delta": 0.11898109216142799,
+      "se_pp_approx": 6.454972243679028
+    },
+    {
+      "effective_n_approx": 72.0,
+      "hypothetical_discordance_q": 0.25,
+      "hypothetical_within_family_icc": 0.0,
+      "normal_approx_power_at_zero_true_delta": 0.12803337875329468,
+      "se_pp_approx": 5.892556509887896
+    },
+    {
+      "effective_n_approx": 48.0,
+      "hypothetical_discordance_q": 0.25,
+      "hypothetical_within_family_icc": 0.25,
+      "normal_approx_power_at_zero_true_delta": 0.10950564282544678,
+      "se_pp_approx": 7.216878364870322
+    },
+    {
+      "effective_n_approx": 36.0,
+      "hypothetical_discordance_q": 0.25,
+      "hypothetical_within_family_icc": 0.5,
+      "normal_approx_power_at_zero_true_delta": 0.0994217192194426,
+      "se_pp_approx": 8.333333333333332
+    },
+    {
+      "effective_n_approx": 24.0,
+      "hypothetical_discordance_q": 0.25,
+      "hypothetical_within_family_icc": 1.0,
+      "normal_approx_power_at_zero_true_delta": 0.08836135408850854,
+      "se_pp_approx": 10.206207261596575
+    }
+  ],
+  "status": "planning_scenarios_not_observed_success_probabilities",
+  "zero_loss_one_sided_95_upper_independent_24_families": 0.11734615615494881,
+  "zero_loss_one_sided_95_upper_independent_72": 0.04075368623063991
+}

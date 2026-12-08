@@ -1,0 +1,354 @@
+[
+  {
+    "blind_id": "anon_0235148dfb2e",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_80473610c0602e087de7c7ef1d125ead665b488bac30bc0f",
+    "strategy": "E_noesc",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_0d32516896dd",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_d184525200faa391b04fe2cc5c7eac45cdd9064682814a16",
+    "strategy": "D",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_0e51f3c10831",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_0b61f18b2bf367d7385b2131be8a8762a3c9abdd4a855a4c",
+    "strategy": "E_minus_budget",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_1a47979d2a92",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_eaeb45d4c56167b8994d2107d548a979093ca93dd7276e85",
+    "strategy": "F",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_1f6dc6d9b62a",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_a929eb18fd2800fe86073821cbcf7a0a603d2c62ea015765",
+    "strategy": "E_keepalive0",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_2e3860b0ac27",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_ba0d1269cec590586d96c8777209c1cf6b4466841e604df5",
+    "strategy": "C",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_366a5a6606d8",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_4dec98e6e3e39c5bd754e9d27933fdc21ea42806c9d0fe79",
+    "strategy": "F_keepalive0",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_37106beb8ef4",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_c21a296a1521369904fa4bff94a8e1bf5337b765012557dd",
+    "strategy": "E",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_423088faf83e",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_64fcc095a0dac30013775ad678d9239c15ca60ae76bc4271",
+    "strategy": "E_minus_budget",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_4562f47d88da",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_55541662914b82bb882e7ca1e64a651b823d420c8de883e8",
+    "strategy": "E",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_4a7361f55432",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_08bbfbc02705099c741fb013ebbae342e39a4c7fa70955fe",
+    "strategy": "F",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_58b915d1d431",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_42d6dba85ac0cad108de0c68c8b031498f1a8d2edd28a00d",
+    "strategy": "D",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_59d5c6c52267",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_d3ce634b80fad81e782544b84d928f800843131144efd233",
+    "strategy": "E",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_5deec1dd5da5",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_771cda18efb13fa27ff867b5564e067d0984aeeebe7d886d",
+    "strategy": "C",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_64db4f72e9b3",
+    "model_tier": "small",
+    "regime": "P1-A",
+    "run_id": "bv1_2175d0f81d3e69ed09661129b073f668822cdbaf2781b369",
+    "strategy": "A",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_66d926580085",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_325dbfa624bceaa8268c6cc6aff749b66665f2b62c624ddf",
+    "strategy": "E_keepalive0",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_675cea076a58",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_c311d1d0996aad3cfbd1e94b8e25079576d19738588c6776",
+    "strategy": "E_minus_residency",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_6e78b3028a29",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_3205d8dbb465d0941b1134ebf5e8b1c84090ae477d40cc62",
+    "strategy": "E_noesc",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_743b09a06073",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_fcb70232947953005b816311444fef7391715b538e36bf0b",
+    "strategy": "B",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_7c5f15d08d4c",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_5bfcef7112366fd9b9064b1a2ad4d76dc769b29ca6d5efdc",
+    "strategy": "E_minus_budget",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_7d7f3f02e770",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_f1c9425e883fe1c1979a93629f1eaf6b179458c1e0f90909",
+    "strategy": "E_minus_budget",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_821f570698eb",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_0272ecb2daa0f5971e7e10fcea767159751ed3a77c82b6da",
+    "strategy": "D",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_88ea23a50afe",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_03a57ab12346af17bb8f55529e0fbfb1a2cde7f9b33bf614",
+    "strategy": "C",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_9299803c3f52",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_d8725db1d3f9037a95fbf820c2816f13202bbf7c46444914",
+    "strategy": "E_minus_residency",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_99ae4b7e1c1e",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_09574be1912587a0263b3bf674254b4a4ff814faae2452fb",
+    "strategy": "E_minus_residency",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_9f89f8f5bef3",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_4ea9f96c2a292b9a8fd6b8da404aebc7606f392c745a5ce0",
+    "strategy": "E_noesc",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_a1f01dc306cc",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_37b86c8e826987733e3af2b54c8b28746a12f32677658a0d",
+    "strategy": "B",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_a732d568c0f8",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_e433809e16fd3ddb664d14503996ce0634ad274f4bd91906",
+    "strategy": "E_keepalive0",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_af948bf5592b",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_829bd01852f368296e83b162a85eec266ff539283f278b8b",
+    "strategy": "C",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_b774056436e9",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_3e09b50abba3cbfe00237919383b1befb29f76a5388db2bb",
+    "strategy": "F_keepalive0",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_bbf520617c8c",
+    "model_tier": "small",
+    "regime": "P1-B",
+    "run_id": "bv1_e868c74af5ffd4b118530d25cc3877dd23aa88f5bca67557",
+    "strategy": "A",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_bbfd0e015c6c",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_516d64e051664a0a0558ec138b6eab6cf0c34e872afc9074",
+    "strategy": "B",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_cf10200966d2",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_550c1b8a323157546e3906d50f411239859872729e9cc9d3",
+    "strategy": "B",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_cfeef4980239",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_06d09131028ea62d18cd99945b992b91a00a63a453c3bc1e",
+    "strategy": "D",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_d571a348311a",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_dfc5e5c21cc40b05f65012e679a4029c8e95db10ae0781ce",
+    "strategy": "F_keepalive0",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_db1500e2cda2",
+    "model_tier": "small",
+    "regime": "P1-A",
+    "run_id": "bv1_acf1e70baedcdf577311f71edc42853e3ed98a72d26e0183",
+    "strategy": "A",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_dd0bd54c19d9",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_857de25845d41f3b8b00ee37761f34271de732265342de56",
+    "strategy": "F_keepalive0",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_dd98d6db5104",
+    "model_tier": "small",
+    "regime": "P1-B",
+    "run_id": "bv1_1748b5d50dff20057b5120149e40b02d75635c394cf5796c",
+    "strategy": "A",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_e5ff470949cd",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_8c21625079d503f16d1ea4d8981f35bc290d34ea5c7c41b0",
+    "strategy": "E_noesc",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_f04e9b2d3df2",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_3b240aeb77d112a30f25b6dcac4fba2ef28bf0c01d512600",
+    "strategy": "E",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_f0f2d523cb4d",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_fc01c7074162760eb5108d5e3c26d00497cbc4e6f4e9d540",
+    "strategy": "F",
+    "task_id": "dev_w2_01_shuttle_pass"
+  },
+  {
+    "blind_id": "anon_f396b072ec4d",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_63c6e3af4f56bfa0dd6225272a850d668684464576d39266",
+    "strategy": "F",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_f51201175b5e",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_2ef3cc88e511b772c76f9329cf6a19b2b1dd5f994986efd4",
+    "strategy": "E_minus_residency",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  },
+  {
+    "blind_id": "anon_fe9407597f76",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_de461103c823c85cdb103b50f21b38ceef1b24e22bfa3f44",
+    "strategy": "E_keepalive0",
+    "task_id": "dev_w1_att_01_nursing_practicum"
+  }
+]

@@ -1,0 +1,7 @@
+{
+    "gpu":  "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+    "ollama_version":  {
+                           "version":  "0.40.21"
+                       },
+    "python":  "Python 3.12.16"
+}

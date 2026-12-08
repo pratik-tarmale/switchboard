@@ -1,0 +1,37 @@
+{
+  "status": "preparation_audit_summary_not_reconstructed_stdout",
+  "held_out_inference_runs": 0,
+  "review_revisions_preserved": true,
+  "issues_corrected": [
+    {
+      "issue": "Dictionary insertion order changed after sorted JSON serialization, changing planned order",
+      "resolution": "Sort variant names before deterministic seeded permutation; preserve old plan under freeze_revisions; add order-invariance regression."
+    },
+    {
+      "issue": "Legacy FrozenCorpus allowed only dev_synthetic/unit_test",
+      "resolution": "Add benchmark_frozen literal without changing validators or routing; historical measured-source hashes resolve against preserved 585d126 when checkout evolves."
+    },
+    {
+      "issue": "Torn event tail cannot safely receive another append",
+      "resolution": "Preserve raw bytes under content-addressed filename, link and replay complete prefix; seal uncertain cell, never repeat call."
+    },
+    {
+      "issue": "Ignored SQLite progress is not portable on clean clones",
+      "resolution": "Reconstruct progress from content-bound durable records/events; test no-duplicate adoption without database."
+    },
+    {
+      "issue": "Escalation decision could be double-counted as another initial path prediction",
+      "resolution": "Use the first pre-step estimate (which already includes expected escalation); retain old analysis and add regression."
+    }
+  ],
+  "focused_tests_first_attempt": {
+    "passed": 5,
+    "failed": 2
+  },
+  "focused_tests_final": {
+    "passed": 10,
+    "failed": 0
+  },
+  "scientific_development_retuning": false,
+  "actual_model_inference_during_stage6c": 0
+}

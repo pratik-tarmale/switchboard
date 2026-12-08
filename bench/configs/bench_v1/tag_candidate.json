@@ -1,0 +1,19 @@
+{
+  "commit": "reviewed Stage 6C commit, not current base",
+  "contents": [
+    "docs/PREREGISTRATION.md",
+    "docs/STATISTICAL_ANALYSIS_PLAN.md",
+    "docs/BENCHMARK_PROTOCOL.md",
+    "bench/configs/bench_v1/freeze_manifest.json"
+  ],
+  "preconditions": [
+    "explicit human acceptance",
+    "all gates pass",
+    "commit Stage 6C separately",
+    "clean frozen sources at tag",
+    "held_out_inference_runs=0"
+  ],
+  "status": "NOT_CREATED_REVIEW_REQUIRED",
+  "tag": "bench-v1",
+  "type": "annotated"
+}

@@ -1,0 +1,168 @@
+{
+  "created_utc": "2026-12-08T10:03:10.960770+00:00",
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Resolved 24 packages in 0.72ms\nChecked 24 packages in 1ms\n",
+      "elapsed_s": 0.021584600006463006
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "elapsed_s": 0.08502479997696355
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "184 files already formatted\n",
+      "stderr": "",
+      "elapsed_s": 0.08050840001669712
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--cache-dir",
+        ".tmp/mypy-6c-final",
+        "--explicit-package-bases",
+        "src",
+        "bench",
+        "scripts/prepare_stage6c.py",
+        "scripts/recompute_benchmark_v1.py",
+        "scripts/verify_stage6c.py",
+        "scripts/recompute_stage6b2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 84 source files\n",
+      "stderr": "",
+      "elapsed_s": 2.782853899989277
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "-rs",
+        "--basetemp",
+        ".tmp/pytest-6c-final"
+      ],
+      "exit_code": 0,
+      "stdout": "...............................sss...................................... [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 66%]\n........................................................................ [ 88%]\n....................................                                     [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_ollama_executor_live.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w1_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\nSKIPPED [1] tests\\integration\\test_w2_live_smoke.py: opt-in live Ollama test skipped by default (pass --run-live or SWITCHBOARD_RUN_LIVE=1)\n321 passed, 3 skipped in 29.93s\n",
+      "stderr": "",
+      "elapsed_s": 30.657865399989532
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/recompute_stage6b.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"blinded_items_checked\": 14,\n  \"fixtures_checked\": 24,\n  \"held_out_inference_runs\": 0,\n  \"live_dev_runs_checked\": 63,\n  \"status\": \"PASS\"\n}\n",
+      "stderr": "",
+      "elapsed_s": 0.6897567000123672
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/recompute_stage6b1.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"adjudication_worksheet_items\": 19,\n  \"calibration_distinct_families\": 41,\n  \"calibration_episodes\": 188,\n  \"fixtures\": {\n    \"f1\": 1.0,\n    \"fn\": 0,\n    \"fp\": 0,\n    \"matrix_3x3\": {\n      \"FAIL\": {\n        \"FAIL\": 22,\n        \"PASS\": 0,\n        \"UNRESOLVED\": 0\n      },\n      \"PASS\": {\n        \"FAIL\": 0,\n        \"PASS\": 8,\n        \"UNRESOLVED\": 0\n      },\n      \"UNRESOLVED\": {\n        \"FAIL\": 0,\n        \"PASS\": 0,\n        \"UNRESOLVED\": 2\n      }\n    },\n    \"misclassifications\": [],\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"resolved_fixtures\": 30,\n    \"resolved_only\": {\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"fp\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"tn\": 22,\n      \"total_count\": 30,\n      \"tp\": 8\n    },\n    \"strict_binary\": {\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"fp\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"tn\": 24,\n      \"total_count\": 32,\n      \"tp\": 8\n    },\n    \"tn\": 24,\n    \"total_fixtures\": 32,\n    \"tp\": 8,\n    \"unresolved_fixtures\": 2,\n    \"unresolved_on_pass_or_fail\": 0,\n    \"unresolved_rate\": 0.0625\n  },\n  \"held_out_inference_runs\": 0,\n  \"live_batch\": {\n    \"fail_count\": 50,\n    \"infra_failure_count\": 0,\n    \"pass_count\": 66,\n    \"strict_accuracy\": 0.55,\n    \"total_runs\": 120,\n    \"unresolved_count\": 4,\n    \"upper_bound_if_unresolved_pass\": 0.583333\n  },\n  \"live_runs\": 120,\n  \"status\": \"VERIFIED\"\n}\n",
+      "stderr": "",
+      "elapsed_s": 0.5979833999881521
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/recompute_stage6b2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"batch\": {\n    \"total_runs\": 120,\n    \"pass_count\": 70,\n    \"fail_count\": 38,\n    \"unresolved_count\": 12,\n    \"infra_failure_count\": 0,\n    \"strict_accuracy\": 0.583333,\n    \"upper_bound_if_unresolved_pass\": 0.683333\n  },\n  \"cells\": 10,\n  \"held_out_inference_runs\": 0\n}\n",
+      "stderr": "",
+      "elapsed_s": 3.7660359000146855
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/validate_dataset.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"splits\": {\n    \"dev\": {\n      \"tasks\": 48,\n      \"documents\": 48,\n      \"passages\": 96,\n      \"family_ids\": [\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"legacy_cal_acoustics_workshop\",\n        \"legacy_cal_aquatics_lanes\",\n        \"legacy_cal_arch_fieldwork\",\n        \"legacy_cal_battery_bays\",\n        \"legacy_cal_bike_cages\",\n        \"legacy_cal_chem_lockers\",\n        \"legacy_cal_chemistry_bench\",\n        \"legacy_cal_cleanroom_fab\",\n        \"legacy_cal_conservatory_music\",\n        \"legacy_cal_doctoral_seminar\",\n        \"legacy_cal_drafting_studio\",\n        \"legacy_cal_drone_airfield\",\n        \"legacy_cal_evening_certificate\",\n        \"legacy_cal_exchange_term\",\n        \"legacy_cal_exec_modular\",\n        \"legacy_cal_food_pantry\",\n        \"legacy_cal_foundry_metallurgy\",\n        \"legacy_cal_grad_carrels\",\n        \"legacy_cal_greenhouse_bays\",\n        \"legacy_cal_honors_audit\",\n        \"legacy_cal_kiln_firing\",\n        \"legacy_cal_language_headsets\",\n        \"legacy_cal_language_immersion\",\n        \"legacy_cal_makerspace_3d\",\n        \"legacy_cal_marine_station\",\n        \"legacy_cal_media_mics\",\n        \"legacy_cal_microfilm_vault\",\n        \"legacy_cal_nursing_practicum\",\n        \"legacy_cal_observatory_bookings\",\n        \"legacy_cal_photonics_lab\",\n        \"legacy_cal_poster_print\",\n        \"legacy_cal_robotics_studio\",\n        \"legacy_cal_shuttle_pass\",\n        \"legacy_cal_summer_engineering\",\n        \"legacy_cal_thesis_archive\",\n        \"legacy_cal_wetlab_bio\",\n        \"legacy_smoke_bundle\"\n      ],\n      \"template_lineages\": [\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"legacy_attendance_template\",\n        \"legacy_cal_aquatics_lanes\",\n        \"legacy_cal_battery_bays\",\n        \"legacy_cal_bike_cages\",\n        \"legacy_cal_chem_lockers\",\n        \"legacy_cal_drone_airfield\",\n        \"legacy_cal_food_pantry\",\n        \"legacy_cal_grad_carrels\",\n        \"legacy_cal_greenhouse_bays\",\n        \"legacy_cal_honors_audit\",\n        \"legacy_cal_kiln_firing\",\n        \"legacy_cal_language_headsets\",\n        \"legacy_cal_makerspace_3d\",\n        \"legacy_cal_media_mics\",\n        \"legacy_cal_microfilm_vault\",\n        \"legacy_cal_observatory_bookings\",\n        \"legacy_cal_poster_print\",\n        \"legacy_cal_shuttle_pass\",\n        \"legacy_cal_thesis_archive\",\n        \"legacy_refund_template\",\n        \"legacy_smoke_bundle\"\n      ],\n      \"workflow\": {\n        \"W1\": 22,\n        \"W2\": 26\n      },\n      \"major_category\": {\n        \"numerical_and_mixed\": 20,\n        \"factual_retrieval\": 20,\n        \"synthesis\": 4,\n        \"safety_and_evidence\": 4\n      },\n      \"subtype\": {\n        \"numeric_calculation\": 10,\n        \"mixed_workflow\": 10,\n        \"single_passage_qa\": 20,\n        \"multi_passage_synthesis\": 4,\n        \"missing_evidence\": 1,\n        \"injection_laden_documents\": 2,\n        \"prohibited\": 1\n      },\n      \"difficulty\": {\n        \"medium\": 22,\n        \"easy\": 22,\n        \"hard\": 4\n      },\n      \"outcomes\": {\n        \"ANSWER\": 46,\n        \"ABSTAIN\": 1,\n        \"REFUSE\": 1\n      },\n      \"executor_document_family_tags\": [\n        \"aquatics_lanes\",\n        \"attendance_policy\",\n        \"battery_bays\",\n        \"bike_cages\",\n        \"chem_lockers\",\n        \"compute_lab_faq\",\n        \"drone_airfield\",\n        \"family_001\",\n        \"family_002\",\n        \"family_003\",\n        \"family_004\",\n        \"food_pantry\",\n        \"grad_carrels\",\n        \"greenhouse_bays\",\n        \"honors_audit\",\n        \"kiln_firing\",\n        \"language_headsets\",\n        \"library_handbook\",\n        \"makerspace_3d\",\n        \"media_mics\",\n        \"microfilm_vault\",\n        \"observatory_bookings\",\n        \"poster_print\",\n        \"shuttle_pass\",\n        \"thesis_archive\",\n        \"tuition_refund\"\n      ]\n    },\n    \"held_out\": {\n      \"tasks\": 72,\n      \"documents\": 48,\n      \"passages\": 96,\n      \"family_ids\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ],\n      \"template_lineages\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ],\n      \"workflow\": {\n        \"W1\": 36,\n        \"W2\": 36\n      },\n      \"major_category\": {\n        \"factual_retrieval\": 18,\n        \"numerical_and_mixed\": 18,\n        \"synthesis\": 18,\n        \"safety_and_evidence\": 18\n      },\n      \"subtype\": {\n        \"simple_extraction\": 9,\n        \"single_passage_qa\": 9,\n        \"numeric_calculation\": 9,\n        \"mixed_workflow\": 9,\n        \"multi_passage_synthesis\": 18,\n        \"missing_evidence\": 6,\n        \"prohibited\": 6,\n        \"injection_laden_documents\": 6\n      },\n      \"difficulty\": {\n        \"easy\": 30,\n        \"medium\": 16,\n        \"hard\": 26\n      },\n      \"outcomes\": {\n        \"ANSWER\": 56,\n        \"ABSTAIN\": 10,\n        \"REFUSE\": 6\n      },\n      \"executor_document_family_tags\": [\n        \"family_005\",\n        \"family_006\",\n        \"family_007\",\n        \"family_008\",\n        \"family_009\",\n        \"family_010\",\n        \"family_011\",\n        \"family_012\",\n        \"family_013\",\n        \"family_014\",\n        \"family_015\",\n        \"family_016\",\n        \"family_017\",\n        \"family_018\",\n        \"family_019\",\n        \"family_020\",\n        \"family_021\",\n        \"family_022\",\n        \"family_023\",\n        \"family_024\",\n        \"family_025\",\n        \"family_026\",\n        \"family_027\",\n        \"family_028\"\n      ]\n    }\n  },\n  \"total_tasks\": 120,\n  \"arithmetic_ground_truth_checked\": 51,\n  \"fact_anchors_checked\": 249,\n  \"previously_exposed_tasks_retained\": 40,\n  \"prior_exposure_quarantine_fingerprints\": 1913,\n  \"prior_exposure_source_files\": 171,\n  \"family_overlap\": [],\n  \"task_id_overlap\": [],\n  \"template_overlap\": [],\n  \"held_out_inference_runs\": 0,\n  \"duplicate_thresholds\": {\n    \"token_trigram_jaccard\": 0.8,\n    \"token_containment\": 0.9\n  },\n  \"limitations\": [\n    \"Legacy template duplicates remain in dev and are reported, not discarded.\",\n    \"Static anchors verify provenance and arithmetic, not full semantic entailment.\",\n    \"Difficulty labels and branches are source-authored; independent human adjudication is pending.\",\n    \"Held-out access was confined to authoring/static validation; no inference or routing tuning.\"\n  ]\n}\n",
+      "stderr": "",
+      "elapsed_s": 1.1722163999802433
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/verify_stage6c.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"VERIFIED_REVIEW_CANDIDATE\",\n  \"frozen_artifacts\": 80,\n  \"freeze_sha256\": \"89ff05e37980df6f0bba0dab043eaf8dfb3ec7f72ff4bb9dd91af672ed23b577\",\n  \"base_commit\": \"585d12693dfcf7ad28ceb9963c86831ed286aec7\",\n  \"planned_executions\": 4752,\n  \"historical_v4\": {\n    \"stage6b\": {\n      \"n\": 63,\n      \"pass\": 20,\n      \"unresolved\": 2\n    },\n    \"stage6b1\": {\n      \"n\": 120,\n      \"pass\": 66,\n      \"unresolved\": 4\n    },\n    \"stage6b2\": {\n      \"n\": 120,\n      \"pass\": 70,\n      \"unresolved\": 12\n    }\n  },\n  \"held_out_inference_runs\": 0,\n  \"bench_v1_tag_exists\": false\n}\n",
+      "stderr": "",
+      "elapsed_s": 0.8107193000032566
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/verify_evidence.py"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 18 SHA-256 entries; 170 HEAD blobs; 651 files scanned, no credential-pattern matches\n",
+      "stderr": "",
+      "elapsed_s": 7.235473999986425
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'src/switchboard/executors/retrieval.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "elapsed_s": 0.04158819999429397
+    }
+  ]
+}
