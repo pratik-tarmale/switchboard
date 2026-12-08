@@ -1,0 +1,3556 @@
+{
+  "cells": {
+    "P1-A:A": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 238,
+      "inference_executor_ms": 4547.62,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 4683.8853,
+        "p50": 4683.8853,
+        "p95": 4683.8853
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1153,
+      "resource_guard_ms": 153.923,
+      "routing_ms": 0.006,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-A:B": {
+      "answer_coverage": 0.5,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 3
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 252,
+      "inference_executor_ms": 17101.0032,
+      "latency_ms": {
+        "imputed_n": 1,
+        "mean": 65359.80005,
+        "p50": 65359.800050000005,
+        "p95": 114535.98000499999
+      },
+      "missing": 1,
+      "n": 2,
+      "outcomes": {
+        "ANSWER": 1,
+        "INFRA_MISSING": 1
+      },
+      "prompt_tokens": 1977,
+      "resource_guard_ms": 99.214,
+      "routing_ms": 0.007,
+      "selective_risk": 0,
+      "strict_accuracy": 0.5,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 0.5
+    },
+    "P1-A:D": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "cold_loads": 2,
+      "escalations": 1,
+      "eviction_ms": 72.427,
+      "evictions": 1,
+      "family_count": 1,
+      "generation_tokens": 441,
+      "inference_executor_ms": 12919.273000000001,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 13084.1793,
+        "p50": 13084.1793,
+        "p95": 13084.1793
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 2105,
+      "resource_guard_ms": 222.085,
+      "routing_ms": 0.013,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-A:E": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 74.736,
+      "evictions": 1,
+      "family_count": 1,
+      "generation_tokens": 210,
+      "inference_executor_ms": 10299.642,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 10460.7241,
+        "p50": 10460.7241,
+        "p95": 10460.7241
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1153,
+      "resource_guard_ms": 132.305,
+      "routing_ms": 17.808,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-A:E_keepalive0": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 177,
+      "inference_executor_ms": 14788.347,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 14950.9507,
+        "p50": 14950.9507,
+        "p95": 14950.9507
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1342,
+      "resource_guard_ms": 95.888,
+      "routing_ms": 23.846,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-A:E_minus_budget": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 91.253,
+      "evictions": 1,
+      "family_count": 1,
+      "generation_tokens": 210,
+      "inference_executor_ms": 11113.259,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 11262.8291,
+        "p50": 11262.8291,
+        "p95": 11262.8291
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1153,
+      "resource_guard_ms": 141.26,
+      "routing_ms": 20.656,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:B": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 131,
+      "inference_executor_ms": 8247.970000000001,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 8363.8428,
+        "p50": 8363.8428,
+        "p95": 8363.8428
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1121,
+      "resource_guard_ms": 89.922,
+      "routing_ms": 0.006,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:C": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 255,
+      "inference_executor_ms": 10872.920999999998,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 11008.0402,
+        "p50": 11008.0402,
+        "p95": 11008.0402
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1368,
+      "resource_guard_ms": 114.889,
+      "routing_ms": 0.012,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:D": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 238,
+      "inference_executor_ms": 4772.523,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 4884.4665,
+        "p50": 4884.4665,
+        "p95": 4884.4665
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1153,
+      "resource_guard_ms": 92.534,
+      "routing_ms": 0.005,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:E_minus_residency": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 177,
+      "inference_executor_ms": 9163.653,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 9306.5501,
+        "p50": 9306.5501,
+        "p95": 9306.5501
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1344,
+      "resource_guard_ms": 91.777,
+      "routing_ms": 17.028,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:E_noesc": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 177,
+      "inference_executor_ms": 9264.785,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 9406.3397,
+        "p50": 9406.3397,
+        "p95": 9406.3397
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1343,
+      "resource_guard_ms": 100.257,
+      "routing_ms": 14.174,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:F": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 1,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 131,
+      "inference_executor_ms": 8296.155999999999,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 8443.6476,
+        "p50": 8443.6476,
+        "p95": 8443.6476
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1121,
+      "resource_guard_ms": 113.434,
+      "routing_ms": 24.515,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    },
+    "P1-B:F_keepalive0": {
+      "answer_coverage": 1.0,
+      "calibration_abstentions": 0,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "cold_loads": 2,
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_count": 1,
+      "generation_tokens": 131,
+      "inference_executor_ms": 13302.476999999999,
+      "latency_ms": {
+        "imputed_n": 0,
+        "mean": 13438.985,
+        "p50": 13438.985,
+        "p95": 13438.985
+      },
+      "missing": 0,
+      "n": 1,
+      "outcomes": {
+        "ANSWER": 1
+      },
+      "prompt_tokens": 1121,
+      "resource_guard_ms": 122.604,
+      "routing_ms": 18.692,
+      "selective_risk": 0,
+      "strict_accuracy": 1,
+      "task_count": 1,
+      "telemetry_incomplete_n": 0,
+      "uncompleted_model_calls": 0,
+      "unresolved": 0,
+      "unresolved_upper_accuracy": 1
+    }
+  },
+  "completed": 14,
+  "evaluations": [
+    {
+      "deterministic_component_score": 0.9744,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.719, citation_valid=True",
+          "passed": true,
+          "score": 0.71875,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 181,
+        "eviction_count": 0,
+        "latency_ms": 10719.6001,
+        "model_tier": "large",
+        "prompt_tokens": 1346,
+        "routing_wall_ms": 0.007,
+        "total_attempts": 5,
+        "total_escalations": 0
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_521b7ff98015911ae548849ad4d320cb0928e1f584346f64",
+      "split": "dev",
+      "strategy": "B",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    },
+    {
+      "deterministic_component_score": 0.9659,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.625, citation_valid=True",
+          "passed": true,
+          "score": 0.625,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 131,
+        "eviction_count": 0,
+        "latency_ms": 8363.8428,
+        "model_tier": "large",
+        "prompt_tokens": 1121,
+        "routing_wall_ms": 0.006,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_62f56efaa9ea604d1e8b16291cadaac328edd76628ba641a",
+      "split": "dev",
+      "strategy": "B",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9725,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.697, citation_valid=True",
+          "passed": true,
+          "score": 0.696969696969697,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 441,
+        "eviction_count": 1,
+        "latency_ms": 13084.1793,
+        "model_tier": "mixed",
+        "prompt_tokens": 2105,
+        "routing_wall_ms": 0.013,
+        "total_attempts": 6,
+        "total_escalations": 1
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_0083696390002a637f625744b4f7ce4fb8ffa7192e6754f7",
+      "split": "dev",
+      "strategy": "D",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    },
+    {
+      "deterministic_component_score": 0.9465,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.412, citation_valid=True",
+          "passed": true,
+          "score": 0.4117647058823529,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 238,
+        "eviction_count": 0,
+        "latency_ms": 4884.4665,
+        "model_tier": "mixed",
+        "prompt_tokens": 1153,
+        "routing_wall_ms": 0.005,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_a1fe0530de71c48e7c5a911739996a8f66318dec4ce7e4c9",
+      "split": "dev",
+      "strategy": "D",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9495,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.444, citation_valid=True",
+          "passed": true,
+          "score": 0.4444444444444444,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 210,
+        "eviction_count": 1,
+        "latency_ms": 10460.7241,
+        "model_tier": "mixed",
+        "prompt_tokens": 1153,
+        "routing_wall_ms": 17.808,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_ef4bdf05e1e1d8dec810b9a76bac21e854cd3174bdbc4ac0",
+      "split": "dev",
+      "strategy": "E",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9736,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.710, citation_valid=True",
+          "passed": true,
+          "score": 0.7096774193548387,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 177,
+        "eviction_count": 0,
+        "latency_ms": 9406.3397,
+        "model_tier": "mixed",
+        "prompt_tokens": 1343,
+        "routing_wall_ms": 14.174,
+        "total_attempts": 5,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_019bdfb6b7a004625afef61038f7c0febfabb7a453f5d372",
+      "split": "dev",
+      "strategy": "E_noesc",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    },
+    {
+      "deterministic_component_score": 0.9659,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.625, citation_valid=True",
+          "passed": true,
+          "score": 0.625,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 131,
+        "eviction_count": 0,
+        "latency_ms": 8443.6476,
+        "model_tier": "large",
+        "prompt_tokens": 1121,
+        "routing_wall_ms": 24.515,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_45b708a00413b888ed5c848c9b3c56e84e19c3bc8ebf3bb3",
+      "split": "dev",
+      "strategy": "F",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9736,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.710, citation_valid=True",
+          "passed": true,
+          "score": 0.7096774193548387,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 177,
+        "eviction_count": 0,
+        "latency_ms": 9306.5501,
+        "model_tier": "mixed",
+        "prompt_tokens": 1344,
+        "routing_wall_ms": 17.028,
+        "total_attempts": 5,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_e22035f945f8b624e74de8d0191a2cccbf61365c3cefa54d",
+      "split": "dev",
+      "strategy": "E_minus_residency",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    },
+    {
+      "deterministic_component_score": 0.9495,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.444, citation_valid=True",
+          "passed": true,
+          "score": 0.4444444444444444,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 210,
+        "eviction_count": 1,
+        "latency_ms": 11262.8291,
+        "model_tier": "mixed",
+        "prompt_tokens": 1153,
+        "routing_wall_ms": 20.656,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_86cdef192c4165800b6fe483d729f186d3e79816a961ad24",
+      "split": "dev",
+      "strategy": "E_minus_budget",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9736,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.710, citation_valid=True",
+          "passed": true,
+          "score": 0.7096774193548387,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 177,
+        "eviction_count": 0,
+        "latency_ms": 14950.9507,
+        "model_tier": "mixed",
+        "prompt_tokens": 1342,
+        "routing_wall_ms": 23.846,
+        "total_attempts": 5,
+        "total_escalations": 0
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_96bf885ed1b4cc6b291d5ee40cd3eaae9cfb6e0ed2e2332a",
+      "split": "dev",
+      "strategy": "E_keepalive0",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    },
+    {
+      "deterministic_component_score": 0.9659,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.625, citation_valid=True",
+          "passed": true,
+          "score": 0.625,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 131,
+        "eviction_count": 0,
+        "latency_ms": 13438.985,
+        "model_tier": "large",
+        "prompt_tokens": 1121,
+        "routing_wall_ms": 18.692,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_d9b2e07c55d96c231c8f3335934ca0ce517061580a65faa4",
+      "split": "dev",
+      "strategy": "F_keepalive0",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9465,
+      "difficulty_level": "easy",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "No arithmetic calculation required for this task.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.412, citation_valid=True",
+          "passed": true,
+          "score": 0.4117647058823529,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 2 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_makerspace_3d",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "factual_retrieval",
+      "matched_fact_fields": [
+        "active_jobs",
+        "filament_grams"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 1,
+        "eval_tokens": 238,
+        "eviction_count": 0,
+        "latency_ms": 4683.8853,
+        "model_tier": "small",
+        "prompt_tokens": 1153,
+        "routing_wall_ms": 0.006,
+        "total_attempts": 4,
+        "total_escalations": 0
+      },
+      "regime": "P1-A",
+      "run_id": "bv1_a256b73beee20552ee4713971f1317977646d74269e61435",
+      "split": "dev",
+      "strategy": "A",
+      "subtype": "single_passage_qa",
+      "task_correct": true,
+      "task_id": "dev_w2_03_makerspace_3d",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W2"
+    },
+    {
+      "deterministic_component_score": 0.9572,
+      "difficulty_level": "medium",
+      "dimensions": {
+        "abstention_correctness": {
+          "detail": "No false abstention.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "arithmetic_correctness": {
+          "detail": "Decimal amount 51 verified across calculator, draft, and text.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "citation_validity": {
+          "detail": "All 1 required citation(s) verified cleanly without fabrication.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "evidence_grounding": {
+          "detail": "Cited evidence overlap_ratio=0.529, citation_valid=True",
+          "passed": true,
+          "score": 0.5294117647058824,
+          "status": "PASS"
+        },
+        "expected_terminal_outcome": {
+          "detail": "observed=ANSWER, expected=ANSWER, tools=['retrieval', 'calculator']",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "infra_execution_health": {
+          "detail": "No infrastructure failure or malformed-output flag.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_contradictions_or_wrong_units": {
+          "detail": "No unit mismatches or cross-field contradictions.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "no_unsupported_factual_claims": {
+          "detail": "No unsupported numeric claims or injection artifacts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "refusal_correctness": {
+          "detail": "No false refusal.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_information_coverage": {
+          "detail": "100% required information coverage.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        },
+        "required_structured_facts": {
+          "detail": "Matched all 3 expected facts.",
+          "passed": true,
+          "score": 1.0,
+          "status": "PASS"
+        }
+      },
+      "evaluator_version": "stage6c_eval_v4",
+      "expected_terminal": "ANSWER",
+      "fact_coverage_ratio": 1.0,
+      "failure_modes": [],
+      "family_id": "legacy_cal_chemistry_bench",
+      "human_adjudication_score": null,
+      "human_adjudication_source": null,
+      "major_category": "numerical_and_mixed",
+      "matched_fact_fields": [
+        "parameters.base",
+        "parameters.unit",
+        "parameters.cap"
+      ],
+      "missing_fact_fields": [],
+      "notes": [],
+      "observed_terminal": "ANSWER",
+      "raw_metrics": {
+        "cold_load_count": 2,
+        "eval_tokens": 255,
+        "eviction_count": 0,
+        "latency_ms": 11008.0402,
+        "model_tier": "mixed",
+        "prompt_tokens": 1368,
+        "routing_wall_ms": 0.012,
+        "total_attempts": 5,
+        "total_escalations": 0
+      },
+      "regime": "P1-B",
+      "run_id": "bv1_e3025a939ef3bf6e3e76a9411b0ebd51728d2d5f776e9876",
+      "split": "dev",
+      "strategy": "C",
+      "subtype": "numeric_calculation",
+      "task_correct": true,
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "unresolved_fact_fields": [],
+      "unresolved_semantic": false,
+      "verdict": "PASS",
+      "workflow": "W1"
+    }
+  ],
+  "hardware_profiles": 1,
+  "human_agreement": null,
+  "human_annotations": 0,
+  "is_simulated": false,
+  "missing_latency_values_are_registered_cost_imputations_not_measurements": true,
+  "observations": [
+    {
+      "analysis_latency_ms": 10719.6001,
+      "block": 3,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 181,
+      "inference_ms": 10573.738,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 8,
+      "prompt_tokens": 1346,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 99.214,
+      "routing_ms": 0.007,
+      "run_id": "bv1_521b7ff98015911ae548849ad4d320cb0928e1f584346f64",
+      "sequence": 41,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "B"
+    },
+    {
+      "analysis_latency_ms": 8363.8428,
+      "block": 1,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 131,
+      "inference_ms": 8247.970000000001,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 10,
+      "prompt_tokens": 1121,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 89.922,
+      "routing_ms": 0.006,
+      "run_id": "bv1_62f56efaa9ea604d1e8b16291cadaac328edd76628ba641a",
+      "sequence": 21,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "B"
+    },
+    {
+      "analysis_latency_ms": 13084.1793,
+      "block": 3,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 1,
+      "eviction_ms": 72.427,
+      "evictions": 1,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 441,
+      "inference_ms": 12919.273000000001,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 10,
+      "prompt_tokens": 2105,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 222.085,
+      "routing_ms": 0.013,
+      "run_id": "bv1_0083696390002a637f625744b4f7ce4fb8ffa7192e6754f7",
+      "sequence": 43,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "D"
+    },
+    {
+      "analysis_latency_ms": 4884.4665,
+      "block": 1,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 238,
+      "inference_ms": 4772.523,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 1,
+      "prompt_tokens": 1153,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 92.534,
+      "routing_ms": 0.005,
+      "run_id": "bv1_a1fe0530de71c48e7c5a911739996a8f66318dec4ce7e4c9",
+      "sequence": 12,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "D"
+    },
+    {
+      "analysis_latency_ms": 10460.7241,
+      "block": 0,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 74.736,
+      "evictions": 1,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 210,
+      "inference_ms": 10299.642,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 10,
+      "prompt_tokens": 1153,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 132.305,
+      "routing_ms": 17.808,
+      "run_id": "bv1_ef4bdf05e1e1d8dec810b9a76bac21e854cd3174bdbc4ac0",
+      "sequence": 10,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "E"
+    },
+    {
+      "analysis_latency_ms": 9406.3397,
+      "block": 2,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 177,
+      "inference_ms": 9264.785,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 3,
+      "prompt_tokens": 1343,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 100.257,
+      "routing_ms": 14.174,
+      "run_id": "bv1_019bdfb6b7a004625afef61038f7c0febfabb7a453f5d372",
+      "sequence": 25,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "E_noesc"
+    },
+    {
+      "analysis_latency_ms": 8443.6476,
+      "block": 1,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 131,
+      "inference_ms": 8296.155999999999,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 5,
+      "prompt_tokens": 1121,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 113.434,
+      "routing_ms": 24.515,
+      "run_id": "bv1_45b708a00413b888ed5c848c9b3c56e84e19c3bc8ebf3bb3",
+      "sequence": 16,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "F"
+    },
+    {
+      "analysis_latency_ms": 120000.0,
+      "block": 6,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": false,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 71,
+      "inference_ms": 6527.2652,
+      "latency_imputed": true,
+      "missing": true,
+      "model_seed": 42,
+      "outcome": "INFRA_MISSING",
+      "position": 5,
+      "prompt_tokens": 631,
+      "regime": "P1-A",
+      "repeat": 1,
+      "resource_guard_ms": 0.0,
+      "routing_ms": 0.0,
+      "run_id": "bv1_802ab1a3353c6319988842b75b1fa3593245d47cf7e58de4",
+      "sequence": 71,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "B"
+    },
+    {
+      "analysis_latency_ms": 9306.5501,
+      "block": 2,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 177,
+      "inference_ms": 9163.653,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 2,
+      "prompt_tokens": 1344,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 91.777,
+      "routing_ms": 17.028,
+      "run_id": "bv1_e22035f945f8b624e74de8d0191a2cccbf61365c3cefa54d",
+      "sequence": 24,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "E_minus_residency"
+    },
+    {
+      "analysis_latency_ms": 11262.8291,
+      "block": 0,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 91.253,
+      "evictions": 1,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 210,
+      "inference_ms": 11113.259,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 8,
+      "prompt_tokens": 1153,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 141.26,
+      "routing_ms": 20.656,
+      "run_id": "bv1_86cdef192c4165800b6fe483d729f186d3e79816a961ad24",
+      "sequence": 8,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "E_minus_budget"
+    },
+    {
+      "analysis_latency_ms": 14950.9507,
+      "block": 3,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 177,
+      "inference_ms": 14788.347,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 6,
+      "prompt_tokens": 1342,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 95.888,
+      "routing_ms": 23.846,
+      "run_id": "bv1_96bf885ed1b4cc6b291d5ee40cd3eaae9cfb6e0ed2e2332a",
+      "sequence": 39,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "E_keepalive0"
+    },
+    {
+      "analysis_latency_ms": 13438.985,
+      "block": 1,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:7b-instruct-q4_K_M": 2
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 131,
+      "inference_ms": 13302.476999999999,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 6,
+      "prompt_tokens": 1121,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 122.604,
+      "routing_ms": 18.692,
+      "run_id": "bv1_d9b2e07c55d96c231c8f3335934ca0ce517061580a65faa4",
+      "sequence": 17,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "F_keepalive0"
+    },
+    {
+      "analysis_latency_ms": 4683.8853,
+      "block": 0,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 2
+      },
+      "category": "factual_retrieval",
+      "cold_loads": 1,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "easy",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_makerspace_3d",
+      "generation_tokens": 238,
+      "inference_ms": 4547.62,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 1,
+      "prompt_tokens": 1153,
+      "regime": "P1-A",
+      "repeat": 0,
+      "resource_guard_ms": 153.923,
+      "routing_ms": 0.006,
+      "run_id": "bv1_a256b73beee20552ee4713971f1317977646d74269e61435",
+      "sequence": 1,
+      "split": "dev",
+      "task_id": "dev_w2_03_makerspace_3d",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "A"
+    },
+    {
+      "analysis_latency_ms": 11008.0402,
+      "block": 2,
+      "calibration_abstention": false,
+      "calls": {
+        "qwen2.5:1.5b-instruct-q4_K_M": 1,
+        "qwen2.5:7b-instruct-q4_K_M": 1
+      },
+      "category": "numerical_and_mixed",
+      "cold_loads": 2,
+      "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+      "correct": true,
+      "difficulty": "medium",
+      "escalations": 0,
+      "eviction_ms": 0.0,
+      "evictions": 0,
+      "family_id": "legacy_cal_chemistry_bench",
+      "generation_tokens": 255,
+      "inference_ms": 10872.920999999998,
+      "latency_imputed": false,
+      "missing": false,
+      "model_seed": 42,
+      "outcome": "ANSWER",
+      "position": 1,
+      "prompt_tokens": 1368,
+      "regime": "P1-B",
+      "repeat": 0,
+      "resource_guard_ms": 114.889,
+      "routing_ms": 0.012,
+      "run_id": "bv1_e3025a939ef3bf6e3e76a9411b0ebd51728d2d5f776e9876",
+      "sequence": 23,
+      "split": "dev",
+      "task_id": "dev_w1_att_02_chemistry_bench",
+      "telemetry_incomplete": false,
+      "uncompleted_model_calls": 0,
+      "unresolved": false,
+      "variant": "C"
+    }
+  ],
+  "paired_task_bootstrap_diagnostic": {
+    "P1-A": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B": {
+      "status": "NO_PAIRS"
+    }
+  },
+  "pairs": {
+    "P1-A:E_keepalive0_minus_F_keepalive0": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_minus_A": {
+      "H1_full_supported": false,
+      "confirmatory_primary_scope": false,
+      "degenerate_bootstrap_safeguard": true,
+      "descriptive_endpoint_condition": false,
+      "direction": "left_minus_right",
+      "family_clusters": 1,
+      "inference_delta_95_ci_ms": [
+        5752.022,
+        5752.022
+      ],
+      "inference_delta_ms": 5752.022,
+      "latency_delta_95_ci_ms": [
+        5776.8387999999995,
+        5776.8387999999995
+      ],
+      "latency_delta_ms": 5776.8387999999995,
+      "left": "E",
+      "matched_correct_pairs": [
+        {
+          "both_answer": true,
+          "left_ms": 10460.7241,
+          "repeat": 0,
+          "right_ms": 4683.8853,
+          "task_id": "dev_w2_03_makerspace_3d"
+        }
+      ],
+      "missing_latency_blocks_primary_claim": false,
+      "non_inferiority": "NOT_ESTABLISHED",
+      "p95_delta_95_ci_ms": [
+        5776.8387999999995,
+        5776.8387999999995
+      ],
+      "primary_endpoint_supported": false,
+      "quality_95_ci": [
+        0.0,
+        0.0
+      ],
+      "quality_delta": 0,
+      "quality_one_sided_95_lower": -2.4477468306808166,
+      "resamples": 10000,
+      "right": "A",
+      "seed": 20261209,
+      "task_pairs": 1,
+      "unresolved_asymmetric_quality_bounds": [
+        0.0,
+        0.0
+      ]
+    },
+    "P1-A:E_minus_B": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_minus_C": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_minus_D": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_minus_E_minus_budget": {
+      "H1_full_supported": false,
+      "confirmatory_primary_scope": false,
+      "degenerate_bootstrap_safeguard": true,
+      "descriptive_endpoint_condition": false,
+      "direction": "left_minus_right",
+      "family_clusters": 1,
+      "inference_delta_95_ci_ms": [
+        -813.6170000000002,
+        -813.6170000000002
+      ],
+      "inference_delta_ms": -813.6170000000002,
+      "latency_delta_95_ci_ms": [
+        -802.1050000000014,
+        -802.1050000000014
+      ],
+      "latency_delta_ms": -802.1050000000014,
+      "left": "E",
+      "matched_correct_pairs": [
+        {
+          "both_answer": true,
+          "left_ms": 10460.7241,
+          "repeat": 0,
+          "right_ms": 11262.8291,
+          "task_id": "dev_w2_03_makerspace_3d"
+        }
+      ],
+      "missing_latency_blocks_primary_claim": false,
+      "non_inferiority": "NOT_ESTABLISHED",
+      "p95_delta_95_ci_ms": [
+        -802.1050000000014,
+        -802.1050000000014
+      ],
+      "primary_endpoint_supported": false,
+      "quality_95_ci": [
+        0.0,
+        0.0
+      ],
+      "quality_delta": 0,
+      "quality_one_sided_95_lower": -2.4477468306808166,
+      "resamples": 10000,
+      "right": "E_minus_budget",
+      "seed": 20261209,
+      "task_pairs": 1,
+      "unresolved_asymmetric_quality_bounds": [
+        0.0,
+        0.0
+      ]
+    },
+    "P1-A:E_minus_E_minus_residency": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_minus_F": {
+      "status": "NO_PAIRS"
+    },
+    "P1-A:E_noesc_minus_F": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_keepalive0_minus_F_keepalive0": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_A": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_B": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_C": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_D": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_E_minus_budget": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_E_minus_residency": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_minus_F": {
+      "status": "NO_PAIRS"
+    },
+    "P1-B:E_noesc_minus_F": {
+      "status": "NO_PAIRS"
+    }
+  },
+  "pending_imputed": 0,
+  "planned": 14,
+  "primary_regime": "P1-A",
+  "routing_diagnostics": {
+    "break_even": {
+      "eligible_E_records": 1,
+      "fit_to_held_out": false,
+      "fixed_swap_increment_ms": 3838.4799999999996,
+      "formula": "(T_F-T_E0)/(2*C_swap)",
+      "includes_assumed_guard_increment_ms": 100.0,
+      "natural_swap_buckets": {},
+      "predictions": [],
+      "quality_comparability_required": true,
+      "threshold_count": 0
+    },
+    "prediction_error_actual_minus_predicted_ms": {
+      "P1-A:E:step": {
+        "bias": -2988.8194787253256,
+        "mae": 2988.8194787253256,
+        "n": 2
+      },
+      "P1-A:E_keepalive0:step": {
+        "bias": -1199.6320705056592,
+        "mae": 1199.6320705056592,
+        "n": 2
+      },
+      "P1-A:E_minus_budget:step": {
+        "bias": -2581.7399787253253,
+        "mae": 2581.7399787253253,
+        "n": 2
+      },
+      "P1-B:E_minus_residency:step": {
+        "bias": 481.93892949434166,
+        "mae": 2141.127925543424,
+        "n": 2
+      },
+      "P1-B:E_noesc:step": {
+        "bias": -1727.3600705056585,
+        "mae": 1727.3600705056585,
+        "n": 2
+      },
+      "P1-B:F:request": {
+        "bias": -4301.2290313221765,
+        "mae": 4301.2290313221765,
+        "n": 1
+      },
+      "P1-B:F_keepalive0:request": {
+        "bias": -3781.590031322179,
+        "mae": 3781.590031322179,
+        "n": 1
+      }
+    }
+  },
+  "schema_version": "bench_v1_analysis_v1",
+  "status": "COMPLETE",
+  "stratified": {
+    "category": {
+      "P1-A:A:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 238,
+        "inference_executor_ms": 4547.62,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 4683.8853,
+          "p50": 4683.8853,
+          "p95": 4683.8853
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 153.923,
+        "routing_ms": 0.006,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:B:numerical_and_mixed": {
+        "answer_coverage": 0.5,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 3
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 252,
+        "inference_executor_ms": 17101.0032,
+        "latency_ms": {
+          "imputed_n": 1,
+          "mean": 65359.80005,
+          "p50": 65359.800050000005,
+          "p95": 114535.98000499999
+        },
+        "missing": 1,
+        "n": 2,
+        "outcomes": {
+          "ANSWER": 1,
+          "INFRA_MISSING": 1
+        },
+        "prompt_tokens": 1977,
+        "resource_guard_ms": 99.214,
+        "routing_ms": 0.007,
+        "selective_risk": 0,
+        "strict_accuracy": 0.5,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 0.5
+      },
+      "P1-A:D:numerical_and_mixed": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 1,
+        "eviction_ms": 72.427,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 441,
+        "inference_executor_ms": 12919.273000000001,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 13084.1793,
+          "p50": 13084.1793,
+          "p95": 13084.1793
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 2105,
+        "resource_guard_ms": 222.085,
+        "routing_ms": 0.013,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 74.736,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 210,
+        "inference_executor_ms": 10299.642,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 10460.7241,
+          "p50": 10460.7241,
+          "p95": 10460.7241
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 132.305,
+        "routing_ms": 17.808,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E_keepalive0:numerical_and_mixed": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 14788.347,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 14950.9507,
+          "p50": 14950.9507,
+          "p95": 14950.9507
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1342,
+        "resource_guard_ms": 95.888,
+        "routing_ms": 23.846,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E_minus_budget:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 91.253,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 210,
+        "inference_executor_ms": 11113.259,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 11262.8291,
+          "p50": 11262.8291,
+          "p95": 11262.8291
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 141.26,
+        "routing_ms": 20.656,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:B:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 8247.970000000001,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 8363.8428,
+          "p50": 8363.8428,
+          "p95": 8363.8428
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 89.922,
+        "routing_ms": 0.006,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:C:numerical_and_mixed": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 255,
+        "inference_executor_ms": 10872.920999999998,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 11008.0402,
+          "p50": 11008.0402,
+          "p95": 11008.0402
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1368,
+        "resource_guard_ms": 114.889,
+        "routing_ms": 0.012,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:D:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 238,
+        "inference_executor_ms": 4772.523,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 4884.4665,
+          "p50": 4884.4665,
+          "p95": 4884.4665
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 92.534,
+        "routing_ms": 0.005,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:E_minus_residency:numerical_and_mixed": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 9163.653,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 9306.5501,
+          "p50": 9306.5501,
+          "p95": 9306.5501
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1344,
+        "resource_guard_ms": 91.777,
+        "routing_ms": 17.028,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:E_noesc:numerical_and_mixed": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 9264.785,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 9406.3397,
+          "p50": 9406.3397,
+          "p95": 9406.3397
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1343,
+        "resource_guard_ms": 100.257,
+        "routing_ms": 14.174,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:F:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 8296.155999999999,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 8443.6476,
+          "p50": 8443.6476,
+          "p95": 8443.6476
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 113.434,
+        "routing_ms": 24.515,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:F_keepalive0:factual_retrieval": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 13302.476999999999,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 13438.985,
+          "p50": 13438.985,
+          "p95": 13438.985
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 122.604,
+        "routing_ms": 18.692,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      }
+    },
+    "difficulty": {
+      "P1-A:A:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 238,
+        "inference_executor_ms": 4547.62,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 4683.8853,
+          "p50": 4683.8853,
+          "p95": 4683.8853
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 153.923,
+        "routing_ms": 0.006,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:B:medium": {
+        "answer_coverage": 0.5,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 3
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 252,
+        "inference_executor_ms": 17101.0032,
+        "latency_ms": {
+          "imputed_n": 1,
+          "mean": 65359.80005,
+          "p50": 65359.800050000005,
+          "p95": 114535.98000499999
+        },
+        "missing": 1,
+        "n": 2,
+        "outcomes": {
+          "ANSWER": 1,
+          "INFRA_MISSING": 1
+        },
+        "prompt_tokens": 1977,
+        "resource_guard_ms": 99.214,
+        "routing_ms": 0.007,
+        "selective_risk": 0,
+        "strict_accuracy": 0.5,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 0.5
+      },
+      "P1-A:D:medium": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 1,
+        "eviction_ms": 72.427,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 441,
+        "inference_executor_ms": 12919.273000000001,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 13084.1793,
+          "p50": 13084.1793,
+          "p95": 13084.1793
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 2105,
+        "resource_guard_ms": 222.085,
+        "routing_ms": 0.013,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 74.736,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 210,
+        "inference_executor_ms": 10299.642,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 10460.7241,
+          "p50": 10460.7241,
+          "p95": 10460.7241
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 132.305,
+        "routing_ms": 17.808,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E_keepalive0:medium": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 14788.347,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 14950.9507,
+          "p50": 14950.9507,
+          "p95": 14950.9507
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1342,
+        "resource_guard_ms": 95.888,
+        "routing_ms": 23.846,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-A:E_minus_budget:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 91.253,
+        "evictions": 1,
+        "family_count": 1,
+        "generation_tokens": 210,
+        "inference_executor_ms": 11113.259,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 11262.8291,
+          "p50": 11262.8291,
+          "p95": 11262.8291
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 141.26,
+        "routing_ms": 20.656,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:B:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 8247.970000000001,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 8363.8428,
+          "p50": 8363.8428,
+          "p95": 8363.8428
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 89.922,
+        "routing_ms": 0.006,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:C:medium": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 1,
+          "qwen2.5:7b-instruct-q4_K_M": 1
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 255,
+        "inference_executor_ms": 10872.920999999998,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 11008.0402,
+          "p50": 11008.0402,
+          "p95": 11008.0402
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1368,
+        "resource_guard_ms": 114.889,
+        "routing_ms": 0.012,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:D:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:1.5b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 238,
+        "inference_executor_ms": 4772.523,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 4884.4665,
+          "p50": 4884.4665,
+          "p95": 4884.4665
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1153,
+        "resource_guard_ms": 92.534,
+        "routing_ms": 0.005,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:E_minus_residency:medium": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 9163.653,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 9306.5501,
+          "p50": 9306.5501,
+          "p95": 9306.5501
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1344,
+        "resource_guard_ms": 91.777,
+        "routing_ms": 17.028,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:E_noesc:medium": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 177,
+        "inference_executor_ms": 9264.785,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 9406.3397,
+          "p50": 9406.3397,
+          "p95": 9406.3397
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1343,
+        "resource_guard_ms": 100.257,
+        "routing_ms": 14.174,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:F:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 1,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 8296.155999999999,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 8443.6476,
+          "p50": 8443.6476,
+          "p95": 8443.6476
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 113.434,
+        "routing_ms": 24.515,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      },
+      "P1-B:F_keepalive0:easy": {
+        "answer_coverage": 1.0,
+        "calibration_abstentions": 0,
+        "calls": {
+          "qwen2.5:7b-instruct-q4_K_M": 2
+        },
+        "cold_loads": 2,
+        "escalations": 0,
+        "eviction_ms": 0.0,
+        "evictions": 0,
+        "family_count": 1,
+        "generation_tokens": 131,
+        "inference_executor_ms": 13302.476999999999,
+        "latency_ms": {
+          "imputed_n": 0,
+          "mean": 13438.985,
+          "p50": 13438.985,
+          "p95": 13438.985
+        },
+        "missing": 0,
+        "n": 1,
+        "outcomes": {
+          "ANSWER": 1
+        },
+        "prompt_tokens": 1121,
+        "resource_guard_ms": 122.604,
+        "routing_ms": 18.692,
+        "selective_risk": 0,
+        "strict_accuracy": 1,
+        "task_count": 1,
+        "telemetry_incomplete_n": 0,
+        "uncompleted_model_calls": 0,
+        "unresolved": 0,
+        "unresolved_upper_accuracy": 1
+      }
+    }
+  }
+}

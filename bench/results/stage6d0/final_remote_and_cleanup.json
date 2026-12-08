@@ -1,0 +1,13 @@
+{
+    "experiment_process_inventory":  {
+                                         "Name":  "ollama.exe",
+                                         "ProcessId":  13800
+                                     },
+    "ollama_ps":  {
+                      "models":  [
+
+                                 ]
+                  },
+    "captured_utc":  "2026-12-08T10:45:10.0846205Z",
+    "remote_master":  "d39a71d599fb5850574d0319585f1d0996d6d9b0\trefs/heads/master"
+}

@@ -1,0 +1,13 @@
+{
+  "proposed_bench_v1_commit": "d39a71d599fb5850574d0319585f1d0996d6d9b0",
+  "held_out_inference_runs": 0,
+  "bench_v1_tag_created": false,
+  "stage6d0_uncommitted": true,
+  "runtime_helpers_sha256": {
+    "scripts/run_stage6d0_preflight.py": "34cbf6ce5a03b58e5b17f70fc37dab36994bcd829fa8dfebbc73934b693f0620",
+    "scripts/recompute_stage6d0.py": "82aa586a69d4e81201d632c7f9dbfaf577e2618e7054ad47b87346af19b6814b"
+  },
+  "final_independent_analysis_sha256": "f4bb147c04fb5bbc72734d032700738f30ecb402909b30a88a98ff351c1fa470",
+  "final_measurements_sha256": "149b0ea34b590ef16838f2a8f8a1f4a0ec85df58ffa8c48c3cf0bacf12d0ab88",
+  "frozen_sources_config_unchanged": true
+}

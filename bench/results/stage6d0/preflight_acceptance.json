@@ -1,0 +1,26 @@
+{
+  "batch_size": 4,
+  "config_sha256": "ac4f7fe6f2fd6d6ece5999804c0c930b3136e39af4437a7e85eb9a5b51c1986f",
+  "criteria": [
+    "Only these two frozen development tasks; all eleven variants and both regimes",
+    "No routing, calibration, generation, ground-truth or evaluator changes",
+    "Pinned real server/model identities and native hardware guards",
+    "13 normal durable final records plus one explicitly sealed real interruption",
+    "No reexecution of a started cell, regardless of quality or failure",
+    "Independent scoring and exact 14-cell plan accounting",
+    "Duplicate invocation produces no new calls or changed per-run evidence",
+    "Approved model cleanup leaves no resident approved models",
+    "Sample RAM/VRAM/storage about once per second; disclose sampling and timing overhead",
+    "No quality threshold: wrong answers and abstentions remain evidence"
+  ],
+  "declared_utc": "2026-12-08T10:34:48.691669+00:00",
+  "fault": "exit 86 after first real inference_finished fsync, before checkpoint/result",
+  "fault_run_id": "bv1_802ab1a3353c6319988842b75b1fa3593245d47cf7e58de4",
+  "freeze_sha256": "3cb6b40b078ba3b20a31ad308df45a111128331d0fbf178e89eb3bd253d22dbf",
+  "maximum_batches": 8,
+  "minimum_disk_free_bytes": 2147483648,
+  "normal_cells": 13,
+  "plan_sha256": "4990c1a488a2a9159f27f3b691acb787bce87651bb573b36347305a0712dbea0",
+  "planned_interruption_cells": 1,
+  "source_commit": "d39a71d599fb5850574d0319585f1d0996d6d9b0"
+}

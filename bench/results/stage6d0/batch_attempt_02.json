@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\switchboard\\.venv\\Scripts\\python.exe",
+    "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+    "--child",
+    "--recover"
+  ],
+  "durable_records": 12,
+  "event_files": 12,
+  "exit_code": 0,
+  "index": 2,
+  "stderr": "",
+  "stdout": "{\"new\": 4, \"already_complete\": 8, \"verified\": 12}\n",
+  "storage_after_bytes": 3362107,
+  "storage_before_bytes": 2095252,
+  "wall_ms": 52547.484600014286
+}

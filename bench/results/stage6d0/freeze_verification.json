@@ -1,0 +1,70 @@
+{
+  "source_commit": "d39a71d599fb5850574d0319585f1d0996d6d9b0",
+  "frozen_artifacts": 100,
+  "freeze_sha256": "3cb6b40b078ba3b20a31ad308df45a111128331d0fbf178e89eb3bd253d22dbf",
+  "all_frozen_hashes_match": true,
+  "runtime_dependencies": {
+    "pydantic": "2.14.4",
+    "typing-inspection": "0.4.5",
+    "typing-extensions": "4.16.0",
+    "pydantic-core": "2.50.5",
+    "annotated-types": "0.8.0",
+    "httpx": "0.29.0",
+    "idna": "3.21",
+    "httpcore": "1.0.9",
+    "h11": "0.16.0",
+    "certifi": "2026.11.20",
+    "anyio": "4.16.0"
+  },
+  "unchanged_original_candidate_bytes": {
+    "bench/configs/bench_v1/runs.jsonl": true,
+    "bench/configs/bench_v1/experiment.json": true,
+    "bench/configs/bench_v1/calibration.json": true
+  },
+  "matrix_variants": {
+    "B": 432,
+    "A": 432,
+    "D": 432,
+    "C": 432,
+    "E_minus_residency": 432,
+    "E_noesc": 432,
+    "F": 432,
+    "F_keepalive0": 432,
+    "E_minus_budget": 432,
+    "E_keepalive0": 432,
+    "E": 432
+  },
+  "matrix_regimes": {
+    "P1-A": 2376,
+    "P1-B": 2376
+  },
+  "unique_run_ids": 4752,
+  "total_executions": 4752,
+  "dataset_manifest_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212",
+  "model_digests": {
+    "large": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "disk_size_bytes": 4683087332,
+      "max_context_length": 32768,
+      "parameter_size": "7.6B",
+      "quantization": "Q4_K_M",
+      "tag": "qwen2.5:7b-instruct-q4_K_M",
+      "tier": "large"
+    },
+    "small": {
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "disk_size_bytes": 986061892,
+      "max_context_length": 32768,
+      "parameter_size": "1.5B",
+      "quantization": "Q4_K_M",
+      "tag": "qwen2.5:1.5b-instruct-q4_K_M",
+      "tier": "small"
+    }
+  },
+  "tag_exists": false,
+  "held_out_inference": 0,
+  "stage6d0_helper_sha256": {
+    "scripts\\run_stage6d0_preflight.py": "34cbf6ce5a03b58e5b17f70fc37dab36994bcd829fa8dfebbc73934b693f0620",
+    "scripts\\recompute_stage6d0.py": "d0aa1741f41a25bf881bd6ed507d7b69dcab673df0285d71cf5c8f1cdb671a15"
+  }
+}

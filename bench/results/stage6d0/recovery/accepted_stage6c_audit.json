@@ -1,0 +1,9 @@
+{
+  "original_frozen_artifacts": 80,
+  "frozen_sha256": "84d5f2ed94800907450b7bae2d8b97a870cf7fa6a0cfe857aafbc674fa6bab56",
+  "evidence_files": 300,
+  "all_initial_hashes_match": true,
+  "snapshot_sha256": "253f48881c8b2c1abe2c474d794f6bf5a73d00c25cff7971927828aa20c4d625",
+  "snapshot_files": 370,
+  "head": "585d12693dfcf7ad28ceb9963c86831ed286aec7"
+}

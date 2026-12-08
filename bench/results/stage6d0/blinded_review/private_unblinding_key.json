@@ -1,0 +1,106 @@
+[
+  {
+    "blind_id": "anon_0856e8ad1dc2",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_0083696390002a637f625744b4f7ce4fb8ffa7192e6754f7",
+    "strategy": "D",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_3381415bfe19",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_019bdfb6b7a004625afef61038f7c0febfabb7a453f5d372",
+    "strategy": "E_noesc",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_36b6f3e976ca",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "bv1_521b7ff98015911ae548849ad4d320cb0928e1f584346f64",
+    "strategy": "B",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_49d1740cd966",
+    "model_tier": "small",
+    "regime": "P1-A",
+    "run_id": "bv1_a256b73beee20552ee4713971f1317977646d74269e61435",
+    "strategy": "A",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_536eafc88ed3",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_96bf885ed1b4cc6b291d5ee40cd3eaae9cfb6e0ed2e2332a",
+    "strategy": "E_keepalive0",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_6c3ccb33a74b",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_e3025a939ef3bf6e3e76a9411b0ebd51728d2d5f776e9876",
+    "strategy": "C",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_74ad3d98d9bd",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_e22035f945f8b624e74de8d0191a2cccbf61365c3cefa54d",
+    "strategy": "E_minus_residency",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_aa7d3ef5a032",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "bv1_a1fe0530de71c48e7c5a911739996a8f66318dec4ce7e4c9",
+    "strategy": "D",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_b84ae89f053d",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_86cdef192c4165800b6fe483d729f186d3e79816a961ad24",
+    "strategy": "E_minus_budget",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_b9634f60d1a2",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "bv1_ef4bdf05e1e1d8dec810b9a76bac21e854cd3174bdbc4ac0",
+    "strategy": "E",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_c035e7b00264",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_62f56efaa9ea604d1e8b16291cadaac328edd76628ba641a",
+    "strategy": "B",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_cdf880d4fad1",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_d9b2e07c55d96c231c8f3335934ca0ce517061580a65faa4",
+    "strategy": "F_keepalive0",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_da2f71e60b42",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "bv1_45b708a00413b888ed5c848c9b3c56e84e19c3bc8ebf3bb3",
+    "strategy": "F",
+    "task_id": "dev_w2_03_makerspace_3d"
+  }
+]

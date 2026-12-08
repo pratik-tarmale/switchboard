@@ -1,0 +1,3564 @@
+[
+  {
+    "disk_free_bytes": 392062152704,
+    "probe_wall_ms": 191.04439998045564,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3672137728,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 39500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 45542200,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 0,
+    "utc": "2026-12-08T10:35:50.019950+00:00"
+  },
+  {
+    "disk_free_bytes": 392061984768,
+    "probe_wall_ms": 99.34630000498146,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3631751168,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 13000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 45842600,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 89738,
+    "utc": "2026-12-08T10:35:51.224160+00:00"
+  },
+  {
+    "disk_free_bytes": 392061960192,
+    "probe_wall_ms": 116.06359999859706,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3524055040,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 12500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44211900,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:52.332300+00:00"
+  },
+  {
+    "disk_free_bytes": 392061960192,
+    "probe_wall_ms": 118.82010000408627,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3000561664,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 16100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 63187600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:53.459365+00:00"
+  },
+  {
+    "disk_free_bytes": 392062025728,
+    "probe_wall_ms": 113.58549998840317,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2921930752,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 57939600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:54.581085+00:00"
+  },
+  {
+    "disk_free_bytes": 392062287872,
+    "probe_wall_ms": 111.72739998437464,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2899386368,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 9800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 46573700,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:55.700398+00:00"
+  },
+  {
+    "disk_free_bytes": 383982727168,
+    "probe_wall_ms": 101.13860000274144,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2619985920,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 10300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 47547700,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:56.815277+00:00"
+  },
+  {
+    "disk_free_bytes": 383982346240,
+    "probe_wall_ms": 113.93530000350438,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2907664384,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 19600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 57757600,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:57.924321+00:00"
+  },
+  {
+    "disk_free_bytes": 383982182400,
+    "probe_wall_ms": 97.27619998739101,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2917007360,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 57465300,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 111425,
+    "utc": "2026-12-08T10:35:59.049909+00:00"
+  },
+  {
+    "disk_free_bytes": 383982100480,
+    "probe_wall_ms": 100.15829998883419,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2861895680,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 12100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45563600,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 191641,
+    "utc": "2026-12-08T10:36:00.152914+00:00"
+  },
+  {
+    "disk_free_bytes": 383982100480,
+    "probe_wall_ms": 83.78620000439696,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2870972416,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 9800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45921500,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 191641,
+    "utc": "2026-12-08T10:36:01.262017+00:00"
+  },
+  {
+    "disk_free_bytes": 383981985792,
+    "probe_wall_ms": 83.59910000581294,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3721207808,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 11700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44519500,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 301775,
+    "utc": "2026-12-08T10:36:02.348047+00:00"
+  },
+  {
+    "disk_free_bytes": 383982018560,
+    "probe_wall_ms": 87.37079999991693,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3508981760,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 12700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 47167600,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:03.436921+00:00"
+  },
+  {
+    "disk_free_bytes": 383981903872,
+    "probe_wall_ms": 84.54590002656914,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3380023296,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 11700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7677,
+        "probe_wall_ns": 44850300,
+        "total_mib": 8188,
+        "used_mib": 280
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:04.527210+00:00"
+  },
+  {
+    "disk_free_bytes": 383981572096,
+    "probe_wall_ms": 101.4108999806922,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2985988096,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 47036200,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:05.618670+00:00"
+  },
+  {
+    "disk_free_bytes": 383980912640,
+    "probe_wall_ms": 101.9220000016503,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2939785216,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 18700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 46882400,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:06.720598+00:00"
+  },
+  {
+    "disk_free_bytes": 383978741760,
+    "probe_wall_ms": 104.53670000424609,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2814627840,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 15000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45883800,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:07.836461+00:00"
+  },
+  {
+    "disk_free_bytes": 383980158976,
+    "probe_wall_ms": 69.35559998964891,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2938257408,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 30577100,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 353917,
+    "utc": "2026-12-08T10:36:08.951551+00:00"
+  },
+  {
+    "disk_free_bytes": 383979782144,
+    "probe_wall_ms": 91.11760000814684,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2842353664,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 14900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 52249200,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 392375,
+    "utc": "2026-12-08T10:36:10.033451+00:00"
+  },
+  {
+    "disk_free_bytes": 383979302912,
+    "probe_wall_ms": 85.13419999508187,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2860339200,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 10200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45891200,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 504783,
+    "utc": "2026-12-08T10:36:11.129830+00:00"
+  },
+  {
+    "disk_free_bytes": 383978868736,
+    "probe_wall_ms": 85.45260000391863,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3467788288,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 12700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44346000,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 562810,
+    "utc": "2026-12-08T10:36:12.221822+00:00"
+  },
+  {
+    "disk_free_bytes": 383978631168,
+    "probe_wall_ms": 85.90299999923445,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3411783680,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 11800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7677,
+        "probe_wall_ns": 45761200,
+        "total_mib": 8188,
+        "used_mib": 280
+      }
+    },
+    "storage_bytes": 562810,
+    "utc": "2026-12-08T10:36:13.318503+00:00"
+  },
+  {
+    "disk_free_bytes": 383978106880,
+    "probe_wall_ms": 100.87210001074709,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3048394752,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 9900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6597,
+        "probe_wall_ns": 40847200,
+        "total_mib": 8188,
+        "used_mib": 1360
+      }
+    },
+    "storage_bytes": 562810,
+    "utc": "2026-12-08T10:36:14.409169+00:00"
+  },
+  {
+    "disk_free_bytes": 383977590784,
+    "probe_wall_ms": 151.84140001656488,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3022262272,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 13900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6593,
+        "probe_wall_ns": 78287600,
+        "total_mib": 8188,
+        "used_mib": 1364
+      }
+    },
+    "storage_bytes": 653664,
+    "utc": "2026-12-08T10:36:15.521759+00:00"
+  },
+  {
+    "disk_free_bytes": 383981121536,
+    "probe_wall_ms": 84.68130000983365,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3014086656,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6593,
+        "probe_wall_ns": 37229000,
+        "total_mib": 8188,
+        "used_mib": 1364
+      }
+    },
+    "storage_bytes": 653664,
+    "utc": "2026-12-08T10:36:16.684999+00:00"
+  },
+  {
+    "disk_free_bytes": 383980318720,
+    "probe_wall_ms": 86.08989999629557,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3568545792,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 47049600,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:17.781794+00:00"
+  },
+  {
+    "disk_free_bytes": 383982886912,
+    "probe_wall_ms": 101.30090001621284,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2946916352,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 28900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 45882600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:18.870759+00:00"
+  },
+  {
+    "disk_free_bytes": 383983390720,
+    "probe_wall_ms": 137.94179999968037,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2896678912,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 12400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 61411000,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:19.977207+00:00"
+  },
+  {
+    "disk_free_bytes": 383983390720,
+    "probe_wall_ms": 99.02310001780279,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2898010112,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3253,
+        "probe_wall_ns": 44986100,
+        "total_mib": 8188,
+        "used_mib": 4704
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:21.115997+00:00"
+  },
+  {
+    "disk_free_bytes": 383983390720,
+    "probe_wall_ms": 93.1544000050053,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2861928448,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 13700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 54763500,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:22.229704+00:00"
+  },
+  {
+    "disk_free_bytes": 383983386624,
+    "probe_wall_ms": 87.85060001537204,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2848104448,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 20100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 49013900,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:23.324967+00:00"
+  },
+  {
+    "disk_free_bytes": 383983124480,
+    "probe_wall_ms": 84.6501000050921,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2819428352,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 9500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 46195900,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 705769,
+    "utc": "2026-12-08T10:36:24.420562+00:00"
+  },
+  {
+    "disk_free_bytes": 383982923776,
+    "probe_wall_ms": 84.55090000643395,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3396681728,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 16600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7677,
+        "probe_wall_ns": 43961600,
+        "total_mib": 8188,
+        "used_mib": 280
+      }
+    },
+    "storage_bytes": 896112,
+    "utc": "2026-12-08T10:36:25.505295+00:00"
+  },
+  {
+    "disk_free_bytes": 383982919680,
+    "probe_wall_ms": 85.14690000447445,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3608043520,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 12100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44745700,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 896112,
+    "utc": "2026-12-08T10:36:26.596067+00:00"
+  },
+  {
+    "disk_free_bytes": 383982919680,
+    "probe_wall_ms": 102.2196999983862,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2988044288,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 9800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6741,
+        "probe_wall_ns": 46470600,
+        "total_mib": 8188,
+        "used_mib": 1216
+      }
+    },
+    "storage_bytes": 896112,
+    "utc": "2026-12-08T10:36:27.693740+00:00"
+  },
+  {
+    "disk_free_bytes": 383982874624,
+    "probe_wall_ms": 85.88769999914803,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2934550528,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 14300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6593,
+        "probe_wall_ns": 46536100,
+        "total_mib": 8188,
+        "used_mib": 1364
+      }
+    },
+    "storage_bytes": 896112,
+    "utc": "2026-12-08T10:36:28.806918+00:00"
+  },
+  {
+    "disk_free_bytes": 383982755840,
+    "probe_wall_ms": 86.64890000363812,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2923810816,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6593,
+        "probe_wall_ns": 48023900,
+        "total_mib": 8188,
+        "used_mib": 1364
+      }
+    },
+    "storage_bytes": 950135,
+    "utc": "2026-12-08T10:36:29.906720+00:00"
+  },
+  {
+    "disk_free_bytes": 383982608384,
+    "probe_wall_ms": 84.71029999782331,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3642982400,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 14300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 45260100,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1098061,
+    "utc": "2026-12-08T10:36:31.006082+00:00"
+  },
+  {
+    "disk_free_bytes": 383982546944,
+    "probe_wall_ms": 116.35679999017157,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3688271872,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 15400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 41004100,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1150636,
+    "utc": "2026-12-08T10:36:32.103181+00:00"
+  },
+  {
+    "disk_free_bytes": 383982546944,
+    "probe_wall_ms": 90.11119999922812,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3653881856,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 12200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 49676400,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1150636,
+    "utc": "2026-12-08T10:36:33.228419+00:00"
+  },
+  {
+    "disk_free_bytes": 383982346240,
+    "probe_wall_ms": 116.00430001271889,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2826936320,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 18000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6593,
+        "probe_wall_ns": 56584800,
+        "total_mib": 8188,
+        "used_mib": 1364
+      }
+    },
+    "storage_bytes": 1150636,
+    "utc": "2026-12-08T10:36:34.319919+00:00"
+  },
+  {
+    "disk_free_bytes": 383982202880,
+    "probe_wall_ms": 86.80280001135543,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3443478528,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 12700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 47101200,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:35.444961+00:00"
+  },
+  {
+    "disk_free_bytes": 383982202880,
+    "probe_wall_ms": 85.58879999327473,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2963058688,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 18600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7677,
+        "probe_wall_ns": 44996100,
+        "total_mib": 8188,
+        "used_mib": 280
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:36.535493+00:00"
+  },
+  {
+    "disk_free_bytes": 383980892160,
+    "probe_wall_ms": 103.13590001896955,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2558263296,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 16500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 45137400,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:37.622062+00:00"
+  },
+  {
+    "disk_free_bytes": 383980695552,
+    "probe_wall_ms": 123.37230000412092,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2483519488,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 22600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 62806600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:38.734352+00:00"
+  },
+  {
+    "disk_free_bytes": 383980695552,
+    "probe_wall_ms": 124.43739999434911,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2513104896,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 12400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3233,
+        "probe_wall_ns": 57235600,
+        "total_mib": 8188,
+        "used_mib": 4724
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:39.870567+00:00"
+  },
+  {
+    "disk_free_bytes": 383979380736,
+    "probe_wall_ms": 87.00620001764037,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2337275904,
+        "error": null,
+        "memory_load_pct": 86,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45256400,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:41.007637+00:00"
+  },
+  {
+    "disk_free_bytes": 383979184128,
+    "probe_wall_ms": 102.69999998854473,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2477449216,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 11100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 47346300,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1216400,
+    "utc": "2026-12-08T10:36:42.101314+00:00"
+  },
+  {
+    "disk_free_bytes": 390197583872,
+    "probe_wall_ms": 86.97979999124072,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3346976768,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 10900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 41007000,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:43.210225+00:00"
+  },
+  {
+    "disk_free_bytes": 390313971712,
+    "probe_wall_ms": 93.80459997919388,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3355570176,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 11700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44844400,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:44.304688+00:00"
+  },
+  {
+    "disk_free_bytes": 390420500480,
+    "probe_wall_ms": 105.22600001422688,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2801655808,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 29400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 45848300,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:45.402346+00:00"
+  },
+  {
+    "disk_free_bytes": 390419779584,
+    "probe_wall_ms": 137.52519999979995,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2799370240,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 11600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 75083700,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:46.511925+00:00"
+  },
+  {
+    "disk_free_bytes": 390419582976,
+    "probe_wall_ms": 96.62200001184829,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2502025216,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 10600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 54950600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:47.656482+00:00"
+  },
+  {
+    "disk_free_bytes": 390419582976,
+    "probe_wall_ms": 85.2176999906078,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2644967424,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 10200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45999400,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:48.760711+00:00"
+  },
+  {
+    "disk_free_bytes": 390419517440,
+    "probe_wall_ms": 94.1717000096105,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2763685888,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 9800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 53678200,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1478544,
+    "utc": "2026-12-08T10:36:49.860105+00:00"
+  },
+  {
+    "disk_free_bytes": 390419410944,
+    "probe_wall_ms": 86.06549998512492,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2734387200,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 9000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 32470700,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1582102,
+    "utc": "2026-12-08T10:36:50.968529+00:00"
+  },
+  {
+    "disk_free_bytes": 390419410944,
+    "probe_wall_ms": 86.3723999937065,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2745585664,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 16200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 45232400,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1582102,
+    "utc": "2026-12-08T10:36:52.063437+00:00"
+  },
+  {
+    "disk_free_bytes": 390650793984,
+    "probe_wall_ms": 88.30269999452867,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3473965056,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 11000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 47053100,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:53.162536+00:00"
+  },
+  {
+    "disk_free_bytes": 390650793984,
+    "probe_wall_ms": 84.32429999811575,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3667902464,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 11500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 44706100,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:54.261528+00:00"
+  },
+  {
+    "disk_free_bytes": 390650793984,
+    "probe_wall_ms": 92.85839999211021,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2966532096,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 50811400,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:55.360095+00:00"
+  },
+  {
+    "disk_free_bytes": 390650662912,
+    "probe_wall_ms": 106.40649998094887,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2934669312,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 15400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 45035700,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:56.464714+00:00"
+  },
+  {
+    "disk_free_bytes": 390650662912,
+    "probe_wall_ms": 103.51030001766048,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2595344384,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 12700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 47272600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:57.573686+00:00"
+  },
+  {
+    "disk_free_bytes": 390650597376,
+    "probe_wall_ms": 86.39720000792295,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2866085888,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 10100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 46559900,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1797087,
+    "utc": "2026-12-08T10:36:58.679937+00:00"
+  },
+  {
+    "disk_free_bytes": 390650523648,
+    "probe_wall_ms": 94.36019998975098,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2865885184,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 11500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 47026000,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1872003,
+    "utc": "2026-12-08T10:36:59.767971+00:00"
+  },
+  {
+    "disk_free_bytes": 390650523648,
+    "probe_wall_ms": 85.60740001848899,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2837172224,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 25500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 32187000,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 1872003,
+    "utc": "2026-12-08T10:37:00.872646+00:00"
+  },
+  {
+    "disk_free_bytes": 390722330624,
+    "probe_wall_ms": 116.26750000868924,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3676340224,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 9600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 46714400,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 2037048,
+    "utc": "2026-12-08T10:37:01.972682+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 87.69620000384748,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3699122176,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 11200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 47095300,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:03.090469+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 95.11969998129643,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3327582208,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 13800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6205,
+        "probe_wall_ns": 54345300,
+        "total_mib": 8188,
+        "used_mib": 1752
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:04.188567+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 103.99609999149106,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2976567296,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 13000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 47199600,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:05.287776+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 112.70149998017587,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2892525568,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 56040300,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:06.391161+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 100.69959997781552,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2891427840,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 9800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 44291200,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:07.508602+00:00"
+  },
+  {
+    "disk_free_bytes": 390722273280,
+    "probe_wall_ms": 78.95560000906698,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2910121984,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 38659300,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 2093387,
+    "utc": "2026-12-08T10:37:08.618704+00:00"
+  },
+  {
+    "disk_free_bytes": 390722330624,
+    "probe_wall_ms": 101.04449998470955,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2922463232,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 23000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3223,
+        "probe_wall_ns": 34144800,
+        "total_mib": 8188,
+        "used_mib": 4734
+      }
+    },
+    "storage_bytes": 2095824,
+    "utc": "2026-12-08T10:37:09.705745+00:00"
+  },
+  {
+    "disk_free_bytes": 390803337216,
+    "probe_wall_ms": 158.37970000575297,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3469062144,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 14100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 54583900,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:10.812548+00:00"
+  },
+  {
+    "disk_free_bytes": 390803206144,
+    "probe_wall_ms": 138.39760000701062,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3765129216,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 11300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7760,
+        "probe_wall_ns": 64414100,
+        "total_mib": 8188,
+        "used_mib": 197
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:11.983248+00:00"
+  },
+  {
+    "disk_free_bytes": 390803206144,
+    "probe_wall_ms": 110.57940000318922,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3040223232,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 12500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 59330200,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:13.133503+00:00"
+  },
+  {
+    "disk_free_bytes": 390803206144,
+    "probe_wall_ms": 101.52379999635741,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2981941248,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 16200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3507,
+        "probe_wall_ns": 45953800,
+        "total_mib": 8188,
+        "used_mib": 4450
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:14.257141+00:00"
+  },
+  {
+    "disk_free_bytes": 390803271680,
+    "probe_wall_ms": 96.26250001019798,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2861674496,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 11200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3278,
+        "probe_wall_ns": 52491200,
+        "total_mib": 8188,
+        "used_mib": 4679
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:15.371425+00:00"
+  },
+  {
+    "disk_free_bytes": 390803271680,
+    "probe_wall_ms": 89.4300999934785,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2951827456,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3267,
+        "probe_wall_ns": 41481200,
+        "total_mib": 8188,
+        "used_mib": 4690
+      }
+    },
+    "storage_bytes": 2154064,
+    "utc": "2026-12-08T10:37:16.471184+00:00"
+  },
+  {
+    "disk_free_bytes": 390799904768,
+    "probe_wall_ms": 106.96639999514446,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2908008448,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 17400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3267,
+        "probe_wall_ns": 46669300,
+        "total_mib": 8188,
+        "used_mib": 4690
+      }
+    },
+    "storage_bytes": 2257825,
+    "utc": "2026-12-08T10:37:17.566616+00:00"
+  },
+  {
+    "disk_free_bytes": 390799900672,
+    "probe_wall_ms": 87.68359999521635,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2924445696,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3267,
+        "probe_wall_ns": 47173100,
+        "total_mib": 8188,
+        "used_mib": 4690
+      }
+    },
+    "storage_bytes": 2257825,
+    "utc": "2026-12-08T10:37:18.675985+00:00"
+  },
+  {
+    "disk_free_bytes": 390799802368,
+    "probe_wall_ms": 92.93130002333783,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2890903552,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3267,
+        "probe_wall_ns": 52021900,
+        "total_mib": 8188,
+        "used_mib": 4690
+      }
+    },
+    "storage_bytes": 2421776,
+    "utc": "2026-12-08T10:37:19.768540+00:00"
+  },
+  {
+    "disk_free_bytes": 390799736832,
+    "probe_wall_ms": 85.13799999491312,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3629797376,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 12100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7804,
+        "probe_wall_ns": 45616900,
+        "total_mib": 8188,
+        "used_mib": 153
+      }
+    },
+    "storage_bytes": 2482416,
+    "utc": "2026-12-08T10:37:20.873352+00:00"
+  },
+  {
+    "disk_free_bytes": 390799736832,
+    "probe_wall_ms": 102.13719998137094,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3761725440,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 11300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7804,
+        "probe_wall_ns": 46157100,
+        "total_mib": 8188,
+        "used_mib": 153
+      }
+    },
+    "storage_bytes": 2482416,
+    "utc": "2026-12-08T10:37:21.971246+00:00"
+  },
+  {
+    "disk_free_bytes": 390799736832,
+    "probe_wall_ms": 106.93499998888001,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3155251200,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 22000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6785,
+        "probe_wall_ns": 46591400,
+        "total_mib": 8188,
+        "used_mib": 1172
+      }
+    },
+    "storage_bytes": 2482416,
+    "utc": "2026-12-08T10:37:23.077440+00:00"
+  },
+  {
+    "disk_free_bytes": 390800703488,
+    "probe_wall_ms": 86.54960000421852,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3043516416,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 10800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6637,
+        "probe_wall_ns": 45559400,
+        "total_mib": 8188,
+        "used_mib": 1320
+      }
+    },
+    "storage_bytes": 2482416,
+    "utc": "2026-12-08T10:37:24.188693+00:00"
+  },
+  {
+    "disk_free_bytes": 390800637952,
+    "probe_wall_ms": 99.37740000896156,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3462721536,
+        "error": null,
+        "memory_load_pct": 79,
+        "probe_wall_ns": 11200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7804,
+        "probe_wall_ns": 45913900,
+        "total_mib": 8188,
+        "used_mib": 153
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:25.288818+00:00"
+  },
+  {
+    "disk_free_bytes": 390800637952,
+    "probe_wall_ms": 103.52689999854192,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3069132800,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 11100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3551,
+        "probe_wall_ns": 46204100,
+        "total_mib": 8188,
+        "used_mib": 4406
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:26.394385+00:00"
+  },
+  {
+    "disk_free_bytes": 390800539648,
+    "probe_wall_ms": 90.52150000934489,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2929721344,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 21500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 47297400,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:27.507855+00:00"
+  },
+  {
+    "disk_free_bytes": 390800543744,
+    "probe_wall_ms": 123.58730001142249,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2606686208,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 18600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 66135900,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:28.598355+00:00"
+  },
+  {
+    "disk_free_bytes": 390800412672,
+    "probe_wall_ms": 117.14739998569712,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2754392064,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 11400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 39973300,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:29.733799+00:00"
+  },
+  {
+    "disk_free_bytes": 390800412672,
+    "probe_wall_ms": 86.09899997827597,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2887413760,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 9700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 37080600,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2548186,
+    "utc": "2026-12-08T10:37:30.865375+00:00"
+  },
+  {
+    "disk_free_bytes": 390799683584,
+    "probe_wall_ms": 103.01790002267808,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3693264896,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 10800,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 42368800,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 2754040,
+    "utc": "2026-12-08T10:37:31.962899+00:00"
+  },
+  {
+    "disk_free_bytes": 390799626240,
+    "probe_wall_ms": 88.93149998039007,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3722620928,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 11000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 47148400,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:33.071394+00:00"
+  },
+  {
+    "disk_free_bytes": 390799626240,
+    "probe_wall_ms": 88.67180001107045,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3367690240,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 11500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7672,
+        "probe_wall_ns": 46564900,
+        "total_mib": 8188,
+        "used_mib": 285
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:34.169395+00:00"
+  },
+  {
+    "disk_free_bytes": 390799626240,
+    "probe_wall_ms": 120.08789999526925,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3019726848,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 22400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 60696300,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:35.267216+00:00"
+  },
+  {
+    "disk_free_bytes": 390799560704,
+    "probe_wall_ms": 118.3817999844905,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2998853632,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 49185600,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:36.401713+00:00"
+  },
+  {
+    "disk_free_bytes": 390799560704,
+    "probe_wall_ms": 128.08530000620522,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2833879040,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 17500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 60361500,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:37.525779+00:00"
+  },
+  {
+    "disk_free_bytes": 390802554880,
+    "probe_wall_ms": 86.34869998786598,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2971062272,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 45405400,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2810377,
+    "utc": "2026-12-08T10:37:38.660027+00:00"
+  },
+  {
+    "disk_free_bytes": 390802800640,
+    "probe_wall_ms": 90.59420000994578,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3603587072,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 10300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7746,
+        "probe_wall_ns": 49532000,
+        "total_mib": 8188,
+        "used_mib": 211
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:39.758231+00:00"
+  },
+  {
+    "disk_free_bytes": 390802866176,
+    "probe_wall_ms": 103.38509999564849,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3609407488,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 14300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7746,
+        "probe_wall_ns": 43100100,
+        "total_mib": 8188,
+        "used_mib": 211
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:40.855559+00:00"
+  },
+  {
+    "disk_free_bytes": 390802780160,
+    "probe_wall_ms": 134.06369998119771,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3122483200,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 21900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 43527300,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:41.962644+00:00"
+  },
+  {
+    "disk_free_bytes": 390802780160,
+    "probe_wall_ms": 119.17449999600649,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3074195456,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 11500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 50211700,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:43.097526+00:00"
+  },
+  {
+    "disk_free_bytes": 390802780160,
+    "probe_wall_ms": 101.53620000346564,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3026599936,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 14900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3248,
+        "probe_wall_ns": 43355500,
+        "total_mib": 8188,
+        "used_mib": 4709
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:44.227397+00:00"
+  },
+  {
+    "disk_free_bytes": 390803664896,
+    "probe_wall_ms": 103.47030000411905,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3001245696,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 49779800,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:45.337998+00:00"
+  },
+  {
+    "disk_free_bytes": 390803664896,
+    "probe_wall_ms": 88.52760001900606,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2977202176,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 15200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 46542300,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 2913335,
+    "utc": "2026-12-08T10:37:46.441684+00:00"
+  },
+  {
+    "disk_free_bytes": 390800044032,
+    "probe_wall_ms": 96.3874000008218,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3653046272,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 10600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 52030800,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3076427,
+    "utc": "2026-12-08T10:37:47.530275+00:00"
+  },
+  {
+    "disk_free_bytes": 390770401280,
+    "probe_wall_ms": 90.12790000997484,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3352199168,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 13500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 47105400,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3126678,
+    "utc": "2026-12-08T10:37:48.631050+00:00"
+  },
+  {
+    "disk_free_bytes": 390803382272,
+    "probe_wall_ms": 104.46249999222346,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3081826304,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 26600,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 46763800,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 3126678,
+    "utc": "2026-12-08T10:37:49.730493+00:00"
+  },
+  {
+    "disk_free_bytes": 390803316736,
+    "probe_wall_ms": 105.11330000008456,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3023314944,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 11400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 47165900,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 3126678,
+    "utc": "2026-12-08T10:37:50.839825+00:00"
+  },
+  {
+    "disk_free_bytes": 390803316736,
+    "probe_wall_ms": 95.52269999403507,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2663632896,
+        "error": null,
+        "memory_load_pct": 84,
+        "probe_wall_ns": 12500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 52525200,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 3126678,
+    "utc": "2026-12-08T10:37:51.953222+00:00"
+  },
+  {
+    "disk_free_bytes": 390803316736,
+    "probe_wall_ms": 86.04530000593513,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2863288320,
+        "error": null,
+        "memory_load_pct": 83,
+        "probe_wall_ns": 15200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 46244300,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 3126678,
+    "utc": "2026-12-08T10:37:53.053722+00:00"
+  },
+  {
+    "disk_free_bytes": 390803243008,
+    "probe_wall_ms": 122.46900002355687,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3810099200,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 9900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 45597500,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:54.152067+00:00"
+  },
+  {
+    "disk_free_bytes": 390803243008,
+    "probe_wall_ms": 105.2598999813199,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3821146112,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 13000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 47413600,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:55.288574+00:00"
+  },
+  {
+    "disk_free_bytes": 390803111936,
+    "probe_wall_ms": 121.99329998111352,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3142778880,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 10700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 4600,
+        "probe_wall_ns": 56621000,
+        "total_mib": 8188,
+        "used_mib": 3357
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:56.402045+00:00"
+  },
+  {
+    "disk_free_bytes": 390803177472,
+    "probe_wall_ms": 104.84489999362268,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3157168128,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 12500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 44963100,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:57.534858+00:00"
+  },
+  {
+    "disk_free_bytes": 390803111936,
+    "probe_wall_ms": 103.98149999673478,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3045785600,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 14000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3502,
+        "probe_wall_ns": 46409000,
+        "total_mib": 8188,
+        "used_mib": 4455
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:58.647428+00:00"
+  },
+  {
+    "disk_free_bytes": 390803177472,
+    "probe_wall_ms": 87.74319998337887,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2947309568,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 47180800,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:37:59.760377+00:00"
+  },
+  {
+    "disk_free_bytes": 390803177472,
+    "probe_wall_ms": 88.48880001460202,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3056590848,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 3218,
+        "probe_wall_ns": 46928100,
+        "total_mib": 8188,
+        "used_mib": 4739
+      }
+    },
+    "storage_bytes": 3201041,
+    "utc": "2026-12-08T10:38:00.847668+00:00"
+  },
+  {
+    "disk_free_bytes": 390870945792,
+    "probe_wall_ms": 103.08279999298975,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3658956800,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 10700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7672,
+        "probe_wall_ns": 45280900,
+        "total_mib": 8188,
+        "used_mib": 285
+      }
+    },
+    "storage_bytes": 3362107,
+    "utc": "2026-12-08T10:38:01.943807+00:00"
+  },
+  {
+    "disk_free_bytes": 390870888448,
+    "probe_wall_ms": 92.30310001294129,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3911462912,
+        "error": null,
+        "memory_load_pct": 76,
+        "probe_wall_ns": 12300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 47161200,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3414692,
+    "utc": "2026-12-08T10:38:03.061986+00:00"
+  },
+  {
+    "disk_free_bytes": 390870888448,
+    "probe_wall_ms": 119.93890002486296,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3925708800,
+        "error": null,
+        "memory_load_pct": 76,
+        "probe_wall_ns": 20000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 42920600,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3414692,
+    "utc": "2026-12-08T10:38:04.155112+00:00"
+  },
+  {
+    "disk_free_bytes": 390870888448,
+    "probe_wall_ms": 104.6183000144083,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3305447424,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 11900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6736,
+        "probe_wall_ns": 46683700,
+        "total_mib": 8188,
+        "used_mib": 1221
+      }
+    },
+    "storage_bytes": 3414692,
+    "utc": "2026-12-08T10:38:05.286486+00:00"
+  },
+  {
+    "disk_free_bytes": 390870888448,
+    "probe_wall_ms": 88.88550000847317,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3201617920,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 11200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6588,
+        "probe_wall_ns": 47217300,
+        "total_mib": 8188,
+        "used_mib": 1369
+      }
+    },
+    "storage_bytes": 3414692,
+    "utc": "2026-12-08T10:38:06.405676+00:00"
+  },
+  {
+    "disk_free_bytes": 390870835200,
+    "probe_wall_ms": 96.2878999998793,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3216859136,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 9300,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6588,
+        "probe_wall_ns": 55168400,
+        "total_mib": 8188,
+        "used_mib": 1369
+      }
+    },
+    "storage_bytes": 3468723,
+    "utc": "2026-12-08T10:38:07.509360+00:00"
+  },
+  {
+    "disk_free_bytes": 390870622208,
+    "probe_wall_ms": 86.23069999157451,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3635892224,
+        "error": null,
+        "memory_load_pct": 78,
+        "probe_wall_ns": 9500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 45935000,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3673879,
+    "utc": "2026-12-08T10:38:08.605536+00:00"
+  },
+  {
+    "disk_free_bytes": 390870646784,
+    "probe_wall_ms": 134.01770000928082,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3924430848,
+        "error": null,
+        "memory_load_pct": 76,
+        "probe_wall_ns": 13200,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 67052600,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3673879,
+    "utc": "2026-12-08T10:38:09.706804+00:00"
+  },
+  {
+    "disk_free_bytes": 390870355968,
+    "probe_wall_ms": 106.00599998724647,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3084939264,
+        "error": null,
+        "memory_load_pct": 81,
+        "probe_wall_ns": 13900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6600,
+        "probe_wall_ns": 47492500,
+        "total_mib": 8188,
+        "used_mib": 1357
+      }
+    },
+    "storage_bytes": 3673879,
+    "utc": "2026-12-08T10:38:10.841450+00:00"
+  },
+  {
+    "disk_free_bytes": 390870339584,
+    "probe_wall_ms": 85.40529999299906,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3010859008,
+        "error": null,
+        "memory_load_pct": 82,
+        "probe_wall_ns": 10900,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 6588,
+        "probe_wall_ns": 45184300,
+        "total_mib": 8188,
+        "used_mib": 1369
+      }
+    },
+    "storage_bytes": 3675857,
+    "utc": "2026-12-08T10:38:11.948342+00:00"
+  },
+  {
+    "disk_free_bytes": 382791196672,
+    "probe_wall_ms": 119.5632999879308,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2375835648,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 11100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2336,
+        "probe_wall_ns": 47178700,
+        "total_mib": 8188,
+        "used_mib": 5621
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:13.045602+00:00"
+  },
+  {
+    "disk_free_bytes": 382791131136,
+    "probe_wall_ms": 107.43030000594445,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2250145792,
+        "error": null,
+        "memory_load_pct": 86,
+        "probe_wall_ns": 17000,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2336,
+        "probe_wall_ns": 48129000,
+        "total_mib": 8188,
+        "used_mib": 5621
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:14.176668+00:00"
+  },
+  {
+    "disk_free_bytes": 382790963200,
+    "probe_wall_ms": 136.24310001614504,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2204200960,
+        "error": null,
+        "memory_load_pct": 86,
+        "probe_wall_ns": 12500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2336,
+        "probe_wall_ns": 76091400,
+        "total_mib": 8188,
+        "used_mib": 5621
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:15.297254+00:00"
+  },
+  {
+    "disk_free_bytes": 382790979584,
+    "probe_wall_ms": 104.51350000221282,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2345275392,
+        "error": null,
+        "memory_load_pct": 86,
+        "probe_wall_ns": 11400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2052,
+        "probe_wall_ns": 45402400,
+        "total_mib": 8188,
+        "used_mib": 5905
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:16.438195+00:00"
+  },
+  {
+    "disk_free_bytes": 382790979584,
+    "probe_wall_ms": 87.69380001467653,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2401746944,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 10500,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2052,
+        "probe_wall_ns": 45649300,
+        "total_mib": 8188,
+        "used_mib": 5905
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:17.546083+00:00"
+  },
+  {
+    "disk_free_bytes": 382790979584,
+    "probe_wall_ms": 97.87820000201464,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 2406129664,
+        "error": null,
+        "memory_load_pct": 85,
+        "probe_wall_ns": 9100,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 2052,
+        "probe_wall_ns": 56562800,
+        "total_mib": 8188,
+        "used_mib": 5905
+      }
+    },
+    "storage_bytes": 3764865,
+    "utc": "2026-12-08T10:38:18.634065+00:00"
+  },
+  {
+    "disk_free_bytes": 390274838528,
+    "probe_wall_ms": 111.86040000757203,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3238547456,
+        "error": null,
+        "memory_load_pct": 80,
+        "probe_wall_ns": 11700,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 53777600,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3897910,
+    "utc": "2026-12-08T10:38:19.733996+00:00"
+  },
+  {
+    "disk_free_bytes": 390811377664,
+    "probe_wall_ms": 91.49360001902096,
+    "resources": {
+      "gpu_identity": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+      "is_simulated": false,
+      "platform": "Windows",
+      "python": "3.12.16",
+      "ram": {
+        "avail_bytes": 3821027328,
+        "error": null,
+        "memory_load_pct": 77,
+        "probe_wall_ns": 10400,
+        "total_bytes": 16890322944
+      },
+      "vram": {
+        "error": null,
+        "free_mib": 7755,
+        "probe_wall_ns": 49132700,
+        "total_mib": 8188,
+        "used_mib": 202
+      }
+    },
+    "storage_bytes": 3898726,
+    "utc": "2026-12-08T10:38:20.855142+00:00"
+  }
+]

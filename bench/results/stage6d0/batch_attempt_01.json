@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\switchboard\\.venv\\Scripts\\python.exe",
+    "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+    "--child"
+  ],
+  "durable_records": 7,
+  "event_files": 8,
+  "exit_code": 86,
+  "index": 1,
+  "stderr": "",
+  "stdout": "",
+  "storage_after_bytes": 2095252,
+  "storage_before_bytes": 1098061,
+  "wall_ms": 38242.94310002006
+}

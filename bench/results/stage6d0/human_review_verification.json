@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "annotated_items": 0,
+    "dual_annotated_items": 0,
+    "raw_agreement_rate": null,
+    "cohens_kappa": null,
+    "unresolved_conflicts": 0
+  },
+  "annotations_sha256": {
+    "bench\\results\\stage6d0\\blinded_review\\annotations_template.jsonl": "48449d931a939a7df144f32b66b3803dd329f90a1d6e30e5eb8b290817f9c2a1"
+  },
+  "key_sha256": "7c62d98546f146ee29a5984600e54b5249e7dd6a6456db3ad7334a6728923e91",
+  "identity_provenance": "reviewer IDs are self-attested; not biometric/authenticated",
+  "usable_dual_review": [],
+  "pending_or_single_review": [],
+  "unannotated_items": 13,
+  "primary_scores_modified": false
+}

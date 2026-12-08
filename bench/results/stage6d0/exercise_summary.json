@@ -1,0 +1,70 @@
+{
+  "attempts": [
+    {
+      "command": [
+        "C:\\switchboard\\.venv\\Scripts\\python.exe",
+        "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+        "--child"
+      ],
+      "durable_records": 4,
+      "event_files": 4,
+      "exit_code": 0,
+      "index": 0,
+      "stderr": "",
+      "stdout": "{\"new\": 4, \"already_complete\": 0, \"verified\": 4}\n",
+      "storage_after_bytes": 1098061,
+      "storage_before_bytes": 0,
+      "wall_ms": 40598.696699977154
+    },
+    {
+      "command": [
+        "C:\\switchboard\\.venv\\Scripts\\python.exe",
+        "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+        "--child"
+      ],
+      "durable_records": 7,
+      "event_files": 8,
+      "exit_code": 86,
+      "index": 1,
+      "stderr": "",
+      "stdout": "",
+      "storage_after_bytes": 2095252,
+      "storage_before_bytes": 1098061,
+      "wall_ms": 38242.94310002006
+    },
+    {
+      "command": [
+        "C:\\switchboard\\.venv\\Scripts\\python.exe",
+        "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+        "--child",
+        "--recover"
+      ],
+      "durable_records": 12,
+      "event_files": 12,
+      "exit_code": 0,
+      "index": 2,
+      "stderr": "",
+      "stdout": "{\"new\": 4, \"already_complete\": 8, \"verified\": 12}\n",
+      "storage_after_bytes": 3362107,
+      "storage_before_bytes": 2095252,
+      "wall_ms": 52547.484600014286
+    },
+    {
+      "command": [
+        "C:\\switchboard\\.venv\\Scripts\\python.exe",
+        "C:\\switchboard\\scripts\\run_stage6d0_preflight.py",
+        "--child"
+      ],
+      "durable_records": 14,
+      "event_files": 14,
+      "exit_code": 0,
+      "index": 3,
+      "stderr": "",
+      "stdout": "{\"new\": 2, \"already_complete\": 12, \"verified\": 14}\n",
+      "storage_after_bytes": 3898726,
+      "storage_before_bytes": 3362107,
+      "wall_ms": 18618.23729999014
+    }
+  ],
+  "wall_ms": 151542.94409998693
+}
