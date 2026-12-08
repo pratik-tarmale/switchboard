@@ -1,0 +1,39 @@
+{
+  "calibration_artifact": "bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json",
+  "calibration_sha256": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+  "created_utc": "2026-12-07T21:18:45Z",
+  "criteria": {
+    "held_out_inference_runs": 0,
+    "p1a_performs_single_slot_evictions": true,
+    "p1b_avoids_tier_evictions": true,
+    "routing_diversity_nonzero_when_eligible": true,
+    "zero_calibration_abstentions_in_scope": true,
+    "zero_unexpected_runtime_crashes": true
+  },
+  "regimes": [
+    "P1-A",
+    "P1-B"
+  ],
+  "schema_version": "stage6b1_pre_experiment_criteria_v1",
+  "strategies": [
+    "B",
+    "D",
+    "E",
+    "E_noesc",
+    "F"
+  ],
+  "tasks": [
+    "dev_w1_att_02_chemistry_bench",
+    "dev_w1_ref_12_doctoral_seminar",
+    "smoke_w1_tuition_refund",
+    "task_003_2",
+    "task_003_1",
+    "dev_w2_03_makerspace_3d",
+    "smoke_w2_library",
+    "smoke_w2_compute_lab",
+    "task_001_2",
+    "task_002_2",
+    "task_004_1",
+    "task_004_2"
+  ]
+}

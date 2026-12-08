@@ -1,0 +1,154 @@
+[
+  {
+    "blind_id": "anon_1df818e5240f",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_B_task_002_2_d6b300e9",
+    "strategy": "B",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_4d0abe95d466",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_D_task_002_2_c153932f",
+    "strategy": "D",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_53ad85686000",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_D_task_003_2_c2e9723e",
+    "strategy": "D",
+    "task_id": "task_003_2"
+  },
+  {
+    "blind_id": "anon_53b1d2278adf",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_E_noesc_dev_w2_03_makerspace_3d_8",
+    "strategy": "E_noesc",
+    "task_id": "dev_w2_03_makerspace_3d"
+  },
+  {
+    "blind_id": "anon_5567d847d3a5",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_B_task_001_2_d428083c",
+    "strategy": "B",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_5dfde0e86d55",
+    "model_tier": "large",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_B_dev_w1_att_02_chemistry_bench_3",
+    "strategy": "B",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_641cc700de8f",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_B_task_002_2_d6b300e9",
+    "strategy": "B",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_7503c57e2fc4",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_D_task_004_2_1995d504",
+    "strategy": "D",
+    "task_id": "task_004_2"
+  },
+  {
+    "blind_id": "anon_89e8627303a0",
+    "model_tier": "large",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_B_task_003_1_c6a249d0",
+    "strategy": "B",
+    "task_id": "task_003_1"
+  },
+  {
+    "blind_id": "anon_9308c4545eeb",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_D_smoke_w2_compute_lab_dec2410a",
+    "strategy": "D",
+    "task_id": "smoke_w2_compute_lab"
+  },
+  {
+    "blind_id": "anon_9ac254f588a3",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_E_smoke_w1_tuition_refund_369ed4d",
+    "strategy": "E",
+    "task_id": "smoke_w1_tuition_refund"
+  },
+  {
+    "blind_id": "anon_9e7849db913f",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_E_noesc_task_002_2_1b9831f2",
+    "strategy": "E_noesc",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_9f14fe573773",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_E_task_004_1_d68442da",
+    "strategy": "E",
+    "task_id": "task_004_1"
+  },
+  {
+    "blind_id": "anon_a5f01a4b5734",
+    "model_tier": "unselected",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_F_dev_w1_att_02_chemistry_bench_e",
+    "strategy": "F",
+    "task_id": "dev_w1_att_02_chemistry_bench"
+  },
+  {
+    "blind_id": "anon_af7b9c34afab",
+    "model_tier": "unselected",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_F_task_001_2_86605955",
+    "strategy": "F",
+    "task_id": "task_001_2"
+  },
+  {
+    "blind_id": "anon_b5ef7f9beaa1",
+    "model_tier": "mixed",
+    "regime": "P1-B",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-B_D_task_002_2_c153932f",
+    "strategy": "D",
+    "task_id": "task_002_2"
+  },
+  {
+    "blind_id": "anon_c429c16dbd19",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_E_noesc_dev_w1_ref_12_doctoral_se",
+    "strategy": "E_noesc",
+    "task_id": "dev_w1_ref_12_doctoral_seminar"
+  },
+  {
+    "blind_id": "anon_e6202dce2f0f",
+    "model_tier": "unselected",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_F_task_003_1_f6782027",
+    "strategy": "F",
+    "task_id": "task_003_1"
+  },
+  {
+    "blind_id": "anon_fa1dd3ef2cca",
+    "model_tier": "mixed",
+    "regime": "P1-A",
+    "run_id": "s6b_s6b1_20261207T211845Z_P1-A_E_smoke_w2_library_6b24c93e",
+    "strategy": "E",
+    "task_id": "smoke_w2_library"
+  }
+]

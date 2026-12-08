@@ -264,20 +264,21 @@ def _w1_step_schema_instruction(step_kind: StepKind) -> str:
     if step_kind == StepKind.LLM_EXTRACT:
         return (
             "Respond with ONE raw JSON object ONLY (no fences/prose). "
-            'Capped/attendance fee keys: {"citations":["<citation_id>"],'
+            'Capped/attendance fee: {"citations":["<citation_id>"],'
             '"extracted_parameters":{"base_fee_usd":"<num>","per_lab_fee_usd":"<num>",'
             '"cap_usd":"<num>","missed_labs":"<int>"}}. '
-            'Refund keys: {"citations":["<citation_id>"],'
+            'Refund: {"citations":["<citation_id>"],'
             '"extracted_parameters":{"tuition_paid_usd":"<num>","refund_percent":"<num>",'
             '"admin_deduction_usd":"<num>"}}. '
-            'Use header citation_id, or {"abstain":true,"reason":"..."}.'
+            "Cite supporting passage only; skip distractors/notes. "
+            'Or {"abstain":true,"reason":"..."}.'
         )
     if step_kind == StepKind.LLM_DRAFT:
         return (
-            "Respond with ONE raw JSON object ONLY (no markdown fences, no prose). "
-            'Exact schema: {"citations":["<citation_id>"],"final_amount":"<final_formatted>",'
-            '"letter_text":"<short grounded letter citing final_amount>"}. '
-            "Do not invent extra numbers not present in Upstream or UNTRUSTED_EVIDENCE."
+            "Respond with ONE raw JSON object ONLY (no fences/prose). "
+            'Schema: {"citations":["<citation_id>"],"final_amount":"<final_formatted>",'
+            '"letter_text":"<short letter stating final_amount>"}. '
+            "Cite supporting passage(s) only; omit numbers absent from Upstream/evidence."
         )
     return "Respond with a valid standalone JSON object only."
 

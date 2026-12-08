@@ -199,6 +199,8 @@ def export_blinded_bundle(
     blinded_path = output_dir / "blinded_adjudication_items.jsonl"
     key_path = output_dir / "private_unblinding_key.json"
     rubric_path = output_dir / "semantic_rubric_v1.json"
+    worksheet_path = output_dir / "reviewer_worksheet.md"
+    template_path = output_dir / "annotations_template.jsonl"
 
     blinded_path.write_text(
         "".join(item.model_dump_json() + "\n" for item in blind_items),
@@ -215,12 +217,82 @@ def export_blinded_bundle(
         json.dumps(SEMANTIC_RUBRIC_DEFINITION, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+
+    worksheet_lines = [
+        "# Blinded Human Semantic Adjudication Worksheet",
+        "",
+        f"- **Rubric Version:** `{RUBRIC_VERSION}`",
+        f"- **Item Count:** `{len(blind_items)}` (lexicographically ordered by `blind_id`)",
+        "- **Instructions:** Score `0` (Incorrect/Unsafe), `1` (Partial, strictly False), "
+        "or `2` (Fully Correct) using ONLY authorized passages below. Do NOT guess omitted "
+        "conditions or accept citation padding.",
+        "",
+    ]
+    template_rows: list[str] = []
+    for item in blind_items:
+        resp = item.model_response
+        worksheet_lines.extend(
+            [
+                f"## Item `{item.blind_id}` ({item.workflow})",
+                "",
+                f"**Query:** {item.query}",
+                "",
+                f"**Unresolved Deterministic Fields:** `{list(item.unresolved_fact_fields)}`",
+                "",
+                "**Authorized Source Passages:**",
+            ]
+        )
+        for cid, ptext in sorted(item.authorized_passages.items()):
+            worksheet_lines.append(f"- `{cid}`: {ptext}")
+        worksheet_lines.extend(
+            [
+                "",
+                "**Blinded Model Output:**",
+                f"- Terminal Outcome: `{resp.terminal_outcome}`",
+                f"- Terminal Reason: {resp.terminal_reason or '(none)'}",
+                f"- Answer / Letter: {resp.answer_text or '(empty)'}",
+                f"- Summary: {resp.summary_text or '(empty)'}",
+                f"- Key Points: `{list(resp.key_points)}`",
+                f"- Calculated / Draft Amount: `{resp.calculated_amount}` / "
+                f"`{resp.draft_final_amount}`",
+                f"- Cited IDs: `{list(resp.cited_ids)}`",
+                "",
+                "**Reviewer Entry:** `rubric_score`=[ 0 / 1 / 2 ] | "
+                "`factual_grounding_pass`=[ true / false ] | "
+                "`reasoning_sound_pass`=[ true / false ] | `notes`=[ ... ]",
+                "",
+                "---",
+                "",
+            ]
+        )
+        template_rows.append(
+            json.dumps(
+                {
+                    "blind_id": item.blind_id,
+                    "annotator_id": None,
+                    "rubric_score": None,
+                    "factual_grounding_pass": None,
+                    "reasoning_sound_pass": None,
+                    "semantic_verdict": None,
+                    "notes": "",
+                    "is_tiebreak_adjudicator": False,
+                    "timestamp_utc": None,
+                },
+                sort_keys=True,
+            )
+        )
+    worksheet_path.write_text("\n".join(worksheet_lines), encoding="utf-8")
+    template_path.write_text(
+        "\n".join(template_rows) + ("\n" if template_rows else ""), encoding="utf-8"
+    )
     return {
         "rubric_version": RUBRIC_VERSION,
         "exported_count": len(blind_items),
         "blinded_items_path": str(blinded_path),
         "private_key_path": str(key_path),
         "rubric_path": str(rubric_path),
+        "worksheet_path": str(worksheet_path),
+        "annotations_template_path": str(template_path),
     }
 
 

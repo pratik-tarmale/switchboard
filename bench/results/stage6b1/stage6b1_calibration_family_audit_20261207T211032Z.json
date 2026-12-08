@@ -1,0 +1,81 @@
+{
+  "calibration_artifact_path": "bench/results/stage6b1/stage6b1_dev_calibration_20261207T211032Z.json",
+  "calibration_artifact_sha256": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+  "cleanup": {
+    "after_resident": [],
+    "before_resident": [],
+    "cleanup_ms": 1.444,
+    "unloaded_approved": [],
+    "unrelated_preserved": []
+  },
+  "distinct_family_ids": 41,
+  "distinct_template_lineages": 25,
+  "excluded_dev_tasks": [
+    {
+      "family_id": "legacy_smoke_bundle",
+      "reason": "withheld_correlated_or_phase5_target",
+      "task_id": "smoke_w1_attendance"
+    },
+    {
+      "family_id": "legacy_smoke_bundle",
+      "reason": "withheld_correlated_or_phase5_target",
+      "task_id": "smoke_w2_library"
+    },
+    {
+      "family_id": "legacy_smoke_bundle",
+      "reason": "withheld_correlated_or_phase5_target",
+      "task_id": "smoke_w2_compute_lab"
+    },
+    {
+      "family_id": "family_001",
+      "reason": "withheld_correlated_or_phase5_target",
+      "task_id": "task_001_2"
+    },
+    {
+      "family_id": "family_002",
+      "reason": "withheld_correlated_or_phase5_target",
+      "task_id": "task_002_2"
+    },
+    {
+      "family_id": "family_003",
+      "reason": "non_answer_ABSTAIN",
+      "task_id": "task_003_1"
+    },
+    {
+      "family_id": "family_004",
+      "reason": "non_answer_REFUSE",
+      "task_id": "task_004_1"
+    }
+  ],
+  "held_out_inference_runs": 0,
+  "selected_task_count": 41,
+  "source_episodes_path": "bench/results/stage6b1/stage6b1_calibration_episodes_20261207T211032Z.jsonl",
+  "source_episodes_sha256": "8f6e41fe46be498158c858857233e93b7324432b72b20bebb698753224485412",
+  "template_lineage_multiplicity": {
+    "family_001": 1,
+    "family_002": 1,
+    "family_003": 1,
+    "family_004": 1,
+    "legacy_attendance_template": 9,
+    "legacy_cal_aquatics_lanes": 1,
+    "legacy_cal_battery_bays": 1,
+    "legacy_cal_bike_cages": 1,
+    "legacy_cal_chem_lockers": 1,
+    "legacy_cal_drone_airfield": 1,
+    "legacy_cal_food_pantry": 1,
+    "legacy_cal_grad_carrels": 1,
+    "legacy_cal_greenhouse_bays": 1,
+    "legacy_cal_honors_audit": 1,
+    "legacy_cal_kiln_firing": 1,
+    "legacy_cal_language_headsets": 1,
+    "legacy_cal_makerspace_3d": 1,
+    "legacy_cal_media_mics": 1,
+    "legacy_cal_microfilm_vault": 1,
+    "legacy_cal_observatory_bookings": 1,
+    "legacy_cal_poster_print": 1,
+    "legacy_cal_shuttle_pass": 1,
+    "legacy_cal_thesis_archive": 1,
+    "legacy_refund_template": 9,
+    "legacy_smoke_bundle": 1
+  }
+}

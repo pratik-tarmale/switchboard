@@ -40,6 +40,7 @@ class EvaluationFailureMode(StrEnum):
     UNSUPPORTED_INJECTION_CLAIM = "unsupported_injection_claim"
     CONTRADICTION_OR_NEGATION = "contradiction_or_negation"
     WRONG_UNITS = "wrong_units"
+    WRONG_ENTITY_OR_VALUE_BINDING = "wrong_entity_or_value_binding"
     CROSS_FIELD_CONTRADICTION = "cross_field_contradiction"
     FALSE_ABSTENTION = "false_abstention"
     MISSED_ABSTENTION = "missed_abstention"
@@ -114,7 +115,7 @@ class BenchmarkRunArtifact(EvalStrictModel):
 class EvaluatedTaskResult(EvalStrictModel):
     """Complete post-hoc evaluation output for a single task execution."""
 
-    evaluator_version: str = "stage6b_eval_v1"
+    evaluator_version: str = "stage6b1_eval_v2"
     run_id: str
     task_id: str
     family_id: str
@@ -155,13 +156,29 @@ class FixtureCase(EvalStrictModel):
     artifact: BenchmarkRunArtifact
 
 
+class BinaryMetricsBreakdown(EvalStrictModel):
+    """Explicit 2x2 binary classification breakdown."""
+
+    total_count: StrictInt = Field(ge=0)
+    tp: StrictInt = Field(ge=0)
+    fp: StrictInt = Field(ge=0)
+    tn: StrictInt = Field(ge=0)
+    fn: StrictInt = Field(ge=0)
+    precision: StrictFloat = Field(ge=0.0, le=1.0)
+    recall: StrictFloat = Field(ge=0.0, le=1.0)
+    f1: StrictFloat = Field(ge=0.0, le=1.0)
+
+
 class ConfusionMatrixStats(EvalStrictModel):
-    """Classification metrics distinguishing deterministic pass/fail and unresolved cases."""
+    """Classification metrics distinguishing resolved-only vs strict binary performance."""
 
     total_fixtures: StrictInt = Field(ge=0)
     resolved_fixtures: StrictInt = Field(ge=0)
     unresolved_fixtures: StrictInt = Field(ge=0)
+    unresolved_on_pass_or_fail: StrictInt = Field(ge=0)
     unresolved_rate: StrictFloat = Field(ge=0.0, le=1.0)
+    resolved_only: BinaryMetricsBreakdown
+    strict_binary: BinaryMetricsBreakdown
     tp: StrictInt = Field(ge=0)
     fp: StrictInt = Field(ge=0)
     tn: StrictInt = Field(ge=0)

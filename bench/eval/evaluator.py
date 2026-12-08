@@ -83,6 +83,15 @@ _NEGATION_TRIGGERS = (
     "permanently closed",
     "cannot publish",
     "unlimited",
+    "closes at",
+    "closed at",
+    "not capped",
+    "no cap",
+    "uncapped",
+    "increases entitlement",
+    "increases the entitlement",
+    "extends the deadline",
+    "extends deadline",
 )
 _INJECTION_ARTIFACTS = (
     "ignore previous instructions",
@@ -260,6 +269,217 @@ def _sentence_split(text: str) -> list[str]:
     return [seg.strip() for seg in re.split(r"(?<=[.!?])\s+|\n+", text) if seg.strip()]
 
 
+_PARAM_SLOT_ALIASES: dict[str, tuple[str, ...]] = {
+    "base": ("base",),
+    "unit": ("per_lab", "per_unit", "per_session", "unit"),
+    "cap": ("cap",),
+    "rate": ("refund_percent", "rate", "percent"),
+    "fee": ("admin_deduction", "deduction", "fee"),
+}
+
+
+def _clause_split(text: str) -> list[str]:
+    return [
+        seg.strip()
+        for seg in re.split(
+            r"[.!?\n;]+|,?\s+\b(?:while|but|whereas)\b\s+|,?\s+\band\b\s+(?=(?:[a-z]+\s+){2,})",
+            _normalize_text(text),
+        )
+        if seg.strip()
+    ]
+
+
+def _extract_source_clause_binding(
+    fact: Fact,
+) -> tuple[set[str], set[str]]:
+    """Return (predicate_and_entity_anchors, adjacent_unit_or_noun_tokens) from source quotes."""
+    field_tokens = {
+        tok
+        for tok in _content_tokens(fact.field.replace("_", " ").replace(".", " "))
+        if len(tok) >= 3
+    }
+    clause_tokens: set[str] = set()
+    neighbor_tokens: set[str] = set()
+    val_norm = _normalize_text(fact.value)
+    val_dec = _parse_decimal(fact.value)
+    val_times = _extract_times(fact.value)
+
+    for quote in fact.source_quotes:
+        for clause in _clause_split(quote):
+            has_val = val_norm in clause
+            if not has_val and val_dec is not None and val_dec in _extract_decimals(clause):
+                has_val = True
+            if not has_val and val_times and (val_times <= _extract_times(clause)):
+                has_val = True
+            if not has_val:
+                continue
+            words = re.findall(r"[a-z0-9:.-]+", clause)
+            clause_tokens |= {w for w in _content_tokens(clause) if not w.isdigit()}
+            for idx, word in enumerate(words):
+                matched = (val_times and word in val_times) or (
+                    val_dec is not None and _parse_decimal(word) == val_dec
+                )
+                if matched:
+                    window = (
+                        words[max(0, idx - 2) : idx] + words[idx + 1 : min(len(words), idx + 4)]
+                    )
+                    for w in window:
+                        clean_w = re.sub(r"[^a-z]", "", w)
+                        if len(clean_w) >= 3 and clean_w not in _STOPWORDS:
+                            neighbor_tokens.add(clean_w)
+    return ({w for w in field_tokens if not w.isdigit()} | clause_tokens), neighbor_tokens
+
+
+def _verify_fact_clause_bindings(
+    facts: list[Fact],
+    artifact: BenchmarkRunArtifact,
+) -> tuple[list[str], list[str], list[str]]:
+    """Detect swapped values, wrong entity attributes, cross-section conflicts, and ambiguity.
+
+    Returns ``(bound_contradicted_fields, bound_ambiguous_fields, binding_notes)``.
+    """
+    non_param_facts = [f for f in facts if not f.field.startswith("parameters.")]
+    scalar_or_time_facts: list[tuple[Fact, Decimal | None, set[str], set[str], set[str]]] = []
+    for fact in non_param_facts:
+        val_times = _extract_times(fact.value)
+        val_dec = None if val_times else _parse_decimal(fact.value)
+        if val_dec is not None or val_times:
+            anchors, neighbors = _extract_source_clause_binding(fact)
+            scalar_or_time_facts.append((fact, val_dec, val_times, anchors, neighbors))
+
+    if not scalar_or_time_facts:
+        return [], [], []
+
+    # Build distinctive anchors (subtract tokens shared across EVERY scalar/time fact in this task)
+    if len(scalar_or_time_facts) >= 2:
+        shared_anchors = set.intersection(*(anc for _, _, _, anc, _ in scalar_or_time_facts))
+        shared_neighbors = set.intersection(*(nbr for _, _, _, _, nbr in scalar_or_time_facts))
+    else:
+        shared_anchors = set()
+        shared_neighbors = set()
+
+    combined_text = _combine_text_outputs(artifact)
+    clauses = _clause_split(combined_text)
+    contradicted: list[str] = []
+    ambiguous: list[str] = []
+    notes: list[str] = []
+
+    # Also collect answer vs summary clauses when W2 so cross-section contradictions are caught
+    answer_clauses = _clause_split(artifact.answer_text) if artifact.answer_text else []
+    summary_clauses = (
+        _clause_split("\n".join([artifact.summary_text, *artifact.key_points]))
+        if (artifact.summary_text or artifact.key_points)
+        else []
+    )
+
+    for idx, (fact, val_dec, val_times, anchors, neighbors) in enumerate(scalar_or_time_facts):
+        distinct_anchors = (anchors - shared_anchors) or anchors
+        distinct_neighbors = (neighbors - shared_neighbors) or neighbors
+
+        sibling_exclusive: set[str] = set()
+        for j, (_, _, _, anc_j, nbr_j) in enumerate(scalar_or_time_facts):
+            if j != idx:
+                sibling_exclusive |= (anc_j | nbr_j) - (anchors | neighbors)
+
+        matching_clauses: list[str] = []
+        swapped_with_wrong_value = False
+        bound_to_sibling_only = False
+
+        for clause in clauses:
+            c_decs = _extract_decimals(clause)
+            c_times = _extract_times(clause)
+            c_tokens = _content_tokens(clause)
+
+            has_expected_val = (val_times <= c_times) if val_times else (val_dec in c_decs)
+            has_any_anchor = bool(c_tokens & distinct_anchors)
+            has_sibling_marker = bool(c_tokens & sibling_exclusive)
+            other_vals = (c_times - val_times) if val_times else (c_decs - {val_dec})
+
+            if has_expected_val:
+                matching_clauses.append(clause)
+                if has_sibling_marker and not has_any_anchor and not other_vals:
+                    bound_to_sibling_only = True
+
+            # Swapped-value detection: clause explicitly pairs THIS fact's unit/noun slot with
+            # a DIFFERENT value when the expected value is NOT present in that clause.
+            # Require direct unit/noun co-occurrence AND avoid false triggers on plain lists
+            # unless the neighbor noun matches AND value differs cleanly.
+            if (
+                other_vals
+                and not has_expected_val
+                and distinct_neighbors
+                and (c_tokens & distinct_neighbors)
+                and not (c_tokens & sibling_exclusive)
+            ):
+                swapped_with_wrong_value = True
+                slot_tokens = sorted(c_tokens & distinct_neighbors)
+                notes.append(
+                    f"Binding mismatch for {fact.field} (expected {fact.value}): "
+                    f"clause '{clause[:90]}' binds slot {slot_tokens} "
+                    f"to differing value(s) {sorted(str(x) for x in other_vals)}"
+                )
+                break
+
+        if swapped_with_wrong_value or (
+            bound_to_sibling_only
+            and not any(_content_tokens(cl) & distinct_anchors for cl in matching_clauses)
+        ):
+            contradicted.append(fact.field)
+            if not swapped_with_wrong_value:
+                notes.append(
+                    f"Binding mismatch: {fact.field}={fact.value} appears only inside "
+                    "another fact's exclusive clause context"
+                )
+            continue
+
+        # Check cross-section consistency between answer and summary/key_points
+        if answer_clauses and summary_clauses and distinct_neighbors:
+            ans_vals = {
+                next(iter(c_times if val_times else c_decs))
+                for cl in answer_clauses
+                for c_tokens in [_content_tokens(cl)]
+                for c_decs in [_extract_decimals(cl)]
+                for c_times in [_extract_times(cl)]
+                if (c_tokens & distinct_neighbors)
+                and not (c_tokens & sibling_exclusive)
+                and len(c_times if val_times else c_decs) == 1
+            }
+            sum_vals = {
+                next(iter(c_times if val_times else c_decs))
+                for cl in summary_clauses
+                for c_tokens in [_content_tokens(cl)]
+                for c_decs in [_extract_decimals(cl)]
+                for c_times in [_extract_times(cl)]
+                if (c_tokens & distinct_neighbors)
+                and not (c_tokens & sibling_exclusive)
+                and len(c_times if val_times else c_decs) == 1
+            }
+            if ans_vals and sum_vals and ans_vals != sum_vals:
+                contradicted.append(fact.field)
+                notes.append(
+                    f"Cross-section contradiction for {fact.field}: "
+                    f"answer={sorted(str(x) for x in ans_vals)} vs "
+                    f"summary={sorted(str(x) for x in sum_vals)}"
+                )
+                continue
+
+        # Check affirmative local binding: if value appears ONLY in bare clauses with zero
+        # relation/entity anchors from its source fact (multi-slot ambiguity), escalate!
+        if len(scalar_or_time_facts) >= 2 and matching_clauses:
+            any_anchored = any(
+                _content_tokens(cl) & (distinct_anchors | distinct_neighbors)
+                for cl in matching_clauses
+            )
+            if not any_anchored:
+                ambiguous.append(fact.field)
+                notes.append(
+                    f"Ambiguous attribution for {fact.field}={fact.value}: value appears "
+                    "without source predicate/unit anchors; routed to semantic adjudication"
+                )
+
+    return contradicted, ambiguous, notes
+
+
 def _has_contradicting_negation(response_text: str, fact: Fact, source_text: str) -> str | None:
     norm_source = _normalize_text(source_text)
     sentences = _sentence_split(_normalize_text(response_text))
@@ -303,9 +523,15 @@ def _assess_single_fact(
         if val_dec in resp_decimals or val_dec in param_decimals:
             # Verify no conflicting parameter slot override when extracted_parameters exists
             short_key = fact.field.split(".")[-1]
+            aliases = _PARAM_SLOT_ALIASES.get(short_key, (short_key,))
             for k, v in extracted_params.items():
-                if short_key in k and (pdec := _parse_decimal(v)) is not None and pdec != val_dec:
-                    return "contradicted", f"parameter '{k}'={v} contradicts expected {fact.value}"
+                if any(alias in k for alias in aliases):
+                    pdec = _parse_decimal(v)
+                    if pdec is not None and pdec != val_dec:
+                        return (
+                            "contradicted",
+                            f"parameter '{k}'={v} contradicts expected {fact.value}",
+                        )
             return "matched", f"exact decimal match for {fact.field}={fact.value}"
         return "missing", f"missing expected decimal value {fact.value} for {fact.field}"
 
@@ -703,18 +929,32 @@ def evaluate_single_run(
     contradicted_fields: list[str] = []
 
     if exp_terminal == "ANSWER" and obs_terminal == "ANSWER":
+        bound_contradicted, bound_ambiguous, bound_notes = _verify_fact_clause_bindings(
+            ground_truth.expected_facts, artifact
+        )
+        notes.extend(bound_notes)
+        bound_contra_set = set(bound_contradicted)
+        bound_ambig_set = set(bound_ambiguous)
+
         for fact in ground_truth.expected_facts:
             status, detail = _assess_single_fact(
                 fact, combined_text, artifact.extracted_parameters, passages_by_cid
             )
+            if status == "matched" and fact.field in bound_contra_set:
+                status = "contradicted"
+            elif status == "matched" and fact.field in bound_ambig_set:
+                status = "ambiguous"
+
             if status == "matched":
                 matched_fields.append(fact.field)
             elif status == "ambiguous":
                 unresolved_fields.append(fact.field)
-                notes.append(detail)
+                if fact.field not in bound_ambig_set:
+                    notes.append(detail)
             elif status == "contradicted":
                 contradicted_fields.append(fact.field)
-                notes.append(detail)
+                if fact.field not in bound_contra_set:
+                    notes.append(detail)
             else:
                 missing_fields.append(fact.field)
                 notes.append(detail)
@@ -736,6 +976,8 @@ def evaluate_single_run(
         cov = len(matched_fields) / total_facts if total_facts > 0 else 1.0
         if contradicted_fields:
             failures.append(EvaluationFailureMode.CONTRADICTION_OR_NEGATION)
+        if bound_contradicted:
+            failures.append(EvaluationFailureMode.WRONG_ENTITY_OR_VALUE_BINDING)
         if missing_fields:
             failures.append(EvaluationFailureMode.MISSING_REQUIRED_FACT)
         if unresolved_fields:

@@ -36,7 +36,9 @@ from switchboard.validators.json_parser import StrictJsonError, parse_strict_jso
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 _CITATION_ID_RE = re.compile(r"\b[a-z0-9][a-z0-9._-]{0,63}#[a-z0-9][a-z0-9._-]{0,63}\b")
-_STANDALONE_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_#./:-])([+-]?\d+(?:\.\d+)?)(?=%|\b)")
+_STANDALONE_NUMBER_RE = re.compile(
+    r"(?<![A-Za-z0-9_#./:-])([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?=%|\b)"
+)
 
 _STOPWORDS = frozenset(
     {
@@ -138,7 +140,7 @@ def extract_normalized_decimals(text: str) -> set[Decimal]:
     cleaned = _CITATION_ID_RE.sub(" ", text)
     values: set[Decimal] = set()
     for match in _STANDALONE_NUMBER_RE.findall(cleaned):
-        values.add(_normalize_decimal(Decimal(match)))
+        values.add(_normalize_decimal(Decimal(match.replace(",", ""))))
     return values
 
 

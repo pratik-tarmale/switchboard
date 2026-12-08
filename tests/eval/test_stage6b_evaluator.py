@@ -53,23 +53,43 @@ def test_held_out_ground_truth_and_eval_blocked_by_default() -> None:
         load_corpus_doc_map(DATASET, "held_out")
 
 
-def test_all_24_validation_fixtures_and_confusion_matrix() -> None:
+def test_all_32_validation_fixtures_and_reconciled_metrics() -> None:
     records, stats = run_evaluator_fixture_validation(DATASET)
-    assert stats.total_fixtures == 24
-    assert stats.unresolved_fixtures == 1
-    assert stats.tp == 8
-    assert stats.tn == 15
-    assert stats.fp == 1
-    assert stats.fn == 0
-    assert stats.precision == 0.8889
-    assert stats.recall == 1.0
-    # 23 of 24 exact matches; fix_24 preserved honestly as known swapped-attribution FP
-    assert [r["fixture_id"] for r in records if not r["verdict_match"]] == [
-        "fix_24_boundary_swapped_numeric_attribution"
-    ]
-    assert (
-        stats.misclassifications[0]["fixture_id"] == "fix_24_boundary_swapped_numeric_attribution"
-    )
+    assert stats.total_fixtures == 32
+    assert stats.resolved_fixtures == 30
+    assert stats.unresolved_fixtures == 2
+    assert stats.unresolved_on_pass_or_fail == 0
+    # Reconciled resolved-only metrics (N=30: 8 PASS + 22 FAIL, excluding 2 UNRESOLVED)
+    assert stats.resolved_only.total_count == 30
+    assert stats.resolved_only.tp == 8 and stats.resolved_only.tn == 22
+    assert stats.resolved_only.fp == 0 and stats.resolved_only.fn == 0
+    assert stats.resolved_only.precision == 1.0 and stats.resolved_only.recall == 1.0
+    # Reconciled strict-binary metrics (N=32: UNRESOLVED treated conservative False)
+    assert stats.strict_binary.total_count == 32
+    assert stats.strict_binary.tp == 8 and stats.strict_binary.tn == 24
+    assert stats.strict_binary.fp == 0 and stats.strict_binary.fn == 0
+    assert stats.misclassifications == ()
+    assert len(records) == 32
+    # Check swapped-attribution, wrong-entity, exception-inversion, and ambiguous fixes
+    by_id = {r["fixture_id"]: r for r in records}
+    assert by_id["fix_24_boundary_swapped_numeric_attribution"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_25_swapped_w2_entities"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_26_wrong_entity_distractor"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_27_exception_inverted"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_28_negation_uncapped"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_29_cross_section_contradiction"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_30_wrong_units_km"]["observed_verdict"] == "FAIL"
+    assert by_id["fix_31_ambiguous_bare_values_unresolved"]["observed_verdict"] == "UNRESOLVED"
+    assert by_id["fix_32_w1_swapped_param_slots"]["observed_verdict"] == "FAIL"
+
+
+def test_comma_grouped_numbers_in_runtime_validator() -> None:
+    import switchboard.runtime  # noqa: F401
+    from switchboard.validators.workflow_validators import extract_normalized_decimals
+
+    parsed = extract_normalized_decimals("Total approved net refund is $1,160.00 USD.")
+    assert parsed == {extract_normalized_decimals("1160.00").pop()}
+    assert extract_normalized_decimals("1,999.00") != parsed
 
 
 def test_evaluate_batch_rejects_cross_task_citation(tmp_path: Path) -> None:
@@ -122,6 +142,18 @@ def test_blinded_export_strips_leaky_metadata_and_reconciles_conflicts(tmp_path:
         dumped = json.dumps(item)
         for hidden in ("strategy", "model_tier", "latency", "task_id", "run_id", "regime", "P1-A"):
             assert hidden not in dumped
+    worksheet_text = Path(bundle["worksheet_path"]).read_text(encoding="utf-8")
+    for hidden in ("model_tier", "P1-A", "fix_01"):
+        assert hidden not in worksheet_text
+    template_lines = (
+        Path(bundle["annotations_template_path"]).read_text(encoding="utf-8").splitlines()
+    )
+    assert len(template_lines) == 3
+    for line in template_lines:
+        tpl = json.loads(line)
+        assert tpl["annotator_id"] is None
+        assert tpl["rubric_score"] is None
+        assert tpl["semantic_verdict"] is None
 
     keys = [
         BlindedKeyEntry.model_validate(entry)

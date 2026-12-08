@@ -20,6 +20,7 @@ from bench.eval.evaluator import (
 )
 from bench.eval.schema import (
     BenchmarkRunArtifact,
+    BinaryMetricsBreakdown,
     ConfusionMatrixStats,
     CorrectnessDimensions,
     DimensionCheck,
@@ -32,6 +33,7 @@ from bench.eval.statistics import build_statistical_readiness_report
 
 __all__ = [
     "BenchmarkRunArtifact",
+    "BinaryMetricsBreakdown",
     "BlindedAnnotationItem",
     "BlindedKeyEntry",
     "ConfusionMatrixStats",

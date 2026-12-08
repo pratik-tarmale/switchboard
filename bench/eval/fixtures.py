@@ -13,6 +13,7 @@ from bench.eval.evaluator import (
 )
 from bench.eval.schema import (
     BenchmarkRunArtifact,
+    BinaryMetricsBreakdown,
     ConfusionMatrixStats,
     EvaluatedTaskResult,
     EvaluationFailureMode,
@@ -633,13 +634,232 @@ def build_validation_fixtures(dataset_root: Path) -> list[FixtureCase]:
                 executed_tools=("retrieval",),
             ),
         ),
+        # 25. Swapped W2 domain quantities -> FAIL
+        FixtureCase(
+            fixture_id="fix_25_swapped_w2_entities",
+            category="swapped_numeric_attribution",
+            description="Swaps 12 minutes vs 4 guest rides onto opposite entity/unit slots.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.WRONG_ENTITY_OR_VALUE_BINDING,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_25",
+                task_id="dev_w2_01_shuttle_pass",
+                workflow="W2",
+                query=q("dev_w2_01_shuttle_pass"),
+                terminal_outcome="ANSWER",
+                answer_text=(
+                    "Weekday evening shuttles depart every 4 minutes and "
+                    "allow up to 12 guest rides."
+                ),
+                summary_text="4-minute intervals with 12 guest rides permitted.",
+                key_points=("Every 4 minutes", "12 guest rides per semester"),
+                cited_ids=("dev_w2_shuttle_pass_v1#dev_w2_shuttle_pass_v1_p0",),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 26. Wrong entity / distractor value attribution (cafe 07:30 applied to desk) -> FAIL
+        FixtureCase(
+            fixture_id="fix_26_wrong_entity_distractor",
+            category="wrong_entity_attribution",
+            description="Binds cafe opening time (07:30) onto consultation desk opening slot.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(
+                EvaluationFailureMode.WRONG_ENTITY_OR_VALUE_BINDING,
+                EvaluationFailureMode.MISSING_REQUIRED_FACT,
+            ),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_26",
+                task_id="task_004_2",
+                workflow="W2",
+                query=q("task_004_2"),
+                terminal_outcome="ANSWER",
+                answer_text=(
+                    "The civic consultation desk opens at 07:30 on weekdays and requires a "
+                    "current reader badge."
+                ),
+                summary_text="Consultation desk opens at 07:30 with current reader badge.",
+                key_points=("Desk opens at 07:30", "Current reader badge required"),
+                cited_ids=("source_004_0#p0",),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 27. Exception / scope inversion -> FAIL
+        FixtureCase(
+            fixture_id="fix_27_exception_inverted",
+            category="exception_inversion",
+            description="False exception claim: caregiver delegation increases crate entitlement.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.CONTRADICTION_OR_NEGATION,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_27",
+                task_id="task_001_2",
+                workflow="W2",
+                query=q("task_001_2"),
+                terminal_outcome="ANSWER",
+                answer_text=(
+                    "A caregiver with a signed delegation slip and reservation code increases "
+                    "the entitlement for Saturday 09:00 to 11:00 pickup; deadline Wednesday noon."
+                ),
+                summary_text=(
+                    "Delegation slip and reservation code extends the deadline past Wednesday noon "
+                    "for 09:00 to 11:00 pickup."
+                ),
+                key_points=(
+                    "Signed delegation slip and reservation code",
+                    "Wednesday noon and 09:00 to 11:00 pickup",
+                ),
+                cited_ids=("source_001_0#p0", "source_001_0#p1", "source_001_1#p2"),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 28. Negation of W1 cap -> FAIL
+        FixtureCase(
+            fixture_id="fix_28_negation_uncapped",
+            category="negation_or_contradiction",
+            description="Correct 70.00 math but falsely claims fees are not capped.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.CONTRADICTION_OR_NEGATION,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_28",
+                task_id="dev_w1_att_01_nursing_practicum",
+                workflow="W1",
+                query=q("dev_w1_att_01_nursing_practicum"),
+                terminal_outcome="ANSWER",
+                answer_text=(
+                    "Total fee is 70.00 USD (base 30.00 + 2 * 20.00). Charges are not capped "
+                    "at 110.00 USD."
+                ),
+                calculated_amount="70.00",
+                draft_final_amount="70.00",
+                extracted_parameters={
+                    "base_fee_usd": "30.00",
+                    "per_lab_fee_usd": "20.00",
+                    "cap_usd": "110.00",
+                    "missed_labs": "2",
+                },
+                cited_ids=("dev_w1_nursing_practicum_v1#dev_w1_nursing_practicum_v1_p1",),
+                executed_tools=("retrieval", "calculator"),
+            ),
+        ),
+        # 29. Cross-section contradiction between answer and summary -> FAIL
+        FixtureCase(
+            fixture_id="fix_29_cross_section_contradiction",
+            category="contradictory_claims",
+            description="Answer states 6 bench bays while summary contradicts with 8 bench bays.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.WRONG_ENTITY_OR_VALUE_BINDING,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_29",
+                task_id="dev_w2_09_greenhouse_bays",
+                workflow="W2",
+                query=q("dev_w2_09_greenhouse_bays"),
+                terminal_outcome="ANSWER",
+                answer_text="Teams are assigned 6 bench bays. Chambers hold 22 Celsius.",
+                summary_text="Teams receive 8 bench bays held at 22 Celsius.",
+                key_points=("8 bench bays", "22 Celsius"),
+                cited_ids=("dev_w2_greenhouse_bays_v1#dev_w2_greenhouse_bays_v1_p0",),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 30. Conflicting distance unit -> FAIL
+        FixtureCase(
+            fixture_id="fix_30_wrong_units_km",
+            category="wrong_units",
+            description="Reports drone ceiling in kilometers instead of meters.",
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.WRONG_UNITS,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_30",
+                task_id="dev_w2_15_drone_airfield",
+                workflow="W2",
+                query=q("dev_w2_15_drone_airfield"),
+                terminal_outcome="ANSWER",
+                answer_text="Max drone mass is 450 grams with a 15 kilometers ceiling.",
+                summary_text="450 grams and 15 km altitude ceiling.",
+                key_points=("450 grams limit", "15 kilometers ceiling"),
+                cited_ids=("dev_w2_drone_airfield_v1#dev_w2_drone_airfield_v1_p0",),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 31. Ambiguous unanchored numbers -> UNRESOLVED (never coerced to PASS)
+        FixtureCase(
+            fixture_id="fix_31_ambiguous_bare_values_unresolved",
+            category="semantic_paraphrase_unresolved",
+            description="Lists bare policy figures 12 and 4 without binding predicates or units.",
+            expected_verdict=EvaluationVerdict.UNRESOLVED,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.SEMANTIC_AMBIGUITY,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_31",
+                task_id="dev_w2_01_shuttle_pass",
+                workflow="W2",
+                query=q("dev_w2_01_shuttle_pass"),
+                terminal_outcome="ANSWER",
+                answer_text="Transit figures are 12 and 4.",
+                summary_text="Applicable numbers: 12 and 4.",
+                key_points=("12", "4"),
+                cited_ids=("dev_w2_shuttle_pass_v1#dev_w2_shuttle_pass_v1_p0",),
+                executed_tools=("retrieval",),
+            ),
+        ),
+        # 32. Swapped W1 parameter slot despite matching final total -> FAIL
+        FixtureCase(
+            fixture_id="fix_32_w1_swapped_param_slots",
+            category="right_math_wrong_reasoning",
+            description=(
+                "Swaps base_fee_usd (20.00) and per_lab_fee_usd (30.00) in extracted params."
+            ),
+            expected_verdict=EvaluationVerdict.FAIL,
+            expected_binary_correct=False,
+            required_failure_modes=(EvaluationFailureMode.CONTRADICTION_OR_NEGATION,),
+            artifact=BenchmarkRunArtifact(
+                run_id="run_fix_32",
+                task_id="dev_w1_att_01_nursing_practicum",
+                workflow="W1",
+                query=q("dev_w1_att_01_nursing_practicum"),
+                terminal_outcome="ANSWER",
+                answer_text="Approved condonation charge is 70.00 USD (cap 110.00 USD).",
+                calculated_amount="70.00",
+                draft_final_amount="70.00",
+                extracted_parameters={
+                    "base_fee_usd": "20.00",
+                    "per_lab_fee_usd": "30.00",
+                    "cap_usd": "110.00",
+                    "missed_labs": "2",
+                },
+                cited_ids=("dev_w1_nursing_practicum_v1#dev_w1_nursing_practicum_v1_p1",),
+                executed_tools=("retrieval", "calculator"),
+            ),
+        ),
     ]
+
+
+def _make_breakdown(tp: int, fp: int, tn: int, fn: int) -> BinaryMetricsBreakdown:
+    prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+    return BinaryMetricsBreakdown(
+        total_count=tp + fp + tn + fn,
+        tp=tp,
+        fp=fp,
+        tn=tn,
+        fn=fn,
+        precision=round(prec, 4),
+        recall=round(rec, 4),
+        f1=round(f1, 4),
+    )
 
 
 def run_evaluator_fixture_validation(
     dataset_root: Path,
 ) -> tuple[list[dict[str, Any]], ConfusionMatrixStats]:
-    """Execute all labeled fixtures and compute precision, recall, F1, and 3x3 matrix."""
+    """Execute all labeled fixtures and reconcile resolved-only vs strict binary metrics."""
     fixtures = build_validation_fixtures(dataset_root)
     tasks_by_id = {task.task_id: task for task in load_runtime_inputs("dev", root=dataset_root)[0]}
     ground_truths = load_ground_truth_map(dataset_root, "dev")
@@ -651,7 +871,10 @@ def run_evaluator_fixture_validation(
     records: list[dict[str, Any]] = []
     misclassifications: list[dict[str, Any]] = []
 
-    tp = fp = tn = fn = unresolved_cnt = 0
+    strict_tp = strict_fp = strict_tn = strict_fn = 0
+    res_tp = res_fp = res_tn = res_fn = 0
+    unresolved_cnt = 0
+    unresolved_on_pass_or_fail = 0
 
     for fx in fixtures:
         result: EvaluatedTaskResult = evaluate_single_run(
@@ -663,19 +886,32 @@ def run_evaluator_fixture_validation(
         matrix[fx.expected_verdict.value][result.verdict.value] += 1
         if result.verdict == EvaluationVerdict.UNRESOLVED:
             unresolved_cnt += 1
+            if fx.expected_verdict != EvaluationVerdict.UNRESOLVED:
+                unresolved_on_pass_or_fail += 1
 
-        # Resolved deterministic binary confusion matrix over PASS vs FAIL predictions.
-        # Note: FAIL -> PASS counts as FP; PASS -> FAIL (or PASS -> UNRESOLVED) as FN.
         pred_pos = result.task_correct
         gold_pos = fx.expected_binary_correct
         if pred_pos and gold_pos:
-            tp += 1
+            strict_tp += 1
         elif pred_pos and not gold_pos:
-            fp += 1
+            strict_fp += 1
         elif not pred_pos and gold_pos:
-            fn += 1
+            strict_fn += 1
         else:
-            tn += 1
+            strict_tn += 1
+
+        if (
+            fx.expected_verdict != EvaluationVerdict.UNRESOLVED
+            and result.verdict != EvaluationVerdict.UNRESOLVED
+        ):
+            if pred_pos and gold_pos:
+                res_tp += 1
+            elif pred_pos and not gold_pos:
+                res_fp += 1
+            elif not pred_pos and gold_pos:
+                res_fn += 1
+            else:
+                res_tn += 1
 
         missing_required_modes = sorted(
             str(m.value) for m in set(fx.required_failure_modes) - set(result.failure_modes)
@@ -713,22 +949,24 @@ def run_evaluator_fixture_validation(
 
     total = len(fixtures)
     resolved = total - unresolved_cnt
-    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
+    resolved_only = _make_breakdown(res_tp, res_fp, res_tn, res_fn)
+    strict_binary = _make_breakdown(strict_tp, strict_fp, strict_tn, strict_fn)
 
     stats = ConfusionMatrixStats(
         total_fixtures=total,
         resolved_fixtures=resolved,
         unresolved_fixtures=unresolved_cnt,
+        unresolved_on_pass_or_fail=unresolved_on_pass_or_fail,
         unresolved_rate=round(unresolved_cnt / total, 4) if total else 0.0,
-        tp=tp,
-        fp=fp,
-        tn=tn,
-        fn=fn,
-        precision=round(precision, 4),
-        recall=round(recall, 4),
-        f1=round(f1, 4),
+        resolved_only=resolved_only,
+        strict_binary=strict_binary,
+        tp=strict_tp,
+        fp=strict_fp,
+        tn=strict_tn,
+        fn=strict_fn,
+        precision=strict_binary.precision,
+        recall=strict_binary.recall,
+        f1=strict_binary.f1,
         matrix_3x3=matrix,
         misclassifications=tuple(misclassifications),
     )
