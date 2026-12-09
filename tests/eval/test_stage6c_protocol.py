@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from bench.protocol.journal import Journal, read_event_prefix
 from bench.protocol.manifest import (
     DATASET,
     FROZEN,
+    base_plan,
     build_plan,
     config,
     require_reviewed_tag,
@@ -33,10 +35,12 @@ from bench.runner.run_benchmark_v1 import run
 def test_matrix_repeat_counterbalance_and_identity() -> None:
     verify_freeze()
     plan = rows(FROZEN / "runs.jsonl")
-    assert len(plan) == len({r["run_id"] for r in plan}) == 4752
-    assert sum(r["variant"] in "ABCDEF" for r in plan) == 2592
-    counts = Counter((r["variant"], r["position"]) for r in plan)
-    assert max(counts.values()) - min(counts.values()) <= 1
+    assert len(plan) == len({r["run_id"] for r in plan}) == 6480
+    assert sum(r["phase"] == "base" for r in plan) == 2592
+    for panel in ["base", "no_escalation", "ablations", "retention"]:
+        cells = [r for r in plan if r.get("panel_id", "base") == panel]
+        counts = Counter((r["variant"], r["position"]) for r in cells)
+        assert max(counts.values()) == min(counts.values())
     cfg = config()
     assert build_plan(["z", "a"], cfg, split="dev") == build_plan(
         ["a", "z"], {**cfg, "variants": dict(reversed(list(cfg["variants"].items())))}, split="dev"
@@ -46,7 +50,13 @@ def test_matrix_repeat_counterbalance_and_identity() -> None:
     )
 
 
-def test_gate_precedes_output_or_executor_construction(tmp_path: Path) -> None:
+def test_gate_precedes_output_or_executor_construction(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def absent_tag(*args: object, **kwargs: object) -> str:
+        raise subprocess.CalledProcessError(128, ["git", "cat-file"])
+
+    monkeypatch.setattr("bench.protocol.manifest.subprocess.check_output", absent_tag)
     with pytest.raises(PermissionError):
         require_reviewed_tag()
     with pytest.raises(PermissionError):
@@ -54,6 +64,26 @@ def test_gate_precedes_output_or_executor_construction(tmp_path: Path) -> None:
     assert not (tmp_path / "must_not_exist").exists()
     with pytest.raises(PermissionError):
         inputs("held_out")
+
+
+def test_base_phase_is_exact_stable_projection_without_controls() -> None:
+    full = rows(FROZEN / "runs.jsonl")
+    base = base_plan(full)
+    assert len(base) == len({c["run_id"] for c in base}) == 2592
+    assert base == [c for c in full if c["phase"] == "base"]
+    assert Counter(c["variant"] for c in base) == dict.fromkeys("ABCDEF", 432)
+    assert [c["sequence"] for c in base] == sorted(c["sequence"] for c in base)
+
+
+def test_mock_base_batches_and_analysis_defer_controls(tmp_path: Path) -> None:
+    from bench.protocol.recompute import recompute
+
+    assert run(tmp_path, base_only=True, batch_size=2)["new"] == 2
+    assert run(tmp_path, base_only=True, batch_size=2)["already_complete"] == 2
+    journal_records = [json.loads(p.read_text()) for p in (tmp_path / "records").glob("*.json")]
+    assert all(r["cell"]["variant"] in "ABCDEF" for r in journal_records)
+    result = recompute(tmp_path, held_out=False, base_only=True)
+    assert result["completed"] == 4 and result["planned"] == 4
 
 
 def test_locked_runtime_dependencies_match_installed_environment() -> None:

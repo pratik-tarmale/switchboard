@@ -1,0 +1,19 @@
+{
+  "status": "METHOD_BLOCKED_BEFORE_TAG",
+  "planned_base": 2592,
+  "completed": 0,
+  "started": 0,
+  "pending": 2592,
+  "finalized_missing": 0,
+  "duplicates": 0,
+  "scored_pass": 0,
+  "scored_fail": 0,
+  "scored_unresolved": 0,
+  "accuracy": null,
+  "experimental_infrastructure_failures": 0,
+  "held_out_inference": 0,
+  "controls_executed": 0,
+  "genuine_human_annotations": 0,
+  "human_agreement": null,
+  "safe_current_resume_command": null
+}

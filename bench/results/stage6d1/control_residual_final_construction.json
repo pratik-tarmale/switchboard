@@ -1,0 +1,4 @@
+{
+  "status": "INFEASIBLE",
+  "stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 514\nbooleans: 514\nconflicts: 12522\nbranches: 220612\npropagations: 2664221\ninteger_propagations: 1731526\nrestarts: 7114\nlp_iterations: 0\nwalltime: 1.32035\nusertime: 1.32035\ndeterministic_time: 12.2792\ngap_integral: 0\n"
+}

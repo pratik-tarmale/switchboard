@@ -31,6 +31,7 @@ from switchboard.resource_guard import ResourcePolicy  # noqa: E402
 from switchboard.router import CostPolicy, RecoveryPolicyMode, stage0_p1_timings  # noqa: E402
 
 DOCUMENTS = (
+    "SCHEDULING_AMENDMENT.md",
     "PREREGISTRATION.md",
     "STATISTICAL_ANALYSIS_PLAN.md",
     "BENCHMARK_PROTOCOL.md",
@@ -241,6 +242,10 @@ def freeze(*, refresh: bool) -> None:
             "scripts/prepare_stage6c.py",
             "scripts/recompute_benchmark_v1.py",
             "scripts/verify_stage6c.py",
+            "scripts/audit_schedule.py",
+            "scripts/classify_schedule_failures.py",
+            "scripts/prove_panel_balance.py",
+            "scripts/run_stage6d.py",
             "specs/Switchboard_v3_Build_Spec.pdf",
             "bench/datasets/v1.0.0/SHA256SUMS.json",
             "uv.lock",
@@ -269,7 +274,9 @@ def freeze(*, refresh: bool) -> None:
         prior = revisions / (sha(path) + ".json")
         if not prior.exists():
             shutil.copyfile(path, prior)
-        path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        path.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
     else:
         write_new(path, manifest)
     print(f"Review freeze: {len(manifest['files'])} artifacts, sha256={sha(path)}; tag absent")

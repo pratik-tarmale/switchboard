@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-09T16:32:23.134041+00:00",
+  "files": {
+    "bench/results/stage6d2/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "bench/results/stage6d2/accepted_base_runs.jsonl": "49ed77836ab66f148341af5f400792860753f0065cabaa558646523c9ebdfa3b",
+    "bench/results/stage6d2/BENCHMARK_PROTOCOL.md": "023692af0de72bc5f66e8c522331c42044b274d4fb08d742d565428a74fa9ac8",
+    "bench/results/stage6d2/failure_classification.json": "8f370b992f197a8ca2c52ba10eb56d03a8f9af8bb1f86c198201952ffcb91706",
+    "bench/results/stage6d2/failure_classification_final.json": "32373e9103acb9741c2bfa8aab58e68ed3c92d6a563babaec3f737a3a7b4562a",
+    "bench/results/stage6d2/failure_classification_release.json": "32373e9103acb9741c2bfa8aab58e68ed3c92d6a563babaec3f737a3a7b4562a",
+    "bench/results/stage6d2/failure_classification_release_v3.json": "32373e9103acb9741c2bfa8aab58e68ed3c92d6a563babaec3f737a3a7b4562a",
+    "bench/results/stage6d2/full_panel_audit_final.json": "fe98fa46c7f11bea35d87e295c462d04685fc74bd1b59e5a07fcb2615823b2ea",
+    "bench/results/stage6d2/full_panel_audit_release.json": "fe98fa46c7f11bea35d87e295c462d04685fc74bd1b59e5a07fcb2615823b2ea",
+    "bench/results/stage6d2/full_panel_audit_release_v3.json": "fe98fa46c7f11bea35d87e295c462d04685fc74bd1b59e5a07fcb2615823b2ea",
+    "bench/results/stage6d2/hardware_preflight.json": "cdb505b63eda1844886338771bbfcfd0dee8d6328d0b93581b5dec2425dcf2af",
+    "bench/results/stage6d2/mathematical_balance_proof.json": "256d793a11ff6b0a8c17d4489f026f742447b8db0925959fd39d90330502d724",
+    "bench/results/stage6d2/minimum_imbalance_proof_final.json": "de503c222c1e7e84fddff0d73922ed84f8b8ef22cf5a2da031a4c7dc8d8df673",
+    "bench/results/stage6d2/minimum_imbalance_proof_release.json": "de503c222c1e7e84fddff0d73922ed84f8b8ef22cf5a2da031a4c7dc8d8df673",
+    "bench/results/stage6d2/minimum_imbalance_proof_release_v3.json": "de503c222c1e7e84fddff0d73922ed84f8b8ef22cf5a2da031a4c7dc8d8df673",
+    "bench/results/stage6d2/panel_audit_initial.json": "fe98fa46c7f11bea35d87e295c462d04685fc74bd1b59e5a07fcb2615823b2ea",
+    "bench/results/stage6d2/PREREGISTRATION.md": "c4b267efb182cbe7016f8ad8e963d9a9aecd50275455e1418962c7f4f70da07e",
+    "bench/results/stage6d2/prior_versions/STAGE_6D_REPORT_1889ad93824ba3ea55d03428ee6a042778169d5bca7a445c1d16a495d78c3c42.md": "1889ad93824ba3ea55d03428ee6a042778169d5bca7a445c1d16a495d78c3c42",
+    "bench/results/stage6d2/quality_gates.json": "d4d99c6eefd6dbbe0736e168e31ed755ca1353321265d411d83494c7e73affeb",
+    "bench/results/stage6d2/recovery_snapshot.zip": "1507bb0d4dfafb3d441072fb296ca00231fbdbbf3b3dd0b443f6085e08868407",
+    "bench/results/stage6d2/rejected_allocation.json": "ed69090c6e19627d501a3416531492760ba18d4bd6cbc10b7e4b5a8aeba1f8b7",
+    "bench/results/stage6d2/rejected_full_runs.jsonl": "513557efda471f12078bbfcc40c57b92e675c9be2e11ff709d094ad2c094412d",
+    "bench/results/stage6d2/release_quality_gates.json": "abf84c7c863152be376ce2679c1282731c164bdfb02cbcded714f4728f69159b",
+    "bench/results/stage6d2/release_quality_gates_v3.json": "9a00cb7894960da01e9044e79607d59dd632748baf8cb1ce04012e3890c6d952",
+    "bench/results/stage6d2/SCHEDULING_AMENDMENT.md": "e1726c76c4b54ef7b773f7bc7ad7d549a3cf0316f0e8cca0a2170b73663a482e",
+    "bench/results/stage6d2/STAGE_6D_REPORT.md": "1889ad93824ba3ea55d03428ee6a042778169d5bca7a445c1d16a495d78c3c42",
+    "bench/results/stage6d2/STATISTICAL_ANALYSIS_PLAN.md": "7221530632cd1fd6e2715192240fc8deaae07ee7bfa68992db46e2178e6ccb26"
+  }
+}

@@ -9,20 +9,15 @@ without it is rejected before input activation, output writes or model access.
 ## Frozen matrix and configuration
 
 `bench/configs/bench_v1/experiment.json` and `runs.jsonl` are authoritative.
-72 opaque held-out task identifiers x six base strategies x two regimes = 864
-base cells; three repeats yield 2,592 executions. E_noesc, E_minus_residency and
-E_minus_budget each add 432; E_keepalive0/F_keepalive0 add 864. Total: 4,752.
-The controller does not open held-out labels online. Static planning reads opaque
-IDs and verifies bytes; queries/documents activate only after the execution gate.
-
-Task order uses seed 20261208, variant permutation seed 20261209. All eleven
-variants occur in the same task/regime/repeat block. A cyclic Latin rotation
-advances one position per block; position counts differ by at most one across
-432 blocks. Regime order alternates with task index+repeat. Repeat order is 0,1,2;
-the model seed remains 42 across repeats, measuring timing/implementation variance
-without pretending different seeds make independent tasks. Stable run IDs hash
-the full configuration, split, task ID, regime, variant and repeat. No random
-seed or ordering is selected from outcomes.
+72 tasks x six base strategies x two regimes x three repeats = 2592 unchanged
+base cells. F/E_noesc adds 864, joint E/residency/budget ablations add 1296, and
+four-arm retention adds 1728. Total 6480, with 3888 control/reference cells. These
+are separately counterbalanced contiguous panels, not an eleven-position pool.
+Task/family/category identifiers determine schedule allocation; no outcomes do.
+The base schedule is stored byte-identically in base_runs.jsonl. Model seed 42
+and every scientific execution setting remain unchanged. Full row-level order,
+unique panel-reference identities and physical predecessor matrices are frozen
+in runs.jsonl and audited independently. See SCHEDULING_AMENDMENT.md for formulas.
 
 Primary settings: Qwen2.5 1.5B/7B instruct Q4_K_M, with digests
 `65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b`
@@ -130,3 +125,15 @@ preflight. It uses the same frozen execution engine with real inference, and has
 a separate namespace from simulated evidence. It cannot substitute a dev plan
 for the held-out matrix. Recovery/scoring retain genuine versus simulated mode;
 unknown provenance stays unknown. All modes refuse outputs inside the dataset.
+
+
+## Stage 6D.2 approved execution ordering
+
+Run only --base-only for the initial held-out phase. Each supervisor batch
+handles at most 72 new cells (12 complete six-strategy blocks); 36 batches cover
+the base. Future controls require explicit review/authorization and
+--controls-after-review, in a separate output namespace. That mode selects only
+controls, in frozen no-escalation, joint-ablation, retention panel order. The
+--controls-only recomputation mode uses that namespace. Do not replay base cells
+or references. Actual paired comparisons never cross panels. No held-out inference
+preceded this amendment. All original failed candidates remain preserved.

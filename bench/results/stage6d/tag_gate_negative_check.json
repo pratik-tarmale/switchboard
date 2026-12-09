@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "scripts/run_stage6d.py",
+    "--status"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\switchboard\\bench\\protocol\\manifest.py\", line 155, in require_reviewed_tag\n    if git(\"cat-file\", \"-t\", \"refs/tags/bench-v1\") != \"tag\":\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\switchboard\\bench\\protocol\\manifest.py\", line 150, in git\n    return subprocess.check_output(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\tarma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\tarma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'cat-file', '-t', 'refs/tags/bench-v1']' returned non-zero exit status 128.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\switchboard\\scripts\\run_stage6d.py\", line 404, in <module>\n    main()\n  File \"C:\\switchboard\\scripts\\run_stage6d.py\", line 255, in main\n    require_reviewed_tag()\n  File \"C:\\switchboard\\bench\\protocol\\manifest.py\", line 164, in require_reviewed_tag\n    raise PermissionError(\nPermissionError: Held-out execution requires reviewed annotated bench-v1; absent\n",
+  "expected_rejection": true,
+  "base_output_exists": false
+}

@@ -1,0 +1,12 @@
+{
+    "captured_utc":  "2026-12-08T11:15:09.8737896Z",
+    "remote_bench_v1":  {
+
+                        },
+    "ollama_residency":  {
+                             "models":  [
+
+                                        ]
+                         },
+    "remote_master":  "7f342de6452c83c57de6909696de87f567e1f3d1\trefs/heads/master"
+}

@@ -1,0 +1,107 @@
+{
+  "three_arm_exceptions": [
+    {
+      "blocks": 3,
+      "exact_position_count": 1,
+      "balanced_position_multisets": 2,
+      "minimum_max_predecessor_deviation": 1,
+      "optimal_predecessor_bounds": [
+        0,
+        2
+      ],
+      "witness_permutation_indices": [
+        0,
+        3,
+        4
+      ],
+      "permutations": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "argument": "Exact columns imply constant counts a on each forward row and b on each reverse row; a+b=k. Directed counts are 2a and 2b. Odd k forbids equality; nearest even counts k-1,k+1 attain the bound."
+    },
+    {
+      "blocks": 9,
+      "exact_position_count": 3,
+      "balanced_position_multisets": 4,
+      "minimum_max_predecessor_deviation": 1,
+      "optimal_predecessor_bounds": [
+        2,
+        4
+      ],
+      "witness_permutation_indices": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "permutations": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "argument": "Exact columns imply constant counts a on each forward row and b on each reverse row; a+b=k. Directed counts are 2a and 2b. Odd k forbids equality; nearest even counts k-1,k+1 attain the bound."
+    }
+  ],
+  "other_integer_remainders": "For m bins and N observations, exact equality requires m|N; otherwise floor(N/m),ceil(N/m) is the minimum range. Audited physical diagonal/off-diagonal exposure classes attain these bounds separately."
+}

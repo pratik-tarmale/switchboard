@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import importlib.metadata
 import json
-import random
 import subprocess
 import sys
 import tomllib
@@ -16,6 +15,21 @@ ROOT = Path(__file__).resolve().parents[2]
 FROZEN = ROOT / "bench/configs/bench_v1"
 DATASET = ROOT / "bench/datasets/v1.0.0"
 DATASET_SHA = "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212"
+BASE_VARIANTS = frozenset(("A", "B", "C", "D", "E", "F"))
+
+
+def base_plan(plan: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Stable projection: retain frozen identities/sequence, defer all named controls."""
+    return [cell for cell in plan if cell.get("phase", "base") == "base"]
+
+
+def cell_run_id(cell: dict[str, Any]) -> str:
+    core = {
+        k: cell[k] for k in ("task_id", "variant", "regime", "repeat", "split", "config_sha256")
+    }
+    if cell.get("phase") == "controls" and cell["variant"] in BASE_VARIANTS:
+        core["reference_panel"] = cell["panel_id"]
+    return "bv1_" + identity(core)[:48]
 
 
 def canonical(value: Any) -> str:
@@ -42,40 +56,34 @@ def rows(path: Path) -> list[dict[str, Any]]:
 
 
 def build_plan(task_ids: list[str], cfg: dict[str, Any], *, split: str) -> list[dict[str, Any]]:
-    """Order depends only on opaque IDs and declared seeds, never task contents or labels."""
-    ordered = sorted(task_ids)
-    random.Random(cfg["ordering_seed"]).shuffle(ordered)
-    variants = sorted(cfg["variants"])
-    random.Random(cfg["ordering_seed"] + 1).shuffle(variants)
+    """Deterministic phase-specific schedule from frozen metadata/certificate, never scores."""
+    from bench.protocol.scheduling import full_blocks
+
+    allocation = json.loads((FROZEN / "schedule_allocation.json").read_text())
     records: list[dict[str, Any]] = []
-    block = 0
-    for repeat in range(cfg["timing_repeats"]):
-        for index, task_id in enumerate(ordered):
-            regimes = list(cfg["regimes"])
-            if (index + repeat) % 2:
-                regimes.reverse()
-            for regime in regimes:
-                offset = block % len(variants)
-                for position, variant in enumerate(variants[offset:] + variants[:offset]):
-                    cell = {
-                        "task_id": task_id,
-                        "variant": variant,
-                        "regime": regime,
-                        "repeat": repeat,
-                        "split": split,
-                        "config_sha256": identity(cfg),
-                    }
-                    records.append(
-                        {
-                            **cell,
-                            "run_id": "bv1_" + identity(cell)[:48],
-                            "sequence": len(records),
-                            "block": block,
-                            "position": position,
-                            "model_seed": cfg["model_seed"],
-                        }
-                    )
-                block += 1
+    for block, row in enumerate(full_blocks(task_ids, cfg, allocation)):
+        for position, variant in enumerate(row["order"]):
+            cell = {
+                "task_id": row["task_id"],
+                "variant": variant,
+                "regime": row["regime"],
+                "repeat": row["repeat"],
+                "split": split,
+                "config_sha256": identity(cfg),
+            }
+            record = {
+                **cell,
+                "sequence": len(records),
+                "block": block,
+                "position": position,
+                "model_seed": cfg["model_seed"],
+                "phase": row["phase"],
+                "initial_model_residency": "approved_models_absent",
+            }
+            if row["phase"] == "controls":
+                record["panel_id"] = row["panel_id"]
+            record["run_id"] = cell_run_id(record)
+            records.append(record)
     return records
 
 
@@ -133,7 +141,10 @@ def verify_freeze(*, root: Path = ROOT) -> dict[str, Any]:
         [r["task_id"] for r in rows(DATASET / "held_out/tasks.jsonl")], cfg, split="held_out"
     )
     assert actual == expected, "Run plan is not the frozen counterbalanced matrix"
-    assert len(actual) == 4752 and len({r["run_id"] for r in actual}) == 4752
+    assert len(actual) == 6480 and len({r["run_id"] for r in actual}) == 6480
+    base_file = FROZEN / "base_runs.jsonl"
+    assert sha(base_file) == "49ed77836ab66f148341af5f400792860753f0065cabaa558646523c9ebdfa3b"
+    assert base_plan(actual) == rows(base_file), "Accepted base schedule changed"
     return dict(manifest)
 
 
@@ -159,3 +170,9 @@ def require_reviewed_tag() -> None:
             "Held-out execution requires reviewed annotated bench-v1; absent"
         ) from exc
     verify_freeze()
+    from scripts.audit_schedule import audit
+
+    allocation = json.loads((FROZEN / "schedule_allocation.json").read_text())
+    checked = audit(rows(FROZEN / "runs.jsonl"), config(), allocation["tasks"])
+    if not checked["passed"]:
+        raise PermissionError("Full schedule independent audit failed; held-out activation blocked")

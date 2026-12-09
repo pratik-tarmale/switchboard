@@ -1,0 +1,17 @@
+{
+  "starting_head": "d39a71d599fb5850574d0319585f1d0996d6d9b0",
+  "published_stage6d0_commit": "7f342de6452c83c57de6909696de87f567e1f3d1",
+  "accepted_freeze_sha256": "3cb6b40b078ba3b20a31ad308df45a111128331d0fbf178e89eb3bd253d22dbf",
+  "unaccepted_candidate_freeze_sha256": "a435b8f5830c5659adb040ee534f67a3d6e11bf20098bc1fae3a22857de9846b",
+  "frozen_artifacts": 100,
+  "candidate_hashes_verify": true,
+  "model_digests_verified": true,
+  "evaluator_version": "stage6c_eval_v4",
+  "dataset_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212",
+  "calibration_sha256": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+  "full_plan_sha256": "0ad131c24cb9a963677fd3e1d44a2c47f59fa44cb5a208924c48dd41aaf5f2b2",
+  "experiment_configuration_sha256": "0847093751e0e47bd3172ccb0eab8e330964ce09dea60c35fe8bcf0688ba654f",
+  "held_out_inference": 0,
+  "bench_v1_exists": false,
+  "acceptance": "BLOCKED_BY_BASE_PHASE_POSITION_IMBALANCE"
+}

@@ -2,11 +2,15 @@
   "files": {
     ".gitattributes": {
       "canonical_lf": false,
-      "sha256": "42aa65e4a2525ff695772fdd6080feae85c882fcb57e6a22fa541daee9a48c55"
+      "sha256": "383fed704210fad27aa131b46181a209bb4ce2ef738df13919773e797225a649"
     },
     ".python-version": {
       "canonical_lf": false,
       "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    "bench/configs/bench_v1/base_runs.jsonl": {
+      "canonical_lf": false,
+      "sha256": "49ed77836ab66f148341af5f400792860753f0065cabaa558646523c9ebdfa3b"
     },
     "bench/configs/bench_v1/calibration.json": {
       "canonical_lf": false,
@@ -22,7 +26,11 @@
     },
     "bench/configs/bench_v1/runs.jsonl": {
       "canonical_lf": false,
-      "sha256": "0ad131c24cb9a963677fd3e1d44a2c47f59fa44cb5a208924c48dd41aaf5f2b2"
+      "sha256": "2168e22707e35e505cce71fc605e4699be3488d5bce2f74aaffb7b92102bfc5d"
+    },
+    "bench/configs/bench_v1/schedule_allocation.json": {
+      "canonical_lf": false,
+      "sha256": "2ff50f69d5073bc54d3c6e1e94467585ff97fce0c47acbaeb4dbb6aa38d321d1"
     },
     "bench/configs/bench_v1/tag_candidate.json": {
       "canonical_lf": false,
@@ -102,7 +110,7 @@
     },
     "bench/protocol/analysis.py": {
       "canonical_lf": true,
-      "sha256": "f151a7395ef6a7d548a8aab0cca97ac68a5e39acbf21435493485c8eef0909a1"
+      "sha256": "a368b53a69f39dd17d35b3446694706e4a9e2dce19187bab3da561acb30fc65c"
     },
     "bench/protocol/diagnostics.py": {
       "canonical_lf": true,
@@ -122,11 +130,15 @@
     },
     "bench/protocol/manifest.py": {
       "canonical_lf": true,
-      "sha256": "8ed5505a00758d6970ea117d236407bdd9cc6a06f5e4e61959c09e937825c4eb"
+      "sha256": "ba075419d5f5f8fcafa3a94e4e239f98ab810f18f0d343e6995864f786a9afb7"
     },
     "bench/protocol/recompute.py": {
       "canonical_lf": true,
-      "sha256": "51ac34f1f807ed47de749dab5f34ac4232f8f6c09ed8d8daab612274906739dc"
+      "sha256": "3fd21843da32a14077141c2b822960d2e314cb2e2761aebef25995f7204218ed"
+    },
+    "bench/protocol/scheduling.py": {
+      "canonical_lf": true,
+      "sha256": "b485fa09d0e70587e7610dfd1e47119930a67df020a5ce112d950024974530b6"
     },
     "bench/runner/audit_stage3c.py": {
       "canonical_lf": true,
@@ -138,7 +150,7 @@
     },
     "bench/runner/run_benchmark_v1.py": {
       "canonical_lf": true,
-      "sha256": "5f6bda35c7cb110fd869d88e58b4aa4b343fb964564b9bb75e933ca98f6df26d"
+      "sha256": "4a891c25522d2bd1826290652e433cb950935b126cb6eea662d32b04b95005b9"
     },
     "bench/runner/run_stage2d_w1_smoke.py": {
       "canonical_lf": true,
@@ -198,11 +210,11 @@
     },
     "docs/BENCHMARK_PROTOCOL.md": {
       "canonical_lf": false,
-      "sha256": "7133474783b71ef755ab7873fa398164ad3cc5be65c97263f9fd64544703af1b"
+      "sha256": "a241fc03a07e4d2c29980368def256ac2232a7391a6a99fe86dd6972129f804a"
     },
     "docs/BENCHMARK_REPRODUCE.md": {
       "canonical_lf": false,
-      "sha256": "68df539b5c21488d172d8909d489be729acf3c744fb95d8d1a4c09b77173da6f"
+      "sha256": "d3db69753e13c861cec0bd7fc605ff168e8453d0d2e289441c829e10d77ad47a"
     },
     "docs/BLINDED_REVIEW_INSTRUCTIONS.md": {
       "canonical_lf": false,
@@ -210,11 +222,15 @@
     },
     "docs/PREREGISTRATION.md": {
       "canonical_lf": false,
-      "sha256": "73d9923efdbc1c1fb8cf16303cbb20b368685147b4819feae20c6b472aaacd97"
+      "sha256": "123a444540e819403606c7bab9f5219cb7fbb91de232aeef0ba47ac958585c83"
+    },
+    "docs/SCHEDULING_AMENDMENT.md": {
+      "canonical_lf": false,
+      "sha256": "d558a8fbc2534f469c96053aacb9ec350a83388d6ef0318d0688ec4ce9db3d03"
     },
     "docs/STATISTICAL_ANALYSIS_PLAN.md": {
       "canonical_lf": false,
-      "sha256": "b6778030ba20090bd26f6cb7bf716085ead45156f712a34efe6f1dee67fa5f64"
+      "sha256": "820fa0611a6019878b008c809a3ee335ba155079650bdae1a786ad6e1f69cf5f"
     },
     "docs/adr/0029-final-methodology-and-preregistration.md": {
       "canonical_lf": false,
@@ -224,13 +240,29 @@
       "canonical_lf": false,
       "sha256": "6b4ad2d79e1482a0f7ae16771b0e596d6c1aee6fb417e28db26506987a77400d"
     },
+    "scripts/audit_schedule.py": {
+      "canonical_lf": true,
+      "sha256": "b66bff5d8c4497396ed0804f311c56e804e00ec89a61c5cc9b27409e75f190ba"
+    },
+    "scripts/classify_schedule_failures.py": {
+      "canonical_lf": true,
+      "sha256": "01413ae376023dc57dc7903b6c6340ec5ff481050c697a8b72db86054ad096c9"
+    },
     "scripts/prepare_stage6c.py": {
       "canonical_lf": true,
-      "sha256": "c2ec5bfceb9fe9787c3f0f3aa1cdb62a53ddec30515378facedb6fc13bdb7ef2"
+      "sha256": "8cca6e30d47e68b646e76028b9aa91cf4500543ab6a68852837bae01407a0ea3"
+    },
+    "scripts/prove_panel_balance.py": {
+      "canonical_lf": true,
+      "sha256": "d39e36e982da492ab2a163e77996fe2f5dfdf9118e4bc3d0d985abf78c5e6bdb"
     },
     "scripts/recompute_benchmark_v1.py": {
       "canonical_lf": true,
-      "sha256": "57413d2963b3e0b55393d2780777d5d470943ce281b9f8a4c5b83725be0994bc"
+      "sha256": "35d3c85a24ffb1c08eabbcaf5fdb6bb9ac8ddd296d943ae30515438139f8943e"
+    },
+    "scripts/run_stage6d.py": {
+      "canonical_lf": true,
+      "sha256": "87611e891c2d3c73a428be448355a2eebdd6692588a0af766bbed2e4f0e4b8f3"
     },
     "scripts/verify_stage6c.py": {
       "canonical_lf": true,
@@ -428,6 +460,7 @@
     "bench/protocol/journal.py",
     "bench/protocol/manifest.py",
     "bench/protocol/recompute.py",
+    "bench/protocol/scheduling.py",
     "bench/runner/audit_stage3c.py",
     "bench/runner/benchmark_adapter.py",
     "bench/runner/run_benchmark_v1.py",

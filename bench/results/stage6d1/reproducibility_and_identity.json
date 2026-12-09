@@ -1,0 +1,16 @@
+{
+  "metadata_matches_frozen_dataset_identifiers": true,
+  "reproducible_from_metadata_certificate_and_seed": true,
+  "ordering_independent_of_input_task_id_order": true,
+  "run_identity_set_unchanged": true,
+  "experiment_configuration_matches_HEAD": true,
+  "dataset_manifest_sha256": "834cde1b2c6281e33bdeb14f9398453196cefef86f7115e972b5fa12c0c92212",
+  "calibration_sha256": "f702a360c88151607646fc41d6c12b555d6abb8d0b87516c315ba5462d05aaa4",
+  "candidate_manifest_sha256": "b81b3284e659b75ba42f88bfd56d436a47bce2af320d6c460c01e7854a571160",
+  "candidate_artifacts": 105,
+  "raw_full_schedule_sha256": "513557efda471f12078bbfcc40c57b92e675c9be2e11ff709d094ad2c094412d",
+  "raw_base_schedule_sha256": "49ed77836ab66f148341af5f400792860753f0065cabaa558646523c9ebdfa3b",
+  "allocation_sha256": "ed69090c6e19627d501a3416531492760ba18d4bd6cbc10b7e4b5a8aeba1f8b7",
+  "held_out_executions_started": 0,
+  "bench_v1_exists": false
+}

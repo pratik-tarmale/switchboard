@@ -1,0 +1,17 @@
+import itertools,json,math,time
+from pathlib import Path
+from ortools.sat.python import cp_model
+P=list(itertools.permutations(range(5)))
+keys=[('p',a,p) for a in range(5) for p in range(5)]+[('e',a,b) for a in range(5) for b in range(5) if a!=b]
+M=[[int(p[b]==a) if k=='p' else int((a,b) in set(zip(p,p[1:]))) for k,a,b in keys] for p in P]
+groups=[(r,g) for r in range(3) for g in range(2)]
+m=cp_model.CpModel();x=[[m.new_int_var(0,2,f'x{i}_{j}') for j in range(120)] for i in range(6)]
+for row in x:m.add(sum(row)==2)
+strata=[list(range(6))]+[[i for i,(r,g) in enumerate(groups) if g==gg] for gg in range(2)]+[[i for i,(r,g) in enumerate(groups) if r==rr] for rr in range(3)]+[[i] for i in range(6)]
+for ids in strata:
+ n=2*len(ids)
+ for k in range(45):m.add_linear_constraint(sum(x[i][j] for i in ids for j in range(120) if M[j][k]),0 if len(ids)==2 else n//5,2 if len(ids)==2 else math.ceil(n/5))
+s=cp_model.CpSolver();s.parameters.num_search_workers=8;s.parameters.random_seed=20261208;s.parameters.max_deterministic_time=60;s.parameters.max_time_in_seconds=90
+status=s.solve(m);out={'status':s.status_name(status),'stats':s.response_stats()}
+if status in [cp_model.OPTIMAL,cp_model.FEASIBLE]:out['orders']=[{'repeat':r,'regime':['P1-A','P1-B'][g],'counts':[s.value(v) for v in x[i]]} for i,(r,g) in enumerate(groups)]
+Path('bench/results/stage6d1/control_residual_attempt.json').write_text(json.dumps(out,indent=2));print(out['status'],flush=True)

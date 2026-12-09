@@ -1,0 +1,46 @@
+import json,itertools,math
+from pathlib import Path
+from collections import defaultdict,Counter
+from ortools.sat.python import cp_model
+b=Path('bench/results/stage6d1');meta=[r for r in json.loads((b/'allocation_metadata.json').read_text()) if r['split']=='held_out'];cats=sorted({r['major_category'] for r in meta});fams={c:sorted({r['family_id'] for r in meta if r['major_category']==c}) for c in cats};members={f:sorted(r['task_id'] for r in meta if r['family_id']==f) for c in cats for f in fams[c]};P=list(itertools.permutations(range(5)))
+axes=[(),('regime',),('repeat',),('regime','repeat'),('major_category',),('major_category','regime'),('major_category','repeat'),('major_category','regime','repeat'),('family_id',),('family_id','regime'),('family_id','repeat'),('family_id','regime','repeat')]
+blocks=[t|{'repeat':r,'regime':g} for r in range(3) for g in ['P1-A','P1-B'] for t in meta];groups=defaultdict(list)
+for i,v in enumerate(blocks):
+ for a in axes:groups[a,tuple(v[k] for k in a)].append(i)
+M={}
+for ci,c in enumerate(cats):
+ for j,p in enumerate(P):
+  for i,v in enumerate(blocks):
+   if v['major_category']!=c:continue
+   f=fams[c].index(v['family_id']);t=members[v['family_id']].index(v['task_id']);o=(f+t+2*v['repeat']+3*['P1-A','P1-B'].index(v['regime']))%5
+   M[ci,j,i]=tuple((k+o)%5 for k in p)
+m=cp_model.CpModel();x=[[m.new_bool_var(f'{i}_{j}') for j in range(120)] for i in range(4)]
+for row in x:m.add_exactly_one(row)
+for j,p in enumerate(P):
+ if p[0]!=0:m.add(x[0][j]==0)
+for (axes,key),ids in groups.items():
+ for a in range(5):
+  for pos in range(5):
+   terms=[]
+   for ci,c in enumerate(cats):
+    local=[i for i in ids if blocks[i]['major_category']==c]
+    for j in range(120):
+     n=sum(M[ci,j,i][pos]==a for i in local)
+     if n:terms.append(n*x[ci][j])
+   m.add_linear_constraint(sum(terms),len(ids)//5,math.ceil(len(ids)/5))
+ if 'family_id' in axes or 'major_category' in axes:continue
+ for a in range(5):
+  for z in range(5):
+   if a==z:continue
+   terms=[]
+   for ci,c in enumerate(cats):
+    local=[i for i in ids if blocks[i]['major_category']==c]
+    for j in range(120):
+     n=sum((a,z) in set(zip(M[ci,j,i],M[ci,j,i][1:])) for i in local)
+     if n:terms.append(n*x[ci][j])
+   m.add_linear_constraint(sum(terms),len(ids)//5,math.ceil(len(ids)/5))
+s=cp_model.CpSolver();s.parameters.num_search_workers=8;s.parameters.random_seed=20261208;s.parameters.max_time_in_seconds=30
+status=s.solve(m);out={'status':s.status_name(status),'stats':s.response_stats()}
+if status in [cp_model.OPTIMAL,cp_model.FEASIBLE]:
+ chosen={ci:next(j for j in range(120) if s.value(x[ci][j])) for ci in range(4)};out['base_permutations']={cats[ci]:P[j] for ci,j in chosen.items()};out['allocation']=[v|{'order':M[cats.index(v['major_category']),chosen[cats.index(v['major_category'])],i]} for i,v in enumerate(blocks)]
+(b/'control_translate_construction.json').write_text(json.dumps(out,indent=2));print(out['status'],flush=True)

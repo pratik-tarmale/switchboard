@@ -1,0 +1,171 @@
+# SWITCHBOARD — Stage 6D: Confirmatory Held-Out Benchmark Execution
+
+Repository: C:\switchboard
+Remote: https://github.com/pratik-tarmale/switchboard.git
+Expected HEAD: d39a71d599fb5850574d0319585f1d0996d6d9b0
+
+Stage 6D.0 is provisionally accepted:
+- 327 passing tests, 3 opt-in skips.
+- 100 frozen artifacts verified.
+- 13 completed live development preflight runs.
+- One preserved interruption.
+- Zero observed duplicate executions.
+- Zero held-out inference.
+
+Authorization is granted to finalize the preregistration freeze and begin the held-out base benchmark, provided all acceptance gates pass.
+
+## Phase 1 — Final freeze and Git publication
+
+Read the authoritative v3 specification, PREREGISTRATION.md, STATISTICAL_ANALYSIS_PLAN.md, BENCHMARK_PROTOCOL.md and STAGE_6D0_REPORT.md.
+
+Inspect actual Git state.
+
+Verify:
+- All 100 frozen artifacts.
+- Dataset and calibration hashes.
+- Exact model digests.
+- Evaluator version.
+- Experimental matrix.
+- Frozen routing policies.
+- Statistical analysis methodology.
+- Zero prior held-out inference.
+
+Run all quality gates and evidence verification.
+
+Commit Stage 6D.0 separately and push to origin master.
+
+Verify remote HEAD and hosted Ubuntu/Windows CI.
+
+Create and push the annotated bench-v1 tag on the exact verified experimental commit.
+
+Do not move, overwrite or recreate this tag after held-out execution begins.
+
+If a methodological or integrity blocker remains, stop before tagging and report it.
+
+## Phase 2 — Hardware and execution preflight
+
+Verify:
+- Ollama availability.
+- Approved model digests.
+- Available RAM, VRAM and disk capacity.
+- GPU temperature and resource safety conditions where available.
+- No conflicting experiment processes.
+- Correct residency configuration.
+- Durable evidence storage.
+
+Use the exact preregistered hardware safety limits.
+
+Do not silently modify context length, generation limits, model selection or timeout budgets.
+
+## Phase 3 — Base benchmark execution
+
+Execute the preregistered 2592 base benchmark cells using the frozen orchestration harness.
+
+Follow the exact frozen task order, repetitions, strategy order, seeds and residency controls.
+
+Execute in recoverable batches.
+
+Use persistent progress manifests so another Codex session can resume safely.
+
+Do not restart completed cells.
+
+Preserve every completed, failed and interrupted execution.
+
+For every run record:
+- Unique experimental identity.
+- Task, document family and strategy.
+- Residency regime and repetition.
+- Terminal outcome.
+- Independent correctness verdict.
+- Explicit failure reason.
+- Answer coverage and citation outcomes.
+- Total end-to-end latency.
+- Step-level latency.
+- Prompt and generation tokens.
+- Inference calls.
+- Model tier selections.
+- Model loads and evictions.
+- Routing overhead.
+- Predicted versus actual execution cost.
+- Escalations and retries.
+- Resource measurements.
+- Artifact and configuration hashes.
+
+Apply the preregistered interruption and retry policy exactly.
+
+Never selectively repeat an unfavorable result.
+
+## Phase 4 — Durable batch verification
+
+After each batch:
+- Verify raw evidence integrity.
+- Check for missing or duplicated experimental identities.
+- Record completed and remaining cells.
+- Check model residency and resource conditions.
+- Persist the progress manifest.
+- Record interruptions and infrastructure failures.
+- Verify the frozen configuration has not changed.
+
+Make recovery commands available in a persistent handover document.
+
+Do not rely on the coding agent's conversation history for recovery.
+
+## Phase 5 — Independent scoring
+
+Apply the frozen evaluator version to completed runs.
+
+Preserve PASS, FAIL and UNRESOLVED classifications.
+
+Export genuinely ambiguous cases for blinded human adjudication.
+
+Do not fabricate human scores.
+
+Do not change the evaluator based on held-out results.
+
+Any discovered evaluator defect must be documented as a protocol deviation rather than silently corrected.
+
+## Phase 6 — Completion reporting
+
+After completing the base benchmark, produce:
+- STAGE_6D_REPORT.md.
+- Raw execution evidence.
+- Independent scoring records.
+- Progress and completion manifests.
+- Failure and interruption ledger.
+- Blinded adjudication worksheets.
+- SHA-256 evidence manifest.
+- Reproduction and recovery commands.
+
+Report:
+- Planned versus completed cells.
+- Missing and duplicate cells.
+- PASS, FAIL and UNRESOLVED counts.
+- Infrastructure failures.
+- Actual compute runtime.
+- Evidence storage consumption.
+- Resource utilization.
+- Protocol deviations.
+- Remaining human adjudication requirements.
+
+Do not perform unregistered significance testing or modify hypotheses.
+
+Do not start Stage 6E controls or ablations until the base benchmark evidence is reviewed.
+
+## Non-negotiable rules
+
+- No held-out tuning.
+- No changing routing policies after results are observed.
+- No cherry-picking.
+- No fabricated experimental results.
+- No hidden retries.
+- No historical evidence overwrites.
+- No paid APIs.
+- No destructive Git operations.
+- Negative research findings are acceptable.
+- Stop safely if resource or integrity gates fail.
+
+If interrupted by Codex quota or session termination, preserve all completed work and report the exact resume command.
+
+Leave Stage 6D evidence uncommitted for review.
+
+END OF STAGE 6D.

@@ -10,11 +10,11 @@ from typing import Any, Literal
 from bench.eval.evaluator import load_corpus_doc_map, load_ground_truth_map
 from bench.eval.schema import BenchmarkRunArtifact
 from bench.protocol.adjudication import export
-from bench.protocol.analysis import paired, summary
+from bench.protocol.analysis import paired, retention_contrasts, summary
 from bench.protocol.diagnostics import routing
 from bench.protocol.evaluation import evaluate
 from bench.protocol.journal import Journal, read_event_prefix
-from bench.protocol.manifest import DATASET, FROZEN, config, identity, rows
+from bench.protocol.manifest import DATASET, FROZEN, base_plan, config, identity, rows
 
 
 def recompute(
@@ -24,9 +24,16 @@ def recompute(
     finalize_missing: bool = False,
     review_output: Path | None = None,
     development_plan: list[dict[str, Any]] | None = None,
+    base_only: bool = False,
+    controls_only: bool = False,
 ) -> dict[str, Any]:
+    if base_only and controls_only:
+        raise ValueError("Base and control analyses must use separate namespaces")
     cfg = config()
-    journal = Journal(output, identity({"config": cfg, "live": held_out}))
+    namespace = {"config": cfg, "live": held_out}
+    if controls_only:
+        namespace["controls_after_review"] = True
+    journal = Journal(output, identity(namespace))
     completed = journal.verify()
     modes = {r["is_simulated"] for r in completed if isinstance(r.get("is_simulated"), bool)}
     if len(modes) > 1:
@@ -46,6 +53,10 @@ def recompute(
         if any(c["split"] != "dev" for c in plan):
             raise ValueError("Development analysis cannot include held-out cells")
         # A mock run's limited plan is diagnostic, not a 72-task benchmark.
+    if base_only:
+        plan = base_plan(plan)
+    elif controls_only:
+        plan = [c for c in plan if c.get("phase") == "controls"]
     by_id = {r["cell"]["run_id"]: r for r in completed}
     if len({c["run_id"] for c in plan}) != len(plan):
         raise ValueError("Analysis plan contains duplicate identities")
@@ -174,7 +185,9 @@ def recompute(
         )
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in observations:
-        groups[f"{row['regime']}:{row['variant']}"].append(row)
+        prefix = row.get("panel_id", "base")
+        prefix = "" if prefix == "base" else prefix + ":"
+        groups[f"{prefix}{row['regime']}:{row['variant']}"].append(row)
     pairs = {}
     comparisons = [
         ("E", "F"),
@@ -184,50 +197,80 @@ def recompute(
         ("E_keepalive0", "F_keepalive0"),
         *(("E", v) for v in ("A", "B", "C", "D")),
     ]
-    for regime in cfg["regimes"]:
-        selected = [r for r in observations if r["regime"] == regime]
-        for left, right in comparisons:
-            pairs[f"{regime}:{left}_minus_{right}"] = paired(
-                selected,
-                left,
-                right,
-                seed=cfg["bootstrap_seed"],
-                resamples=cfg["bootstrap_resamples"],
-            )
-            result = pairs[f"{regime}:{left}_minus_{right}"]
-            if result.get("status") != "NO_PAIRS":
-                primary_scope = regime == "P1-A" and (left, right) == ("E", "F")
-                result["confirmatory_primary_scope"] = primary_scope
-                result["descriptive_endpoint_condition"] = result["primary_endpoint_supported"]
-                if not primary_scope:
-                    result["primary_endpoint_supported"] = False
-                result["H1_full_supported"] = bool(
-                    result["primary_endpoint_supported"]
-                    and result["inference_delta_95_ci_ms"][1] < 0
-                    and result["p95_delta_95_ci_ms"][1] < 0
-                    and not any(
-                        r["telemetry_incomplete"] for r in selected if r["variant"] in (left, right)
-                    )
+    allocation = json.loads((FROZEN / "schedule_allocation.json").read_text())
+    panel_comparisons = {p["panel_id"]: p["comparisons"] for p in allocation["panels"]}
+    for panel in sorted({r.get("panel_id", "base") for r in observations}):
+        for regime in cfg["regimes"]:
+            selected = [
+                r
+                for r in observations
+                if r["regime"] == regime and r.get("panel_id", "base") == panel
+            ]
+            prefix = "" if panel == "base" else panel + ":"
+            for left, right in comparisons if panel == "base" else panel_comparisons[panel]:
+                key = f"{prefix}{regime}:{left}_minus_{right}"
+                pairs[key] = paired(
+                    selected,
+                    left,
+                    right,
+                    seed=cfg["bootstrap_seed"],
+                    resamples=cfg["bootstrap_resamples"],
                 )
+                result = pairs[key]
+                if result.get("status") != "NO_PAIRS":
+                    primary_scope = (
+                        panel == "base" and regime == "P1-A" and (left, right) == ("E", "F")
+                    )
+                    result["confirmatory_primary_scope"] = primary_scope
+                    result["descriptive_endpoint_condition"] = result["primary_endpoint_supported"]
+                    if not primary_scope:
+                        result["primary_endpoint_supported"] = False
+                    result["H1_full_supported"] = bool(
+                        result["primary_endpoint_supported"]
+                        and result["inference_delta_95_ci_ms"][1] < 0
+                        and result["p95_delta_95_ci_ms"][1] < 0
+                        and not any(
+                            r["telemetry_incomplete"]
+                            for r in selected
+                            if r["variant"] in (left, right)
+                        )
+                    )
     stratified = {}
     for axis in ("category", "difficulty"):
         buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in observations:
-            buckets[f"{row['regime']}:{row['variant']}:{row[axis]}"].append(row)
+            p = row.get("panel_id", "base")
+            prefix = "" if p == "base" else p + ":"
+            buckets[f"{prefix}{row['regime']}:{row['variant']}:{row[axis]}"].append(row)
         stratified[axis] = {k: summary(v) for k, v in sorted(buckets.items())}
     if review_output is not None:
-        export(
-            artifacts,
-            evaluations,
-            docs,
-            {k: v["document_ids"] for k, v in tasks.items()},
-            review_output,
-        )
+        for panel in sorted({r.get("panel_id", "base") for r in observations}):
+            ids = {r["run_id"] for r in observations if r.get("panel_id", "base") == panel}
+            export(
+                [a for a in artifacts if a.run_id in ids],
+                [e for e in evaluations if e.run_id in ids],
+                docs,
+                {k: v["document_ids"] for k, v in tasks.items()},
+                review_output
+                if panel == "base" and not any("panel_id" in c for c in plan)
+                else review_output / ("panel_" + identity(panel)[:12]),
+            )
     return {
-        "routing_diagnostics": routing(completed),
+        "retention_within_panel_contrasts": retention_contrasts(observations),
+        "routing_diagnostics": routing(
+            [r for r in completed if r["cell"].get("panel_id", "base") == "base"]
+        ),
+        "routing_diagnostics_by_panel": {
+            p: routing([r for r in completed if r["cell"].get("panel_id", "base") == p])
+            for p in sorted({r["cell"].get("panel_id", "base") for r in completed})
+        },
         "paired_task_bootstrap_diagnostic": {
             regime: paired(
-                [{**r, "family_id": r["task_id"]} for r in observations if r["regime"] == regime],
+                [
+                    {**r, "family_id": r["task_id"]}
+                    for r in observations
+                    if r["regime"] == regime and r.get("panel_id", "base") == "base"
+                ],
                 "E",
                 "F",
                 seed=cfg["bootstrap_seed"],

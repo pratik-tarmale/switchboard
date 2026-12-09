@@ -1,0 +1,6 @@
+{
+  "status": "UNKNOWN",
+  "wall_s": 76.76083859999198,
+  "stats": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 73370\nbooleans: 53899\nconflicts: 3\nbranches: 130473\npropagations: 2610289\ninteger_propagations: 9860146\nrestarts: 8772\nlp_iterations: 11875\nwalltime: 76.5901\nusertime: 76.5901\ndeterministic_time: 56.1208\ngap_integral: 0\n",
+  "parameters": "random_seed: 20261208\nmax_time_in_seconds: 90\nmax_memory_in_mb: 2048\nmax_deterministic_time: 60\nnum_search_workers: 1\n"
+}

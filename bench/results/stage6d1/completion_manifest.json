@@ -1,0 +1,18 @@
+{
+  "status": "BASE_VALIDATED_FULL_METHOD_BLOCKED",
+  "base_audit_passed": true,
+  "full_audit_passed": false,
+  "full_failed_strata": 297,
+  "planned_base_executions": 2592,
+  "started": 0,
+  "completed": 0,
+  "pending": 2592,
+  "finalized_missing": 0,
+  "duplicates": 0,
+  "controls_executed": 0,
+  "bench_v1_created": false,
+  "correction_committed": false,
+  "safe_immediate_execution_command": null,
+  "frozen_candidate_artifacts": 105,
+  "candidate_freeze_sha256": "b81b3284e659b75ba42f88bfd56d436a47bce2af320d6c460c01e7854a571160"
+}

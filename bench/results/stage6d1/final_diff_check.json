@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "warning: in the working copy of 'bench/runner/run_benchmark_v1.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/LEDGER.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/recompute_benchmark_v1.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/eval/test_stage6c_protocol.py', LF will be replaced by CRLF the next time Git touches it\n"
+}

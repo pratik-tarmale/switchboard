@@ -48,7 +48,7 @@ part of Stage 6C.** No push/tag command is run by the candidate-preparation tool
 The following are future execution instructions, not authorization now:
 
 ```
-uv run python -m bench.runner.run_benchmark_v1 --execute-held-out --output bench/results/bench_v1
+uv run python -m bench.runner.run_benchmark_v1 --execute-held-out --base-only --output bench/results/bench_v1
 uv run python -m bench.runner.run_benchmark_v1 --execute-held-out --recover-interrupted --output bench/results/bench_v1
 uv run python scripts/recompute_benchmark_v1.py --held-out --output bench/results/bench_v1 --write bench/results/bench_v1/analysis_v1.json --export-review bench/results/bench_v1/review_v1
 ```
@@ -77,3 +77,15 @@ For a separately authorized development preflight only, the actual frozen engine
 can be invoked with `--live-dev --dev-plan PATH --batch-size N --output PATH`.
 Independent scoring uses `scripts/recompute_benchmark_v1.py --dev-plan PATH`.
 Neither option grants held-out access; omit `--held-out` for development scoring.
+
+
+## Stage 6D.2 schedule
+
+The immutable base has 2592 cells; the full four-panel plan has 6480. New E/F
+references are contemporaneous secondary controls, not extra primary observations.
+The independent audit and finite odd-panel proof must pass before tag publication.
+Use scripts/run_stage6d.py for base supervision. Controls remain future-only:
+--execute-held-out --controls-after-review --output <new-control-output>.
+Recompute those with --held-out --controls-only, preserving panel grouping.
+Full schedules regenerate deterministically from frozen identifiers/seeds without
+OR-Tools; historical 132-cell simulated artifacts remain historical evidence.

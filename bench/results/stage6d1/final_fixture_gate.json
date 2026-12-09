@@ -1,0 +1,17 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "tests/eval/test_stage6d1_schedule.py",
+    "-q",
+    "--basetemp",
+    ".tmp/pytest-6d1-final-fixtures"
+  ],
+  "exit_code": 0,
+  "wall_s": 2.625886599998921,
+  "stdout": ".....                                                                    [100%]\n5 passed in 1.93s\n",
+  "stderr": ""
+}

@@ -69,25 +69,18 @@ zero escalations. E_noesc versus F is a matched no-escalation comparison within
 the same task/repeat/regime blocks. Runtime validators and ResourceGuard always
 execute, including in ablations.
 
-## Matrix and controls
+## Matrix and comparison panels (Stage 6D.2 pre-execution amendment)
 
-72 tasks x A-F x two regimes = **864 base cells**. Specification Section 7 requires
-three timing repeats: **2,592 base executions**. Additional prespecified cells:
-
-| Variants | Executions |
-|---|---:|
-| E_noesc | 432 |
-| E_minus_residency | 432 |
-| E_minus_budget (router prediction constraints only) | 432 |
-| E_keepalive0 and F_keepalive0 | 864 |
-| Total, including base | **4,752** |
-
-All eleven variants are counterbalanced in the same task/regime/repeat blocks.
-Each begins with approved models absent. Primary keep_alive is 5m; auxiliary
-keep_alive=0 is explicitly named, never pooled. It permits the second residency
-control for the switching study. No output-cap or quality setting changes across
-these conditions. See [BENCHMARK_PROTOCOL](BENCHMARK_PROTOCOL.md) for exact
-ordering, seeds, hardware, failure and interruption rules.
+The base is unchanged: 72 tasks x A-F x two regimes x three repeats = 2592.
+Three contiguous comparison panels contain F/E_noesc (864), E with its residency
+and budget ablations (1296), and E/F at both 5m and zero retention (1728).
+Controls plus references total 3888; full registered total is 6480. The 1728 new
+E/F references are required to avoid phase/time-confounded control comparisons.
+They are not added to the primary estimand or counted as new independent tasks.
+See SCHEDULING_AMENDMENT.md for proof, ordering, matching, minimum imbalance and
+unchanged base hash. The earlier eleven-way schedule and rejected five-control
+pool remain historical versions, not the active schedule. Only base execution
+is authorized before review; controls remain a separately approved later phase.
 
 No live checkpoint-fault supplement is added to the 4,752 runs. Existing frozen
 Stage 5B/5C controlled development fault evidence is analyzed descriptively for
@@ -143,3 +136,7 @@ Review conditions: resolve or explicitly accept calibration/semantic/power
 limitations; verify local and hosted gate evidence; commit this candidate without
 held-out inference; only then consider the final tag. The tag candidate records
 contents and preconditions but never creates a tag automatically.
+
+
+The Stage 6D.2 scheduling amendment is pre-execution, without any held-out results.
+No hypothesis, margin, scoring rule or model/routing/generation value changed.

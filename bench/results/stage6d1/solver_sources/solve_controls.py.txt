@@ -1,0 +1,30 @@
+import itertools,json,math,time
+from pathlib import Path
+from collections import defaultdict
+from ortools.sat.python import cp_model
+b=Path('bench/results/stage6d1')
+meta=[r for r in json.loads((b/'allocation_metadata.json').read_text()) if r['split']=='held_out']
+blocks=[dict(t,regime=g,repeat=r) for r in range(3) for t in meta for g in ['P1-A','P1-B']]
+perms=list(itertools.permutations(range(5)))
+model=cp_model.CpModel();x=[[model.new_bool_var(f'x{i}_{p}') for p in range(120)] for i in range(len(blocks))]
+for row in x:model.add_exactly_one(row)
+model.add(x[0][0]==1)
+groups=defaultdict(list)
+axes=[(),('regime',),('repeat',),('regime','repeat'),('major_category',),('major_category','regime'),('major_category','repeat'),('major_category','regime','repeat'),('family_id',),('family_id','regime'),('family_id','repeat'),('family_id','regime','repeat')]
+for i,v in enumerate(blocks):
+ for a in axes:groups[(a,tuple(v[k] for k in a))].append(i)
+terms={}
+for s in range(5):
+ for p in range(5):terms[('position',s,p)]=[j for j,v in enumerate(perms) if v[p]==s]
+ for t in range(5):
+  if s!=t:terms[('carryover',s,t)]=[j for j,v in enumerate(perms) if (s,t) in list(zip(v,v[1:]))]
+for ids in groups.values():
+ lo=len(ids)//5;hi=math.ceil(len(ids)/5)
+ for js in terms.values():model.add_linear_constraint(sum(x[i][j] for i in ids for j in js),lo,hi)
+print('constructed',len(x)*120,'variables',len(groups),'groups',flush=True)
+solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=20261208;solver.parameters.max_time_in_seconds=420;solver.parameters.max_deterministic_time=300;solver.parameters.max_memory_in_mb=2048
+start=time.perf_counter();status=solver.solve(model)
+out={'status':solver.status_name(status),'wall_s':time.perf_counter()-start,'stats':solver.response_stats(),'parameters':str(solver.parameters)}
+if status in [cp_model.OPTIMAL,cp_model.FEASIBLE]:out['allocation']=[v|{'order':list(perms[next(j for j in range(120) if solver.value(x[i][j]))])} for i,v in enumerate(blocks)]
+with (b/'control_solver_attempt_02.json').open('x') as f:json.dump(out,f,indent=2)
+print(out['status'],out['wall_s'],flush=True)

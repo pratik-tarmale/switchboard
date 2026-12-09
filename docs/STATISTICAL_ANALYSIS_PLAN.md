@@ -152,3 +152,20 @@ risks and cluster uncertainty make such approximations optimistic. Report the
 achieved intervals and plausible effect range; an underpowered/inconclusive
 answer is scientifically valid. No sample-size increase or rerun is triggered
 by disappointing results without a separately reviewed new study.
+
+
+## Stage 6D.2 panel matching amendment
+
+Only original base E/F enter the primary analysis. Secondary comparisons use
+contemporaneous references within the same named panel/task/regime/repetition.
+No E/F reference is pooled with a different panel or primary base. Retention
+comparisons use all four arms in one panel, not base versus later controls.
+Family bootstrap retains all matched arms/repeats and reference dependence.
+Joint ablations share their E reference; they do not create independent tasks.
+New references are 1728 cells, solely for comparable control execution. Full
+registered count is 6480; base remains 2592 and its byte-identical order is fixed.
+No endpoint, margin, significance rule, scoring criterion or hypothesis changed.
+Three-arm odd family strata use the mathematically minimal 0/2 or 2/4 predecessor
+counts while columns remain exactly balanced; see SCHEDULING_AMENDMENT.md.
+Panel-level additive offsets cancel in paired differences; no guarantee against
+arbitrary nonlinear drift is asserted. Resource safety/identity gates remain active.

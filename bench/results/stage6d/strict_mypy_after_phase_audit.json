@@ -1,0 +1,25 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "mypy",
+    "--strict",
+    "--no-incremental",
+    "--cache-dir",
+    ".tmp/mypy-stage6d-audit",
+    "--explicit-package-bases",
+    "src",
+    "bench",
+    "scripts/prepare_stage6c.py",
+    "scripts/recompute_benchmark_v1.py",
+    "scripts/verify_stage6c.py",
+    "scripts/recompute_stage6b2.py",
+    "scripts/run_stage6d0_preflight.py",
+    "scripts/recompute_stage6d0.py",
+    "scripts/run_stage6d.py"
+  ],
+  "exit_code": 0,
+  "wall_s": 2.8147704000002705,
+  "stdout": "Success: no issues found in 87 source files\n",
+  "stderr": ""
+}

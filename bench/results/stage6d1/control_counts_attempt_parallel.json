@@ -1,0 +1,4 @@
+{
+  "status": "UNKNOWN",
+  "stats": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 1023\nbooleans: 961\nconflicts: 106633\nbranches: 660405\npropagations: 14111993\ninteger_propagations: 37903833\nrestarts: 22077\nlp_iterations: 0\nwalltime: 269.527\nusertime: 269.527\ndeterministic_time: 195.597\ngap_integral: 0\n"
+}

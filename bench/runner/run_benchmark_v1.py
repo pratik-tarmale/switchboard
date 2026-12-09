@@ -11,7 +11,9 @@ from bench.protocol.journal import Journal, append_event
 from bench.protocol.manifest import (
     DATASET,
     FROZEN,
+    base_plan,
     build_plan,
+    cell_run_id,
     config,
     identity,
     require_reviewed_tag,
@@ -32,17 +34,25 @@ def run(
     batch_size: int | None = None,
     real_dev: bool = False,
     dev_plan: Path | None = None,
+    base_only: bool = False,
+    controls_after_review: bool = False,
 ) -> dict[str, int]:
     if output.resolve().is_relative_to(DATASET.resolve()):
         raise ValueError("Never write results into the frozen dataset")
     if batch_size is not None and batch_size < 1:
         raise ValueError("Batch size must be positive")
+    if base_only and controls_after_review:
+        raise ValueError("Base and controls must use separate execution namespaces")
     if live and (real_dev or dev_plan is not None):
         raise ValueError("A development plan cannot alter the held-out matrix")
     if real_dev and dev_plan is None:
         raise ValueError("Live development requires an explicitly declared preflight plan")
     if live:
         require_reviewed_tag()  # Before input activation, output mutation or network tools.
+        if base_only == controls_after_review:
+            raise PermissionError(
+                "Select base-only, or controls-after-review with separate authorization"
+            )
         if limit is not None:
             raise ValueError(
                 "Confirmatory execution may pause, but not select a favorable run subset"
@@ -68,20 +78,25 @@ def run(
                 or c["repeat"] not in range(cfg["timing_repeats"])
             ):
                 raise ValueError("Invalid development-only preflight plan")
-            core = {
-                k: c[k]
-                for k in ("task_id", "variant", "regime", "repeat", "split", "config_sha256")
-            }
-            if c["run_id"] != "bv1_" + identity(core)[:48]:
+            if c["run_id"] != cell_run_id(c):
                 raise ValueError("Development run identity does not match frozen settings")
+    if base_only:
+        selected = base_plan(selected)
+    elif controls_after_review:
+        selected = [c for c in selected if c.get("phase") == "controls"]
     if limit is not None:
         selected = selected[:limit]
-    journal = Journal(output, identity({"config": cfg, "live": live}))
+    namespace = {"config": cfg, "live": live}
+    if controls_after_review:
+        namespace["controls_after_review"] = True
+    journal = Journal(output, identity(namespace))
     lease = SQLiteCheckpointStore(output / "batch_lease.sqlite")
     completed = skipped = 0
     with lease.claim_run("benchmark-v1-batch"):
         if recover:
             journal.recover_interrupted()
+        if base_only and any(r["cell"].get("phase", "base") != "base" for r in journal.verify()):
+            raise ValueError("Base-only namespace contains deferred control evidence")
         if any(
             r.get("is_simulated") is not None and r["is_simulated"] != (not (live or real_dev))
             for r in journal.verify()
@@ -91,6 +106,12 @@ def run(
             output / "batch_events.jsonl",
             {
                 "event": "batch_preflight",
+                "controls_after_review": controls_after_review,
+                "selection_scope": "controls_only"
+                if controls_after_review
+                else "base_only"
+                if base_only
+                else "full_matrix",
                 "resources": resources(simulated=not (live or real_dev)),
                 "is_simulated": not (live or real_dev),
             },
@@ -137,6 +158,8 @@ def main() -> None:
     parser.add_argument("--recover-interrupted", action="store_true")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--base-only", action="store_true")
+    parser.add_argument("--controls-after-review", action="store_true")
     args = parser.parse_args()
     if not args.execute_held_out and not args.mock_dev and not args.live_dev:
         verify_freeze()
@@ -145,7 +168,7 @@ def main() -> None:
                 {
                     "base_cells": 864,
                     "base_executions": 2592,
-                    "all_executions": 4752,
+                    "all_executions": 6480,
                     "held_out_inference": 0,
                 }
             )
@@ -167,6 +190,8 @@ def main() -> None:
                 batch_size=args.batch_size,
                 real_dev=args.live_dev,
                 dev_plan=args.dev_plan,
+                base_only=args.base_only,
+                controls_after_review=args.controls_after_review,
             )
         )
     )

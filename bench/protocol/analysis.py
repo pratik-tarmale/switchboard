@@ -18,9 +18,41 @@ def percentile(values: list[float], q: float) -> float | None:
     return values[low] + (values[high] - values[low]) * (pos - low)
 
 
+def retention_contrasts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Registered mechanistic retention contrast, using all four contemporaneous arms."""
+    blocks: dict[tuple[str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
+    for row in rows:
+        if row.get("panel_id") == "retention":
+            blocks[row["task_id"], row["regime"], row["repeat"]][row["variant"]] = row
+    result = []
+    for (task, regime, repeat), arms in sorted(blocks.items()):
+        if set(arms) != {"E", "F", "E_keepalive0", "F_keepalive0"}:
+            raise ValueError("Retention contrast needs four matched within-panel arms")
+        d5 = arms["E"]["analysis_latency_ms"] - arms["F"]["analysis_latency_ms"]
+        d0 = (
+            arms["E_keepalive0"]["analysis_latency_ms"]
+            - arms["F_keepalive0"]["analysis_latency_ms"]
+        )
+        result.append(
+            dict(
+                task_id=task,
+                regime=regime,
+                repeat=repeat,
+                E_minus_F_5m_ms=d5,
+                E_minus_F_zero_ms=d0,
+                zero_minus_5m_EF_difference_ms=d0 - d5,
+                all_four_correct=all(r["correct"] for r in arms.values()),
+                any_latency_imputed=any(r["latency_imputed"] for r in arms.values()),
+            )
+        )
+    return result
+
+
 def paired(
     rows: list[dict[str, Any]], left: str, right: str, *, seed: int, resamples: int
 ) -> dict[str, Any]:
+    if len({r.get("panel_id", "base") for r in rows}) > 1:
+        raise ValueError("Paired comparison cannot pool different execution panels")
     lookup: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         lookup[row["task_id"], row["variant"]].append(row)

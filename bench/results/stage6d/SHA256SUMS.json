@@ -1,0 +1,25 @@
+{
+  "snapshot": "blocked Stage 6D audit; no held-out experiment",
+  "files": {
+    "bench/results/stage6d/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "bench/results/stage6d/author_instructions.txt": "25d5fe1d1f03d67e4486c6bf57636ba38939cb17d767fa57134d96e5116c190f",
+    "bench/results/stage6d/base_phase_order_audit.json": "d33256e5842735bff8d89df11f73f48610497f056012100e5baab433ab6310ba",
+    "bench/results/stage6d/candidate_freezes/6de77a96be00d15eacd0a3d81b39681d55e6aa63f931a7aa48737766cfdf55cc.json": "6de77a96be00d15eacd0a3d81b39681d55e6aa63f931a7aa48737766cfdf55cc",
+    "bench/results/stage6d/completion_manifest.json": "c0cb549012eb4fd1c2450f499a2bece7978bbb69c127d6b7bf1fb68040599120",
+    "bench/results/stage6d/d0_publication_ci_initial.json": "ab55b1e984cd64e0a5536183c6a5f2e065b04e5ea418ddf078e74586586d18d0",
+    "bench/results/stage6d/d0_publication_hosted_ci.json": "83ebf3e00d6989fcffce673071f07c2813db6bc5ab3a5f9c78ce0170aa28f706",
+    "bench/results/stage6d/failure_interruption_ledger.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "bench/results/stage6d/final_freeze_gates.json": "0231c592515f425adc0406e5bfe40ca9da067724552f2ba6117d04b0e10242c3",
+    "bench/results/stage6d/final_remote_and_residency.json": "63bba7bf351a7b65a5f43265bd210239edfb13542bb5c4951d5a9e2b2271f193",
+    "bench/results/stage6d/freeze_and_authorization_audit.json": "156adaab21ee943597a161b50ebb88bbe9e812d63d0638aabb655fb0ca9a2f17",
+    "bench/results/stage6d/hardware_preflight_initial.json": "d76af0e10fecafe076db43c15ec8aa5d4f3701b06057cf4a70c9e8339ed8edf0",
+    "bench/results/stage6d/post_audit_quality_gates.json": "999e4e2192785c669135b403cce3e5d6ab237d26d6188abc28524d1d0c1bb11f",
+    "bench/results/stage6d/stage6d0_publication_gates.json": "592c3b8a834a66645ee220accf1b7c22ea25bdda49cf7ac50ccdba67bc3c3cfd",
+    "bench/results/stage6d/strict_mypy_after_phase_audit.json": "ded1f7efeef24db5e046fa09190fe750b2fb5be84ed7d1f0a3ae0987b37d6e3a",
+    "bench/results/stage6d/tag_gate_negative_check.json": "9727aff3b2bca56cc95bbcfb1479297c4842215aa5a4984d765b8a2493055b30",
+    "docs/LEDGER.md": "62490bcf8cba61c87cfbc985bd3a117842d733a652d763d55d885e9345cdd468",
+    "docs/STAGE_6D_HANDOVER.md": "0d0a4dc83c07c70f41b967d1ed453001a10cdfb37883f63c59977ed9df0151bc",
+    "docs/STAGE_6D_REPORT.md": "678ca5aabb7e05de7d2e4a1ae751722cf6d7921474812176f5a622fbe775b6b9",
+    "scripts/run_stage6d.py": "8e6aba83bebb1dbc78cc7782df8a8b07205759c72fe0d2b11fd55eab1f03288d"
+  }
+}

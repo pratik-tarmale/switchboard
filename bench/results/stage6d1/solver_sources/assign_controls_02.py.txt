@@ -1,0 +1,23 @@
+import itertools,json,math
+from pathlib import Path
+from collections import Counter,defaultdict
+from ortools.sat.python import cp_model
+b=Path('bench/results/stage6d1');allocation=json.loads(Path('bench/configs/bench_v1/schedule_allocation.json').read_text());meta={r['task_id']:r for r in allocation['tasks']};orders=allocation['control_blocks'];groups=defaultdict(list)
+for i,r in enumerate(orders):groups[r['regime'],r['repeat']].append(i)
+m=cp_model.CpModel();x={};choices={}
+for g,ids in groups.items():
+ counts=Counter(tuple(orders[i]['order']) for i in ids);ps=sorted(counts)
+ for i in ids:
+  choices[i]=ps;x[i]=[m.new_bool_var(f'x{i}_{j}') for j in range(len(ps))];m.add_exactly_one(x[i])
+ for j,p in enumerate(ps):m.add(sum(x[i][j] for i in ids)==counts[p])
+axes=[(),('regime',),('repeat',),('regime','repeat'),('major_category',),('major_category','regime'),('major_category','repeat'),('major_category','regime','repeat'),('family_id',),('family_id','regime'),('family_id','repeat'),('family_id','regime','repeat')];strata=defaultdict(list)
+for i,r in enumerate(orders):
+ labels=meta[r['task_id']]|r
+ for a in axes:strata[a,tuple(labels[k] for k in a)].append(i)
+for ids in strata.values():
+ for a in range(5):
+  for pos in range(5):m.add_linear_constraint(sum(x[i][j] for i in ids for j,p in enumerate(choices[i]) if p[pos]==a),len(ids)//5,math.ceil(len(ids)/5))
+s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.random_seed=20261208;s.parameters.max_deterministic_time=120;s.parameters.max_time_in_seconds=180
+status=s.solve(m);out={'status':s.status_name(status),'stats':s.response_stats(),'parameters':str(s.parameters)}
+if status in [cp_model.OPTIMAL,cp_model.FEASIBLE]:out['allocation']=[r|{'order':list(choices[i][next(j for j,v in enumerate(x[i]) if s.value(v))])} for i,r in enumerate(orders)]
+(b/'control_assignment_attempt_02.json').write_text(json.dumps(out,indent=2));print(out['status'],flush=True)

@@ -24,6 +24,8 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--held-out", action="store_true")
     parser.add_argument("--dev-plan", type=Path)
+    parser.add_argument("--base-only", action="store_true")
+    parser.add_argument("--controls-only", action="store_true")
     parser.add_argument("--finalize-missing", action="store_true")
     parser.add_argument("--write", type=Path)
     parser.add_argument("--export-review", type=Path)
@@ -35,6 +37,8 @@ def main() -> None:
         finalize_missing=args.finalize_missing,
         review_output=args.export_review,
         development_plan=rows(args.dev_plan) if args.dev_plan else None,
+        base_only=args.base_only,
+        controls_only=args.controls_only,
     )
     if args.write:
         with args.write.open("x", encoding="utf-8", newline="\n") as fh:

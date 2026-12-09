@@ -24,3 +24,6 @@ pyproject.toml -text
 
 # The attribute rules themselves are part of the raw-byte freeze.
 .gitattributes -text
+
+# Active pre-execution panel amendment is a raw-byte frozen artifact.
+docs/SCHEDULING_AMENDMENT.md -text
